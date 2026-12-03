@@ -63,33 +63,36 @@ add_variant() {
     # GH-363: sed -i.bak, the one form GNU and BSD sed share, and no variant that silently stayed the mouse's.
     local css=("$work/site/$2"/*.css)
     grep -qF '@media (pointer: coarse)' "${css[@]}" || { echo "add_variant: no '@media (pointer: coarse)' in $1's CSS" >&2; return 1; }
-    sed -i.bak 's/@media (pointer: coarse)/@media all/' "${css[@]}"
     # GH-287: the page reads the same query, to tell a computer from a touch screen.
     grep -qF '(pointer: coarse)' "$work/site/$2/web.js" || { echo "add_variant: no '(pointer: coarse)' in $1's web.js" >&2; return 1; }
+    sed -i.bak 's/@media (pointer: coarse)/@media all/' "${css[@]}"
     sed -i.bak 's/(pointer: coarse)/all/' "$work/site/$2/web.js"
     rm -f "$work/site/$2"/*.bak
   fi
 }
 
 start_server() {
+  local token="$$-$RANDOM-$RANDOM"
+  printf '%s' "$token" >"$work/site/harness-token.txt"
   python3 "$here/serve.py" "$work/site" "$results" "$port" &
   server=$!
-  wait_for_server "$port" "$server" || exit 2
+  wait_for_server "$port" "$server" "$token" || exit 2
 }
 
-# GH-363: returns 0 once the server on port $1 answers, 1 at once if its process $2 has exited (the port is
-# in use, say), and 1 after about 10 s.
+# GH-363: returns 0 once the server on port $1 serves this run's token $3 (a file of its own site), so another
+# run's server on the same port doesn't count; 1 at once if our process $2 has exited (the port is in use,
+# say), and 1 after SERVER_WAIT_TRIES tries of 0.1 s (100, about 10 s, unless set).
 wait_for_server() {
-  local i
-  for ((i = 0; i < 100; i++)); do
+  local i tries="${SERVER_WAIT_TRIES:-100}"
+  for ((i = 0; i < tries; i++)); do
     if ! kill -0 "$2" 2>/dev/null; then
       echo "serve.py exited before it answered on port $1 (is the port already in use?)" >&2
       return 1
     fi
-    curl -sf --noproxy '*' -o /dev/null "http://127.0.0.1:$1/harness.html" && return 0
+    [[ "$(curl -sf --noproxy '*' "http://127.0.0.1:$1/harness-token.txt")" == "$3" ]] && return 0
     sleep 0.1
   done
-  echo "serve.py did not answer on port $1 within 10 s" >&2
+  echo "serve.py did not answer on port $1 with this run's token ($tries tries of 0.1 s)" >&2
   return 1
 }
 

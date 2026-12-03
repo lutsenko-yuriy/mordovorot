@@ -34,12 +34,12 @@ if [[ $# -eq 0 || ! -f "$dist/index.html" ]]; then
 fi
 
 make_work
-add_variant "$dist" mouse mouse
-add_variant "$dist" touch touch
-add_variant "$dist" with-worker mouse worker
+add_variant "$dist" mouse mouse || exit 2
+add_variant "$dist" touch touch || exit 2
+add_variant "$dist" with-worker mouse worker || exit 2
 if [[ -n "$baseline" ]]; then
-  add_variant "$baseline" master mouse
-  add_variant "$baseline" master-touch touch
+  add_variant "$baseline" master mouse || exit 2
+  add_variant "$baseline" master-touch touch || exit 2
 fi
 start_server
 run_queries "$@"

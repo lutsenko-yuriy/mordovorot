@@ -8,6 +8,7 @@ import shutil
 import socket
 import subprocess
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -73,6 +74,21 @@ class AddVariantTest(unittest.TestCase):
         self.assertNotEqual(0, result.returncode)
         self.assertIn("pointer: coarse", result.stderr)
 
+    def test_a_script_without_the_touch_query_fails_before_anything_is_rewritten(self):
+        (self.dist / "web.js").write_text("matchMedia('(hover: none)')\n")
+        result = self.add_variant("touch", "touch")
+        self.assertNotEqual(0, result.returncode)
+        self.assertIn("web.js", result.stderr)
+        self.assertIn("@media (pointer: coarse)", self.site("touch", "styles.css"))
+        self.assertEqual([], sorted(p.name for p in (self.work / "site/touch").glob("*.bak")))
+
+    def test_the_scripts_stop_when_a_variant_cannot_be_made(self):
+        for script in ("measure.sh", "styles_diff.sh"):
+            text = (HARNESS / script).read_text()
+            calls = [line for line in text.splitlines() if line.lstrip().startswith("add_variant ")]
+            self.assertTrue(calls, script)
+            self.assertTrue(all(line.rstrip().endswith("|| exit 2") for line in calls), f"{script}: {calls}")
+
 
 class QueryProfileTest(unittest.TestCase):
 
@@ -108,23 +124,53 @@ class QueryProfileTest(unittest.TestCase):
 
 class WaitForServerTest(unittest.TestCase):
 
-    def test_it_returns_once_the_server_answers(self):
+    def serve(self, token, port):
+        """Starts serve.py on [port] for a site whose token file holds [token]."""
         site = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, site)
-        (site / "harness.html").write_text("<html></html>")
-        results = site / "results.txt"
-        port = free_port()
-        server = subprocess.Popen(["python3", str(HARNESS / "serve.py"), str(site), str(results), str(port)])
+        (site / "harness-token.txt").write_text(token)
+        server = subprocess.Popen(
+            ["python3", str(HARNESS / "serve.py"), str(site), str(site / "results.txt"), str(port)],
+            stderr=subprocess.DEVNULL,
+        )
+        self.addCleanup(server.wait)
         self.addCleanup(server.kill)
-        result = bash('wait_for_server "$1" "$2"', str(port), str(server.pid))
+        return server
+
+    @staticmethod
+    def wait_until_listening(port):
+        for _ in range(100):
+            with socket.socket() as s:
+                if s.connect_ex(("127.0.0.1", port)) == 0:
+                    return
+            time.sleep(0.1)
+        raise AssertionError(f"nothing listens on {port}")
+
+    def wait_for(self, port, server, token):
+        return bash('SERVER_WAIT_TRIES=20; wait_for_server "$1" "$2" "$3"', str(port), str(server.pid), token)
+
+    def test_it_returns_once_the_server_serves_its_token(self):
+        port = free_port()
+        server = self.serve("mine", port)
+        result = self.wait_for(port, server, "mine")
         self.assertEqual(0, result.returncode, result.stderr)
 
     def test_it_stops_at_once_when_the_server_process_is_gone(self):
         gone = subprocess.Popen(["true"])
         gone.wait()
-        result = bash('wait_for_server "$1" "$2"', str(free_port()), str(gone.pid))
+        result = self.wait_for(free_port(), gone, "mine")
         self.assertEqual(1, result.returncode)
         self.assertIn("exited", result.stderr)
+
+    def test_another_runs_server_on_the_port_does_not_count(self):
+        port = free_port()
+        self.serve("theirs", port)
+        self.wait_until_listening(port)
+        # Ours either dies on the busy port or never serves our token: the answer on the port is not ours.
+        second = self.serve("mine", port)
+        result = self.wait_for(port, second, "mine")
+        self.assertEqual(1, result.returncode)
+        self.assertRegex(result.stderr, "exited|did not answer")
 
 
 if __name__ == "__main__":
