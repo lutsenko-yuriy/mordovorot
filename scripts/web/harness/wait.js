@@ -15,6 +15,9 @@ async function waitFor(condition, timeout = 5000, every = 25) {
     }
 }
 
+/** How long a reload may take, the worker's activation included (Update, GH-262). */
+const RELOAD_MS = 20000;
+
 /** A timer longer than this is a page's deliberate pause (the tutorial's 3 s, WebTutorial.PAUSE_MS), not
  *  something a step waits for: a case that wants it says `wait:<ms>`. */
 const SHORT_TIMER_MS = 1000;

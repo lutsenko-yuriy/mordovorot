@@ -116,7 +116,7 @@ with-worker play update 1200x800 4x4 | start - -> focus board role grid name "Bo
 with-worker play update 1200x800 4x4 | click:▶ - -> focus board role grid name "Board" | dialog - | ring none | keyboard no | inert - | said "Row 1 right, 1 move. Now N"
 with-worker play update 1200x800 4x4 | focus:update - -> focus update role button name "Update" | dialog - | ring solid | keyboard no | inert - | said -
 with-worker play update 1200x800 4x4 | Enter native -> focus update role button name "Update" | dialog - | ring solid | keyboard yes | inert - | said -
-with-worker play update 1200x800 4x4 | wait:3000 - -> focus save-0 role button name "Autosave_numbers_4x4 (4x4)" | dialog "Restore a saved game?" | ring none | keyboard no | inert DIV.stage DIV.panel DIV.language-picker FOOTER.footer | said -
+with-worker play update 1200x800 4x4 | wait:reload - -> focus save-0 role button name "Autosave_numbers_4x4 (4x4)" | dialog "Restore a saved game?" | ring none | keyboard no | inert DIV.stage DIV.panel DIV.language-picker FOOTER.footer | said -
 with-worker play update 1200x800 4x4 | Escape page -> focus size-4 role button name "4x4" | dialog "New game size" | ring solid | keyboard yes | inert DIV.stage DIV.panel DIV.language-picker FOOTER.footer | said -
 with-worker play update 1200x800 4x4 | Tab page -> focus size-5 role button name "5x5" | dialog "New game size" | ring solid | keyboard yes | inert DIV.stage DIV.panel DIV.language-picker FOOTER.footer | said -
 mouse play 1200x800 4x4 | start - -> focus board role grid name "Board" | dialog - | ring none | keyboard no | inert - | said "New 4x4 game"
