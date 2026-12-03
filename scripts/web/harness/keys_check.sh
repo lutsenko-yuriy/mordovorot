@@ -41,7 +41,7 @@ queries=(
   "report=keys&keys=click:Labels,ArrowDown,ArrowDown,ArrowUp,focus:label-group-latin,Enter,ArrowDown,Escape"
   # GH-323: a group of 0-based schemes: its header opens it, and its rows are named like the 1-based ones'.
   "report=keys&keys=click:Labels,focus:label-group-numbers_from_0,Enter,ArrowDown,Escape"
-  # GH-262: the New version available notice; a shift first (Update with no moves reloads at once). GH-338: Update after a move autosaves and reloads the page, with no dialog, so this records what follows the reload (the startup restore offering the autosave), not the Update dialog the case was written for; a case that reaches that dialog is a follow-up (GH-363).
+  # GH-262: the New version available notice; a shift first (Update with no moves reloads at once). GH-338: Update after a move autosaves and reloads the page, with no dialog, so this records what follows the reload (the startup restore offering the autosave), not the Update dialog the case was written for; a case that reaches that dialog is a follow-up (#366).
   "report=keys&update=ready&keys=click:▶,focus:update,Enter,Escape,focus:update,Enter,Tab,Tab,Enter"
   # GH-243: Share opens on Copy link; Tab stays inside it; Escape puts focus back on Share.
   "report=keys&keys=click:Share,Tab,Tab,Tab,Tab,Escape"

@@ -10,7 +10,7 @@ async function runKeys(win, steps, label) {
         const region = win.document.getElementById("announcer");
         if (region) region.textContent = "";
         const how = play(win, step);
-        // GH-289: wait:<ms> lets a page timer longer than a step waits for (the tutorial's 3 s pause, WebTutorial.PAUSE_MS) fire with the screen as the steps left it.
+        // GH-289: wait:<ms> lets a page timer longer than settled waits for (the tutorial's 3 s pause, WebTutorial.PAUSE_MS) fire with the screen as the steps left it.
         if (step.startsWith("wait:")) await wait(Number(step.slice(5)));
         // GH-363: the page has nothing pending (wait.js); a page that never goes idle shows in the diff instead of passing silently.
         const idle = await settled(win);

@@ -247,6 +247,7 @@ async function runCase(size, board) {
     await settled(win);
     await setUpMode(win, mode, Number(q.get("step") || 1));
     if (install) {
+        // Not waited for by the entry itself: with mode=tutorial it never shows (GH-360), so `settled` is the one wait that fits every mode.
         offerInstall(win);
         await settled(win);
         if (install === "installed") win.dispatchEvent(new win.Event("appinstalled"));

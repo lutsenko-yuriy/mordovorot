@@ -179,7 +179,7 @@ scripts/web/harness/keys_check.sh
 ```
 
 `report=keys` plays the steps in `keys` against the screen `mode` leaves, and prints a line for
-that screen, then one after each step, once the page has redrawn:
+that screen, then one after each step, once the page is `settled` (`wait.js`; a line that never settles ends ` | UNSETTLED`):
 
 ```
 mouse play 1200x800 4x4 | S-Tab page -> focus label-group-numbers role button name "Numbers" | dialog "Tile labels" | ring solid | keyboard yes | inert DIV.stage DIV.panel FOOTER.footer | said -
