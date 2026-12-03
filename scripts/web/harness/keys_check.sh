@@ -41,8 +41,8 @@ queries=(
   "report=keys&keys=click:Labels,ArrowDown,ArrowDown,ArrowUp,focus:label-group-latin,Enter,ArrowDown,Escape"
   # GH-323: a group of 0-based schemes: its header opens it, and its rows are named like the 1-based ones'.
   "report=keys&keys=click:Labels,focus:label-group-numbers_from_0,Enter,ArrowDown,Escape"
-  # GH-262: the New version available notice; a shift first (Update with no moves reloads at once). GH-338: Update after a move autosaves and reloads the page, with no dialog, so this records what follows the reload (the startup restore offering the autosave), not the Update dialog the case was written for; a case that reaches that dialog is a follow-up (#366).
-  "report=keys&update=ready&keys=click:▶,focus:update,Enter,Escape,focus:update,Enter,Tab,Tab,Enter"
+  # GH-262: the New version available notice; a shift first (Update with no moves reloads at once). GH-338: Update after a move autosaves and reloads the page, with no dialog, once the worker is active (the page is not idle for that, so wait:3000), so this records the startup restore offering the autosave, not the Update dialog the case was written for; a case that reaches that dialog is a follow-up (#366).
+  "report=keys&update=ready&keys=click:▶,focus:update,Enter,wait:3000,Escape,Tab"
   # GH-243: Share opens on Copy link; Tab stays inside it; Escape puts focus back on Share.
   "report=keys&keys=click:Share,Tab,Tab,Tab,Tab,Escape"
   # GH-267: the labels toggle is a check box; Space and Enter flip it, and focus stays on it.
@@ -90,7 +90,7 @@ queries=(
   # GH-289: step 6's redraw (3 s after step 5) under an open Labels dialog keeps focus on OK or Cancel, never the page body; Escape then closes it.
   "report=keys&mode=tutorial&step=5&keys=4,focus:dialog-ok,wait:3500,Escape"
   "report=keys&mode=tutorial&step=5&keys=4,focus:dialog-cancel,wait:3500,Escape"
-  # GH-289: 9 replays the tutorial at once with no moves, focus on the board. After a move it asks first, opening on Cancel; Escape returns to the board, or to Tutorial for a click on it; a cancelled Save returns to Tutorial.
+  # GH-289: 9 replays the tutorial at once with no moves, focus on the board. GH-338: after a move it autosaves first and starts at once; the question it used to ask (`Save your game first?`, opening on Cancel) appears only when the autosave fails, and no case reaches it now (#366). Tab goes on from the board.
   "report=keys&keys=9"
   "report=keys&keys=click:▶,9,Tab,Tab,Tab,Escape"
   "report=keys&keys=click:▶,focus:tutorial-replay,Enter,Tab,Tab,Enter,Escape"
@@ -130,7 +130,7 @@ log="$(cd "$project" && ./gradlew -q :web:jsBrowserDistribution 2>&1)" || {
 actual="$("$here/measure.sh" "${queries[@]}" | perl -pe '
   s/said "[^"]*\bNow \K\d+/N/;
   s/(said "[^"]*\bNow )[a-z-]+(?=")/${1}W/;
-  s/said "\KRow 1: [^"]*(?=")/BOARD/;
+  s/said "\KRow 1: [^"]*(?=")/BOARD/ unless /\| grid (?:table|grid) /;
   s{(?:said|name) "\K[^"]*}{$& =~ s/\d+/N/gr =~ s/\b(?:Row|Column) N (?:left|right|up|down)\b/LINE N DIR/gr}ge if /^\S+ solution /;
   if (/\| grid (?:table|grid) /) { s{(?:said|row1) "\K[^"]*}{$& =~ s/\d+/N/gr =~ s/\b(?:alpha|bravo|charlie|delta|echo|foxtrot|golf|hotel|india|juliet|kilo|lima|mike|november|oscar|papa|quebec|romeo|sierra|tango|uniform|victor|whiskey|x-ray|yankee|zulu|beta|gamma|epsilon|zeta|eta|theta|iota|kappa|lambda|mu|nu|xi|omicron|pi|rho|sigma|tau|upsilon|phi|chi|psi|omega|Greek question mark)\b/W/gr =~ s/(?:Анна|Борис|Василий|Григорий|Дмитрий|Елена|Женя|Зинаида|Иван|Константин|Леонид|Мария|Николай|Ольга|Павел|Роман|Семён|Тамара|Ульяна|Фёдор|Харитон|Цапля|Человек|Шура|Щука|Эхо|Юрий|Яков)/W/gr =~ s/, (?:in place|an ihrem Platz|на месте)//gr =~ s/\b(tile|move)s?\b/$1s/gr}ge; s/in-place \K\d+/N/ }')"
 if grep -q '^TIMEOUT' <<<"$actual"; then
