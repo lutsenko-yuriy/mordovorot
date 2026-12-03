@@ -9,6 +9,7 @@
 <style>iframe { border: 0; display: block; margin: 0 0 10px; }</style>
 <pre id="out">pending</pre>
 <div id="frames"></div>
+<script src="wait.js"></script>
 <script src="keys.js"></script>
 <script src="modes.js"></script>
 <script>
@@ -42,12 +43,15 @@ const toolbarRows = Number(q.get("rows") || 1);
 const fit = q.get("fit") || "window"; // window | scroll
 // Mordie's longest line, so its spot is as tall as it gets.
 const LONG = "Found one in 99 moves, but maybe there's a shorter one! Can you beat it?";
-const wait = ms => new Promise(r => setTimeout(r, ms));
+// How long the offline worker may take to install and activate, and the update notice to follow (GH-262).
+const WORKER_ACTIVE_MS = 20000;
 const round = r => r && `${Math.round(r.left)},${Math.round(r.top)}`;
 const results = [];
 
 /** A button's text as heard: a toolbar button's digit (GH-171) and a radio's mark are aria-hidden. */
 const heardText = el => [...el.childNodes].filter(n => !n.getAttribute?.("aria-hidden")).map(n => n.textContent).join("").trim();
+
+const hasButton = (doc, text) => [...doc.querySelectorAll("button")].some(b => heardText(b) === text);
 
 function clickText(doc, text) {
     const b = [...doc.querySelectorAll("button")].find(b => heardText(b) === text);
@@ -123,7 +127,7 @@ async function qrReadback(win, label) {
  *  differed between runs (GH-153). */
 async function styles(win) {
     const doc = win.document;
-    await Promise.race([Promise.all(doc.getAnimations().map(a => a.finished.catch(() => {}))), wait(5000)]);
+    await waitFor(() => !finiteAnimations(doc).length, 5000);
     return [doc.documentElement, ...doc.documentElement.querySelectorAll("*")].map(el => {
         const style = win.getComputedStyle(el), props = {};
         for (const p of style) props[p] = style.getPropertyValue(p);
@@ -135,8 +139,7 @@ async function styles(win) {
  *  every file is cached; then the server answers 503 to everything, like a device with no connection. */
 async function goOffline() {
     const reg = await navigator.serviceWorker.register(`/${variant}/offline-worker.js`, { scope: `/${variant}/` });
-    for (let i = 0; i < 100 && reg.active?.state !== "activated"; i++) await wait(200);
-    if (reg.active?.state !== "activated") return false;
+    if (!await waitFor(() => reg.active?.state === "activated", WORKER_ACTIVE_MS, 200)) return false;
     await fetch("/offline", { method: "POST" });
     return true;
 }
@@ -146,21 +149,15 @@ async function goOffline() {
 async function offlineReport(win, label) {
     const doc = win.document;
     const rendered = !!doc.querySelector(".tile");
-    // Mordie lights Give Up once his search has found a solution, at a check every few shifts (as in
-    // mode=solution); the search is the worker script, fetched from the cache.
-    let searched = false;
-    for (let i = 0; i < 80 && !searched; i++) {
-        const arrows = [...doc.querySelectorAll(".arrow")];
-        arrows[i % 2 ? 0 : arrows.length - 1]?.click();
-        await wait(400);
-        searched = doc.querySelector(".give-up button")?.disabled === false;
-    }
+    // The search is the worker script, fetched from the cache (untilGiveUp, modes.js).
+    const searched = await untilGiveUp(win);
     const opened = async button => {
         clickText(doc, button);
-        await wait(300);
-        const dialog = !!doc.querySelector(".dialog");
+        const dialog = !!await waitFor(() => doc.querySelector(".dialog"), 2000);
+        await settled(win);
         clickText(doc, "Cancel") || clickText(doc, "OK") || doc.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
-        await wait(300);
+        await waitFor(() => !doc.querySelector(".dialog"), 2000);
+        await settled(win);
         return dialog;
     };
     const save = await opened("Save"), share = await opened("Share");
@@ -171,7 +168,7 @@ async function offlineReport(win, label) {
 /** GH-262: update=ready. The page registers the worker itself. Once it is active, the next worker script is a new
  *  version, and reloading finds it; the notice shows when every file of it is cached. */
 async function findNewVersion(f) {
-    const active = await Promise.race([f.contentWindow.navigator.serviceWorker.ready.then(() => true), wait(20000).then(() => false)]);
+    const active = await Promise.race([f.contentWindow.navigator.serviceWorker.ready.then(() => true), wait(WORKER_ACTIVE_MS).then(() => false)]);
     if (!active) return false;
     await fetch("/next-version", { method: "POST" });
     if (uncontrolled) {
@@ -227,12 +224,16 @@ async function runCase(size, board) {
         return;
     }
     const win = f.contentWindow;
-    await wait(400);
+    // The page's first screen: a dialog (the size picker, the restore offer, a share link's labels prompt) or, for the
+    // tutorial and a link carrying progress, the board at once.
+    await waitFor(() => win.document.querySelector(".dialog") || (mode === "tutorial" || mode === "shared-progress") && win.document.querySelector(".tile"), 10000);
+    await settled(win);
     // With saves, startup offers to restore one: Cancel it, unless restore=1 keeps that dialog (GH-251).
     const keepRestore = seeded && q.get("restore") === "1";
     if (seeded && !keepRestore) {
         clickText(win.document, "Cancel");
-        await wait(300);
+        await waitFor(() => hasButton(win.document, `${board}x${board}`), 2000);
+        await settled(win);
     }
     // With no saves, startup asks for a size.
     const pick = `${board}x${board}`;
@@ -240,32 +241,32 @@ async function runCase(size, board) {
     let picked = keepRestore || mode.startsWith("shared-") || mode === "tutorial" || clickText(win.document, pick);
     if (!picked) {
         clickText(win.document, "New");
-        await wait(200);
+        await waitFor(() => hasButton(win.document, pick), 2000);
         picked = clickText(win.document, pick);
     }
-    await wait(400);
+    await settled(win);
     await setUpMode(win, mode, Number(q.get("step") || 1));
     if (install) {
         offerInstall(win);
-        await wait(100);
+        await settled(win);
         if (install === "installed") win.dispatchEvent(new win.Event("appinstalled"));
-        await wait(100);
+        await settled(win);
     }
     if (update) {
-        for (let i = 0; i < 100 && !win.document.querySelector(".footer .update"); i++) await wait(200);
-        await wait(100);
+        await waitFor(() => win.document.querySelector(".footer .update"), WORKER_ACTIVE_MS, 200);
+        await settled(win);
     }
     if (uncontrolled) {
         win.stillHere = true;
         const noticed = !!win.document.querySelector(".footer .update");
         clickText(win.document, "Update");
-        for (let i = 0; i < 50 && f.contentWindow.stillHere; i++) await wait(200);
+        await waitFor(() => !f.contentWindow.stillHere, 10000, 200);
         const reloaded = !f.contentWindow.stillHere;
         results.push(`${noticed && reloaded ? "OK  " : "BAD "}${variant} update uncontrolled ${w}x${h}: notice ${noticed ? "shown" : "MISSING"}, Update ${reloaded ? "reloaded the page" : "DID NOT RELOAD"}`);
         f.remove();
         return;
     }
-    await wait(100);
+    await settled(win);
     const solution = win.document.querySelector(".app.solution") ? " [solution]" : "";
     // GH-168: the root's font size, when --text-size or the page made it other than the standard 16px.
     // Not in a styles case's name, which pairs branch with master: their sizes may differ, and the

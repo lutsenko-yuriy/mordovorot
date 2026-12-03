@@ -52,6 +52,24 @@ The scripts work with GNU and BSD `sed` (the `touch` variant's rewrite of the CS
 really forces the touch rules, and they fail with a message when the bundle has no touch rules to rewrite.
 `tests/test_lib.py` (run in CI) covers `lib.sh`'s variant rewrite, the per-query profiles and the wait for the server.
 
+### Writing a case without a sleep (GH-363)
+
+A step is done when the page has nothing left to do, not after a guessed number of milliseconds. `wait.js` (loaded
+before `keys.js` and `modes.js`, copied into the site by `make_work`) gives two helpers:
+
+- `settled(win)`: the page is loaded, has no short timer or animation frame pending, no animation or transition that
+  will end (an infinite one, such as the tutorial's halo, is ignored), and has drawn two frames after that. It
+  resolves `false` after 5 s, and a keys line then ends ` | UNSETTLED`, so a page that never goes idle shows in the
+  diff instead of passing silently. It counts the page's own `setTimeout` and `requestAnimationFrame` calls (wrapped on
+  the frame's window the first time it is asked, again after a reload), so a new timer in the page needs nothing here;
+  a timer set before the first `settled` is not counted.
+- `waitFor(() => condition, timeout)`: polls until the condition is truthy, or resolves `false` at the timeout. Use it
+  to wait for a particular thing (a dialog, a button), then `settled` for the redraw and the fade-in.
+
+`wait:<ms>` in a keys case is only for a page timer longer than a second, which `settled` leaves out (the tutorial's
+3 s pause, `WebTutorial.PAUSE_MS`). Mordie's search is a worker: `untilGiveUp(win)` (`modes.js`) shifts until Give Up
+lights up. Don't add a bare `await wait(n)` to a case; if a case seems to need one, name what it waits for and wait for that.
+
 Query options (harness.html):
 
 | Option | Default | Meaning |

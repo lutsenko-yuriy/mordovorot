@@ -765,6 +765,7 @@ ring and `inert` after each; `keys_check.sh` diffs the GH-163 dialog flows again
 `fit=scroll` checks a page allowed to scroll at larger text. `input=keyboard` and `layout=left` (GH-171) seed
 the preferences.
 `lib.sh`, which both scripts share, is tested in `tests.yml` too (GH-363): the touch variant's portable `sed`, a Chrome profile of its own for each query, and the wait for the server.
+No step waits a guessed time (GH-363): `wait.js` has `waitFor` (poll a condition) and `settled` (the page is loaded and has no short timer, animation frame or finite animation pending, counted by wrapping the frame's `setTimeout` and `requestAnimationFrame`); a keys line ends ` | UNSETTLED` when the page never goes idle.
 
 ## Dependencies
 

@@ -13,39 +13,38 @@ async function setUpMode(win, mode, step) {
         const shifts = [0, 1, 2, 4, 5];
         for (const key of asked.slice(0, shifts[step - 1])) {
             win.document.querySelector(`[data-focus="${key}"]`)?.click();
-            await wait(300);
+            await settled(win);
         }
     }
     if (mode === "solution") {
-        // Mordie reveals its solution at a check every 5 shifts, so keep shifting until Give Up lights up.
-        for (let i = 0; i < 80 && win.document.querySelector(".give-up button")?.disabled !== false; i++) {
-            const arrows = [...win.document.querySelectorAll(".arrow")];
-            arrows[i % 2 ? 0 : arrows.length - 1]?.click();
-            await wait(400);
-        }
+        await untilGiveUp(win);
         clickText(win.document, "Give Up");
-        await wait(300);
+        await waitFor(() => hasButton(win.document, "Yes"), 2000);
         clickText(win.document, "Yes");
-        await wait(500);
+        await waitFor(() => win.document.querySelector(".app.solution"), 5000);
+        await settled(win);
     }
     const line = win.document.querySelector(".mordie .line");
     if (line && mode !== "offline") line.innerHTML = `<span class="name">Mordie:</span> ${LONG}`;
     if (mode === "dialog") {
         // By its focus key, not its English text (GH-313): in lang=de and lang=ru the button isn't called Labels, so the dialog never opened.
         win.document.querySelector('[data-focus="labels"]')?.click();
-        await wait(300);
+        await waitFor(() => win.document.querySelector(".dialog"), 2000);
+        await settled(win);
     }
     if (mode === "alphabet-hint") {
         // GH-332: the Hint button's dialog; pair it with `labels=` for a letter scheme, as under Numbers the button is dimmed and nothing opens.
         win.document.querySelector('[data-focus="alphabet-hint"]')?.click();
-        await wait(300);
+        // A dimmed Hint opens nothing, so this waits for the page to be idle, not for a dialog.
+        await settled(win);
     }
     if (mode === "share") {
         // One move first (GH-272): at 0 moves the progress toggle is dimmed.
         win.document.querySelector(".arrow")?.click();
-        await wait(300);
+        await settled(win);
         clickText(win.document, "Share");
-        await wait(300);
+        await waitFor(() => win.document.querySelector(".dialog"), 2000);
+        await settled(win);
     }
 }
 
@@ -57,4 +56,19 @@ function offerInstall(win) {
     offer.prompt = () => { win.installPrompts++; return Promise.resolve(); };
     offer.userChoice = Promise.resolve({ outcome: "dismissed" });
     win.dispatchEvent(offer);
+}
+
+/** GH-363: shifts until Mordie lights Give Up, within [budget] ms. He reveals his solution at a check every 5 shifts, once his
+ *  search (a worker) has found it, so a step is a shift and the page idle, not a guessed pause; the 50 ms only spaces the checks
+ *  for the worker. Resolves whether Give Up is lit. */
+async function untilGiveUp(win, budget = 30000) {
+    const doc = win.document, until = Date.now() + budget;
+    const lit = () => doc.querySelector(".give-up button")?.disabled === false;
+    for (let i = 0; !lit() && Date.now() < until; i++) {
+        const arrows = [...doc.querySelectorAll(".arrow")];
+        arrows[i % 2 ? 0 : arrows.length - 1]?.click();
+        await settled(win, 2000);
+        await wait(50);
+    }
+    return lit();
 }

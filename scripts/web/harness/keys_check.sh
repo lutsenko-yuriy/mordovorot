@@ -41,7 +41,7 @@ queries=(
   "report=keys&keys=click:Labels,ArrowDown,ArrowDown,ArrowUp,focus:label-group-latin,Enter,ArrowDown,Escape"
   # GH-323: a group of 0-based schemes: its header opens it, and its rows are named like the 1-based ones'.
   "report=keys&keys=click:Labels,focus:label-group-numbers_from_0,Enter,ArrowDown,Escape"
-  # GH-262: the New version available notice. Update with no moves reloads, so a shift first; the dialog opens on Cancel, Escape and Cancel return to Update.
+  # GH-262: the New version available notice; a shift first (Update with no moves reloads at once). GH-338: Update after a move autosaves and reloads the page, with no dialog, so this records what follows the reload (the startup restore offering the autosave), not the Update dialog the case was written for; a case that reaches that dialog is a follow-up (GH-363).
   "report=keys&update=ready&keys=click:▶,focus:update,Enter,Escape,focus:update,Enter,Tab,Tab,Enter"
   # GH-243: Share opens on Copy link; Tab stays inside it; Escape puts focus back on Share.
   "report=keys&keys=click:Share,Tab,Tab,Tab,Tab,Escape"
@@ -129,8 +129,10 @@ log="$(cd "$project" && ./gradlew -q :web:jsBrowserDistribution 2>&1)" || {
 # row's cells are in place.
 actual="$("$here/measure.sh" "${queries[@]}" | perl -pe '
   s/said "[^"]*\bNow \K\d+/N/;
+  s/(said "[^"]*\bNow )[a-z-]+(?=")/${1}W/;
+  s/said "\KRow 1: [^"]*(?=")/BOARD/;
   s{(?:said|name) "\K[^"]*}{$& =~ s/\d+/N/gr =~ s/\b(?:Row|Column) N (?:left|right|up|down)\b/LINE N DIR/gr}ge if /^\S+ solution /;
-  if (/\| grid (?:table|grid) /) { s{(?:said|row1) "\K[^"]*}{$& =~ s/\d+/N/gr =~ s/\b(?:alpha|bravo|charlie|delta|echo|foxtrot|golf|hotel|india|juliet|kilo|lima|mike|november|oscar|papa|quebec|romeo|sierra|tango|uniform|victor|whiskey|x-ray|yankee|zulu|beta|gamma|epsilon|zeta|eta|theta|iota|kappa|lambda|mu|nu|xi|omicron|pi|rho|sigma|tau|upsilon|phi|chi|psi|omega|Greek question mark)\b/W/gr =~ s/(?:Анна|Борис|Василий|Григорий|Дмитрий|Елена|Женя|Зинаида|Иван|Константин|Леонид|Мария|Николай|Ольга|Павел|Роман|Семён|Тамара|Ульяна|Фёдор|Харитон|Цапля|Человек|Шура|Щука|Эхо|Юрий|Яков)/W/gr =~ s/, in place//gr =~ s/\b(tile|move)s?\b/$1s/gr}ge; s/in-place \K\d+/N/ }')"
+  if (/\| grid (?:table|grid) /) { s{(?:said|row1) "\K[^"]*}{$& =~ s/\d+/N/gr =~ s/\b(?:alpha|bravo|charlie|delta|echo|foxtrot|golf|hotel|india|juliet|kilo|lima|mike|november|oscar|papa|quebec|romeo|sierra|tango|uniform|victor|whiskey|x-ray|yankee|zulu|beta|gamma|epsilon|zeta|eta|theta|iota|kappa|lambda|mu|nu|xi|omicron|pi|rho|sigma|tau|upsilon|phi|chi|psi|omega|Greek question mark)\b/W/gr =~ s/(?:Анна|Борис|Василий|Григорий|Дмитрий|Елена|Женя|Зинаида|Иван|Константин|Леонид|Мария|Николай|Ольга|Павел|Роман|Семён|Тамара|Ульяна|Фёдор|Харитон|Цапля|Человек|Шура|Щука|Эхо|Юрий|Яков)/W/gr =~ s/, (?:in place|an ihrem Platz|на месте)//gr =~ s/\b(tile|move)s?\b/$1s/gr}ge; s/in-place \K\d+/N/ }')"
 if grep -q '^TIMEOUT' <<<"$actual"; then
   echo "$actual" >&2
   exit 2

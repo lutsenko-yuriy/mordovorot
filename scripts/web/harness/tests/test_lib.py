@@ -4,6 +4,7 @@ query, and waiting for the server by asking it.
 Run: python -m unittest discover -s scripts/web/harness/tests -t scripts/web/harness
 """
 
+import re
 import shutil
 import socket
 import subprocess
@@ -25,6 +26,17 @@ def free_port():
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
         return s.getsockname()[1]
+
+
+class MakeWorkTest(unittest.TestCase):
+
+    def test_the_site_gets_every_script_harness_html_loads(self):
+        loaded = re.findall(r'<script src="([^"]+)"', (HARNESS / "harness.html").read_text())
+        self.assertIn("wait.js", loaded)
+        result = bash(f'here="{HARNESS}"; text_size=100; make_work; ls "$work/site"')
+        self.assertEqual(0, result.returncode, result.stderr)
+        site = result.stdout.split()
+        self.assertEqual([], [name for name in ["harness.html", *loaded] if name not in site])
 
 
 class AddVariantTest(unittest.TestCase):

@@ -10,10 +10,11 @@ async function runKeys(win, steps, label) {
         const region = win.document.getElementById("announcer");
         if (region) region.textContent = "";
         const how = play(win, step);
-        // GH-289: wait:<ms> lets a timer fire (the tutorial's 3 s pause) with the screen as the steps left it.
-        if (step.startsWith("wait:")) await new Promise(r => setTimeout(r, Number(step.slice(5))));
-        await redrawn(win);
-        lines.push(`${label} | ${step} ${how} -> ${snapshot(win)}`);
+        // GH-289: wait:<ms> lets a page timer longer than a step waits for (the tutorial's 3 s pause, WebTutorial.PAUSE_MS) fire with the screen as the steps left it.
+        if (step.startsWith("wait:")) await wait(Number(step.slice(5)));
+        // GH-363: the page has nothing pending (wait.js); a page that never goes idle shows in the diff instead of passing silently.
+        const idle = await settled(win);
+        lines.push(`${label} | ${step} ${how} -> ${snapshot(win)}${idle ? "" : " | UNSETTLED"}`);
     }
     return lines;
 }
@@ -67,13 +68,6 @@ function tab(doc, from, back) {
     const next = order[order.indexOf(from) + (back ? -1 : 1)] || (order.includes(from) ? null : order[back ? order.length - 1 : 0]);
     if (next) next.focus();
     else doc.activeElement?.blur();
-}
-
-/** Two frames, so the page has rebuilt #app, then a moment for the flow the key resumed and for
- *  DomAnnouncer's 100 ms refill of the live region. */
-async function redrawn(win) {
-    for (let i = 0; i < 2; i++) await new Promise(r => win.requestAnimationFrame(r));
-    await new Promise(r => setTimeout(r, 150));
 }
 
 function snapshot(win) {
