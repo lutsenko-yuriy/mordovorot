@@ -96,10 +96,10 @@ if ! build_web "$project"; then
   exit 2
 fi
 
-add_variant "$dist" mouse mouse
-add_variant "$dist" touch touch
-add_variant "$baseline" master mouse
-add_variant "$baseline" master-touch touch
+add_variant "$dist" mouse mouse || exit 2
+add_variant "$dist" touch touch || exit 2
+add_variant "$baseline" master mouse || exit 2
+add_variant "$baseline" master-touch touch || exit 2
 all=()
 for variant in mouse touch master master-touch; do
   python3 "$here/styles_diff.py" seed "$work/site/$variant" || exit 2

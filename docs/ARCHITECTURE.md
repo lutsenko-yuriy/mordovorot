@@ -764,6 +764,7 @@ ring and `inert` after each; `keys_check.sh` diffs the GH-163 dialog flows again
 `--text-size=<percent>` (GH-168) sets the throwaway profile's font size for both scripts, and
 `fit=scroll` checks a page allowed to scroll at larger text. `input=keyboard` and `layout=left` (GH-171) seed
 the preferences.
+`lib.sh`, which both scripts share, is tested in `tests.yml` too (GH-363): the touch variant's portable `sed`, a Chrome profile of its own for each query, and the wait for the server.
 
 ## Dependencies
 
