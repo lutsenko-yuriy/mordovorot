@@ -13,6 +13,12 @@ A record of all versioned releases. For planned work and known issues, see @docs
 - ...
 -->
 
+## [0.61.2] — 2026-12-03 (PR #365 merged)
+
+### Added
+
+- [wip] [test] (PR #365) GH-363: WU1 of 2, harness `lib.sh`: each query runs on a Chrome profile of its own (a shared one leaked one query's saved settings into the next), the touch variant's `sed` works with GNU and BSD `sed` (on Linux it was silently the mouse bundle) and fails loudly when the bundle has no touch rules, the server is asked instead of waited for, and `tests/test_lib.py` covers them in CI.
+
 ## [0.61.1] — 2026-11-27 (PR #364 merged)
 
 ### Added
