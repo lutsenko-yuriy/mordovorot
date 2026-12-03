@@ -104,6 +104,19 @@ function measure(win, label) {
 
 /** GH-243: draws the open Share dialog's QR code to a canvas, in the colours the page paints it, and
  *  has Chrome's BarcodeDetector read it back: `OK` when the text is the link field's. */
+// GH-366: filler entries of the size the quota still takes, halving until a 1-character one no longer fits. Their keys
+// are not the game's (`mordovorot.`), so it never reads them.
+function fillStorage() {
+    for (let size = 1 << 20, n = 0; size > 0;) {
+        try {
+            localStorage.setItem(`harness.filler.${n}`, "x".repeat(size));
+            n++;
+        } catch (e) {
+            size >>= 1;
+        }
+    }
+}
+
 async function qrReadback(win, label) {
     if (!("BarcodeDetector" in window)) return `NO-DETECTOR ${label}`;
     const doc = win.document;
@@ -215,6 +228,8 @@ async function runCase(size, board) {
     for (const name of named("saves")) localStorage.setItem(`mordovorot.save.${name}`, `4\n${[...Array(16).keys()].join(" ")}\n0\n`);
     for (const name of named("corrupt")) localStorage.setItem(`mordovorot.save.${name}`, "not a save");
     const seeded = named("saves").length + named("corrupt").length > 0;
+    // GH-366: storage=full leaves no room, so a save the game writes throws a quota error, as on a phone with no space.
+    if (q.get("storage") === "full") fillStorage();
     f.src = `/${variant}/index.html${modeFragment(mode)}`;
     document.getElementById("frames").append(f);
     await new Promise(r => f.onload = r);
