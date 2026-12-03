@@ -110,7 +110,9 @@ run_queries() {
   local query before browser profile i n=0 timed_out=0
   for query in "$@"; do
     before=$(grep -c '^#done' "$results")
-    profile="$(query_profile $((++n)))"
+    # The count is bumped here, not inside $(...), which would lose it.
+    n=$((n + 1))
+    profile="$(query_profile "$n")"
     "$chrome" --headless=new --user-data-dir="$profile" "http://127.0.0.1:$port/harness.html?$query" \
       >/dev/null 2>&1 &
     browser=$!

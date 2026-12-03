@@ -122,6 +122,48 @@ class QueryProfileTest(unittest.TestCase):
         self.assertEqual([], list(profile.iterdir()))
 
 
+class RunQueriesTest(unittest.TestCase):
+    """run_queries over a stub in place of Chrome: it records the profile it was given and what the profile held."""
+
+    STUB = """#!/bin/bash
+for arg in "$@"; do [[ "$arg" == --user-data-dir=* ]] && dir="${arg#*=}"; done
+echo "$dir" >>"$WORK/profiles.log"
+ls "$dir" | tr '\\n' ' ' >>"$WORK/held.log"; echo >>"$WORK/held.log"
+touch "$dir/leaked"
+echo '#done' >>"$WORK/results.txt"
+exec sleep 30
+"""
+
+    def setUp(self):
+        self.work = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.work)
+        (self.work / "profile/Default").mkdir(parents=True)
+        (self.work / "profile/Default/Preferences").write_text("{}")
+        (self.work / "results.txt").write_text("")
+        stub = self.work / "chrome"
+        stub.write_text(self.STUB)
+        stub.chmod(0o755)
+
+    def run_queries(self, *queries):
+        script = f'WORK="{self.work}"; export WORK; work="$WORK"; results="$WORK/results.txt"; chrome="$WORK/chrome"; port=1; max_wait_s=5; run_queries "$@"'
+        return bash(script, *queries)
+
+    def test_each_query_starts_on_a_clean_copy_and_its_profile_is_removed_afterwards(self):
+        result = self.run_queries("a=1", "b=2")
+        self.assertEqual(0, result.returncode, result.stderr)
+        profiles = (self.work / "profiles.log").read_text().split()
+        self.assertEqual(2, len(set(profiles)))
+        held = [line.split() for line in (self.work / "held.log").read_text().splitlines()]
+        self.assertEqual([["Default"], ["Default"]], held, "the second query saw nothing the first left")
+        self.assertEqual([], [p for p in profiles if Path(p).exists()])
+
+    def test_a_query_that_never_reports_is_named_and_fails(self):
+        (self.work / "chrome").write_text("#!/bin/bash\nexec sleep 30\n")
+        result = self.run_queries("a=1")
+        self.assertEqual(1, result.returncode)
+        self.assertIn("TIMEOUT a=1", result.stdout)
+
+
 class WaitForServerTest(unittest.TestCase):
 
     def serve(self, token, port):
