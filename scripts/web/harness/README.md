@@ -68,7 +68,7 @@ before `keys.js` and `modes.js`, copied into the site by `make_work`) gives two 
 
 `wait:<ms>` in a keys case is only for a page timer longer than a second, which `settled` leaves out (the tutorial's
 3 s pause, `WebTutorial.PAUSE_MS`); `wait:reload` waits for the page to reload (Update, once the worker is active), which
-`settled` can't see. Mordie's search is a worker: `untilGiveUp(win)` (`modes.js`) shifts until Give Up
+`settled` can't see; a line ends ` | NO RELOAD` when none came within 20 s. Mordie's search is a worker: `untilGiveUp(win)` (`modes.js`) shifts until Give Up
 lights up. Don't add a bare `await wait(n)` to a case; if a case seems to need one, name what it waits for and wait for that.
 
 Query options (harness.html):

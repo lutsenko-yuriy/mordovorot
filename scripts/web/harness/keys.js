@@ -8,6 +8,7 @@ async function runKeys(win, steps, label) {
     // The document the previous step started on: wait:reload waits for another one.
     let before = win.document;
     for (const step of steps) {
+        let reloaded = true;
         const startedOn = win.document;
         // Emptied, so the step's line shows only what that step says.
         const region = win.document.getElementById("announcer");
@@ -15,12 +16,12 @@ async function runKeys(win, steps, label) {
         const how = play(win, step);
         // GH-289: wait:<ms> lets a page timer longer than settled waits for (the tutorial's 3 s pause, WebTutorial.PAUSE_MS) fire with the screen as the steps left it.
         // GH-363: wait:reload waits for the page to reload, which Update does once the worker is active: nothing settled can see.
-        if (step === "wait:reload") await waitFor(() => win.document !== before && pendingOf(win) && win.document.readyState === "complete", RELOAD_MS);
+        if (step === "wait:reload") reloaded = await waitFor(() => win.document !== before && pendingOf(win) && win.document.readyState === "complete", RELOAD_MS);
         else if (step.startsWith("wait:")) await wait(Number(step.slice(5)));
         before = startedOn;
         // GH-363: the page has nothing pending (wait.js); a page that never goes idle shows in the diff instead of passing silently.
         const idle = await settled(win);
-        lines.push(`${label} | ${step} ${how} -> ${snapshot(win)}${idle ? "" : " | UNSETTLED"}`);
+        lines.push(`${label} | ${step} ${how} -> ${snapshot(win)}${reloaded ? "" : " | NO RELOAD"}${idle ? "" : " | UNSETTLED"}`);
     }
     return lines;
 }
