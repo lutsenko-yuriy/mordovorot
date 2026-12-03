@@ -123,6 +123,8 @@ log="$(cd "$project" && ./gradlew -q :web:jsBrowserDistribution 2>&1)" || {
   echo "$log" >&2
   exit 2
 }
+# GH-363: the random board also shows in `Now <phonetic word>` on a non-grid line (-> `Now W`) and in a Read board
+# announcement on a non-grid line (-> `said "BOARD"`); German and Russian `in place` are stripped on grid lines like English.
 # mode=solution plays a random board, so its solution's length and steps vary: those lines keep
 # only the shape of what's said, e.g. `Step N of N: LINE N DIR N`. So do the play board's tiles
 # on grid lines (GH-167): the numbers and phonetic letters said and counted, and which of the first
