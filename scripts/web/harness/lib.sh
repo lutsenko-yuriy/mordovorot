@@ -89,7 +89,7 @@ wait_for_server() {
       echo "serve.py exited before it answered on port $1 (is the port already in use?)" >&2
       return 1
     fi
-    [[ "$(curl -sf --noproxy '*' "http://127.0.0.1:$1/harness-token.txt")" == "$3" ]] && return 0
+    [[ "$(curl -sf --max-time 1 --noproxy '*' "http://127.0.0.1:$1/harness-token.txt")" == "$3" ]] && return 0
     sleep 0.1
   done
   echo "serve.py did not answer on port $1 with this run's token ($tries tries of 0.1 s)" >&2
