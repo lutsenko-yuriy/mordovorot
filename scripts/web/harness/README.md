@@ -52,6 +52,25 @@ The scripts work with GNU and BSD `sed` (the `touch` variant's rewrite of the CS
 really forces the touch rules, and they fail with a message when the bundle has no touch rules to rewrite.
 `tests/test_lib.py` (run in CI) covers `lib.sh`'s variant rewrite, the per-query profiles and the wait for the server.
 
+### Writing a case without a sleep (GH-363)
+
+A step is done when the page has nothing left to do, not after a guessed number of milliseconds. `wait.js` (loaded
+before `keys.js` and `modes.js`, copied into the site by `make_work`) gives two helpers:
+
+- `settled(win)`: the page is loaded, has no short timer or animation frame pending, no animation or transition that
+  will end (an infinite one, such as the tutorial's halo, is ignored), and has drawn two frames after that. It
+  resolves `false` after 5 s, and a keys line then ends ` | UNSETTLED`, so a page that never goes idle shows in the
+  diff instead of passing silently. It counts the page's own `setTimeout` and `requestAnimationFrame` calls (wrapped on
+  the frame's window the first time it is asked, again after a reload), so a new timer in the page needs nothing here;
+  a timer set before the first `settled` is not counted.
+- `waitFor(() => condition, timeout)`: polls until the condition is truthy, or resolves `false` at the timeout. Use it
+  to wait for a particular thing (a dialog, a button), then `settled` for the redraw and the fade-in.
+
+`wait:<ms>` in a keys case is only for a page timer longer than a second, which `settled` leaves out (the tutorial's
+3 s pause, `WebTutorial.PAUSE_MS`); `wait:reload` waits for the page to reload (Update, once the worker is active), which
+`settled` can't see; a line ends ` | NO RELOAD` when none came within 20 s. Mordie's search is a worker: `untilGiveUp(win)` (`modes.js`) shifts until Give Up
+lights up. Don't add a bare `await wait(n)` to a case; if a case seems to need one, name what it waits for and wait for that.
+
 Query options (harness.html):
 
 | Option | Default | Meaning |
@@ -161,13 +180,13 @@ scripts/web/harness/keys_check.sh
 ```
 
 `report=keys` plays the steps in `keys` against the screen `mode` leaves, and prints a line for
-that screen, then one after each step, once the page has redrawn:
+that screen, then one after each step, once the page is `settled` (`wait.js`; a line that never settles ends ` | UNSETTLED`):
 
 ```
 mouse play 1200x800 4x4 | S-Tab page -> focus label-group-numbers role button name "Numbers" | dialog "Tile labels" | ring solid | keyboard yes | inert DIV.stage DIV.panel FOOTER.footer | said -
 ```
 
-A step is `click:<button text>` (a mouse click), `focus:<data-focus key>`, `wait:<ms>` (waits that long, so a timer such as the tutorial's 3 s pause can fire between steps, GH-289), or a key: `Tab`,
+A step is `click:<button text>` (a mouse click), `focus:<data-focus key>`, `wait:<ms>` (waits that long, so a timer such as the tutorial's 3 s pause can fire between steps, GH-289), `wait:reload` (waits for the page to reload, GH-363), or a key: `Tab`,
 `S-Tab` (Shift+Tab), `Escape`, `Enter`, `Space`, `ArrowUp` and the like, sent as a `keydown` to
 the focused control; `fire:appinstalled` (GH-360) sends the page the browser's `appinstalled` event, `R-` before a key is its auto-repeat while held (`R-Enter`, GH-164), and `@` after one names its position (`ц@KeyW`, GH-200). A synthetic key gets no default action, so when the page doesn't take it
 (`preventDefault`), the harness does what the browser would: Tab moves to the next control in

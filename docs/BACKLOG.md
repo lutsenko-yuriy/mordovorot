@@ -8,7 +8,7 @@ The `## In Progress` section at the top is the one exception — it is maintaine
 
 ## In Progress
 
-- GH-363: Investigate and replace fixed waits in the headless harness with condition waits (WU1/2 merged; WU2 pending)
+_(nothing in progress)_
 
 ---
 

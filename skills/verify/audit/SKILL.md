@@ -34,6 +34,8 @@ Read the full source of any changed domain, data, or integration files. Do not r
 
 Never run `git checkout`, `git switch` or `git stash` in the working tree - other sessions may share it with uncommitted work (GH-78). Read other revisions with `git show <rev>:<path>`.
 
+If the audit runs the harness (`scripts/web/harness/`), run it on a real copy: `cp -RL` the built bundle and the harness scripts into a scratch directory first, and give each script a port of its own (`PHONE_FIT_PORT`, `STYLES_DIFF_PORT`). `lib.sh`'s `add_variant` edits the bundle it is given, so a symlink or the repo's own `web/build/dist` is changed in place (GH-363: an audit's symlinked copy rewrote the real bundle). Don't run the 150 s `keys_check.sh` against the repo's build directory.
+
 ### 3. Check configuration files
 
 Look for related changes in manifests, lock files, env files, platform config.

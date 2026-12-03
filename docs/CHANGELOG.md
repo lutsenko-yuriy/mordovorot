@@ -13,6 +13,12 @@ A record of all versioned releases. For planned work and known issues, see @docs
 - ...
 -->
 
+## [0.61.3] — 2026-12-03 (PR #367 merged)
+
+### Added
+
+- [test] (PR #367) GH-363: WU2 of 2, the headless harness waits for conditions instead of guessed times: `wait.js` (`waitFor`, and `settled`, which counts the page's own timers, frames and animations), the 24 fixed `wait(` calls and `keys.js`'s frame wait replaced, a line ending ` | UNSETTLED` when the page never goes idle (which also ends a hang after a reload) and ` | NO RELOAD` for a `wait:reload` that sees none, two more random-board shapes in `keys_check.sh`'s normaliser, `tests/keys_expected.txt` regenerated after five identical runs (`keys_check.sh` 200 s to about 150 s), and the debrief.
+
 ## [0.61.2] — 2026-12-03 (PR #365 merged)
 
 ### Added
