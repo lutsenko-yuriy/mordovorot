@@ -40,6 +40,14 @@ scripts/web/harness/styles_diff.sh --text-size=200 --build-baseline ../master-di
 then says the page's root size (`text 24px`); at 16px it says nothing, so lines read as before.
 `report=styles` leaves it out, so a branch and a master case still pair up when their root sizes
 differ.
+
+Each query runs on a profile of its own (GH-363): a copy of that `Preferences` file, removed when the query ends, so what one
+query stored in `localStorage` (labels, layout, language, the tutorial's seen flag) never reaches the next, and
+the service workers and caches of one `mode=offline` or `update=` case don't either. Before this, one shared profile
+leaked those between queries, so a query could start with another's labels or on the wrong screen. The scripts also
+work with GNU and BSD `sed` (the `touch` variant's rewrite of the CSS and `web.js`), so on Linux `v=touch` really
+forces the touch rules, and they fail with a message when the bundle has no touch rules to rewrite. `tests/test_lib.py`
+(run in CI) covers `lib.sh`'s variant rewrite, per-query profiles and the wait for the server.
 `styles_diff.sh` sets it for both bundles.
 
 Query options (harness.html):
