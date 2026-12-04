@@ -13,6 +13,12 @@ A record of all versioned releases. For planned work and known issues, see @docs
 - ...
 -->
 
+## [0.61.8] — 2026-12-04 (PR #373 merged)
+
+### Changed
+
+- [wip] [app] (PR #373) GH-369: WU4 of 6, the web client's application and infrastructure get layer packages: `web.application` (`TutorialPreference`, `ShareTogglePreference`, `ShareLink`), `web.infrastructure.contracts` (`AppUpdates`, `AppInstall`, `Clipboard`, `PageAddress`), `web.infrastructure.storage` (was `web.storage`), `web.infrastructure.mordie` and `web.infrastructure.browser`. `safariDevice` and `installEntry` moved out of the `AppInstall` contract file into `InstallEntry.kt`, and `DomClipboard` takes the Share link field's key from `Main` instead of reading the presentation's `Focus`. 27 files moved with `git mv`, the 2005 tests all still run, `keys_check.sh` unchanged.
+
 ## [0.61.7] — 2026-12-04 (PR #372 merged)
 
 ### Changed
