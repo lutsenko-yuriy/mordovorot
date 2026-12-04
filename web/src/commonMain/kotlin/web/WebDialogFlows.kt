@@ -1,7 +1,7 @@
 package web
 
 import analytics.AnalyticsService
-import board_model.BoardSize
+import domain.board_model.BoardSize
 import texts.texts
 import viewmodel.DeleteResult
 import viewmodel.GameViewModel

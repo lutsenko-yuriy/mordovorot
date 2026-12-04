@@ -3,8 +3,8 @@ package web.scenario
 import texts.texts
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import mordie.SearchProgress
-import mordie.SolutionMove
+import domain.mordie.SearchProgress
+import domain.mordie.SolutionMove
 import storage.SavedMordie
 import storage.SavedMove
 import viewmodel.UnsolvableSaveChoice

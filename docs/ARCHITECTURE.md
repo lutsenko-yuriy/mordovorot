@@ -20,7 +20,7 @@ shared/                  # GH-41: the platform-independent game as Kotlin Multip
 │                          # JVM-only API fails the build. Packages are unchanged; main code is in
 │                          # `<module>/src/commonMain/kotlin/`, tests in `src/commonTest/kotlin/`
 ├── core/                # :shared:core
-│   └── board_model/
+│   └── domain/board_model/   # GH-369: package domain.board_model
 │       ├── BoardModel.kt    # Board interface (domain contract)
 │       ├── BoardSize.kt     # The valid board side range (MIN 3 / MAX 6 / DEFAULT 4) and its
 │       │                      # validation - the one place the range lives (GH-44, GH-160); VERY_LARGE
@@ -63,7 +63,8 @@ shared/                  # GH-41: the platform-independent game as Kotlin Multip
 │       ├── SavedPlayerResult.kt       # Gave up or solved, and the move count (GH-273)
 │       └── SavedMove.kt               # One step of that solution; mirrors mordie.SolutionMove (GH-126)
 ├── mordie/              # :shared:mordie (depends on kotlinx-coroutines-core)
-│   └── mordie/              # GH-83: the computer opponent - pure domain, no project imports
+│   └── domain/mordie/       # GH-83: the computer opponent - pure domain, no project imports (GH-369: package domain.mordie;
+│                              # BackgroundMordieSearch and SearchProtocol are in infrastructure.mordie, listed below)
 │       ├── MoveMetricHeuristic.kt   # Admissible lower bound in the GH-62 move metric:
 │       │                              # ceil(wrong-row tiles/n) + ceil(wrong-column tiles/n)
 │       ├── IdaStarSolver.kt         # Steppable IDA* (explicit stack, O(depth) memory): ruledOut,
@@ -82,10 +83,10 @@ shared/                  # GH-41: the platform-independent game as Kotlin Multip
 │       ├── MordieSearch.kt          # MordieSearch / SearchProgress / MordieSearchFactory (+ NONE) -
 │       │                              # the seam tests replace with FakeMordieSearchFactory;
 │       │                              # start(original, ruledOut, best) - best is the kept solution (GH-224)
-│       ├── BackgroundMordieSearch.kt # The real search: one throttled coroutine on
+│       ├── infrastructure/mordie/BackgroundMordieSearch.kt # The real search: one throttled coroutine on
 │       │                               # Dispatchers.Default stepping a BestSolutionSolver until proven (GH-222), or on 5x5+ until the fast answer is in (GH-260), publishing a volatile snapshot;
 │       │                               # onSnapshot forwards each one (the browser's worker, GH-218)
-│       ├── SearchProtocol.kt        # GH-218: the page <-> Web Worker messages as plain strings
+│       ├── infrastructure/mordie/SearchProtocol.kt # GH-218: the page <-> Web Worker messages as plain strings
 │       │                              # (start: arrangement + saved N + kept solution; progress, with the solution)
 │       ├── Mordie.kt                # Opponent state: shift count, 5-shift checks, opening/resume
 │       │                              # kind, found reveal, a shorter solution announced at a check

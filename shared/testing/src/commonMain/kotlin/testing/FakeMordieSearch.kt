@@ -1,9 +1,9 @@
 package testing
 
-import mordie.MordieSearch
-import mordie.MordieSearchFactory
-import mordie.SearchProgress
-import mordie.SolutionMove
+import domain.mordie.MordieSearch
+import domain.mordie.MordieSearchFactory
+import domain.mordie.SearchProgress
+import domain.mordie.SolutionMove
 
 /** A [MordieSearch] whose [progress] the test sets; records [cancel]. */
 class FakeMordieSearch(val original: IntArray, val ruledOut: Int, val best: List<SolutionMove>? = null) : MordieSearch {

@@ -1,13 +1,13 @@
 package web.scenario
 
-import board_model.Solvability
+import domain.board_model.Solvability
 import texts.texts
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import mordie.SearchProgress
+import domain.mordie.SearchProgress
 import web.Arrow
 import web.WebDialog
 

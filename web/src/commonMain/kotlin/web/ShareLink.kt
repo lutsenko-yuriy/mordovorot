@@ -1,7 +1,7 @@
 package web
 
-import board_model.BoardSize
-import board_model.Solvability
+import domain.board_model.BoardSize
+import domain.board_model.Solvability
 import kotlin.math.sqrt
 import storage.BoardLinkFormat
 import storage.BoardLinkFormatException

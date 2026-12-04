@@ -1,6 +1,6 @@
 package viewmodel
 
-import board_model.BoardImpl
+import domain.board_model.BoardImpl
 import texts.texts
 import kotlin.test.Test
 import kotlin.test.assertEquals

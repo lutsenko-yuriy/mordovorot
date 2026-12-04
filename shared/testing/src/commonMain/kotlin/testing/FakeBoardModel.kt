@@ -1,7 +1,7 @@
 package testing
 
-import board_model.BoardModel
-import board_model.BoardSize
+import domain.board_model.BoardModel
+import domain.board_model.BoardSize
 import kotlin.math.sqrt
 
 /**

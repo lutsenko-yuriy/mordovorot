@@ -1,9 +1,9 @@
 package web
 
-import mordie.SearchProgress
-import mordie.SearchProtocol
-import mordie.SolutionSource
-import mordie.SolutionMove
+import domain.mordie.SearchProgress
+import infrastructure.mordie.SearchProtocol
+import domain.mordie.SolutionSource
+import domain.mordie.SolutionMove
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals

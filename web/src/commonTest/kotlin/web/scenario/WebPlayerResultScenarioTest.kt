@@ -6,9 +6,9 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import mordie.SearchProgress
-import mordie.SolutionMove
-import mordie.SolutionSource
+import domain.mordie.SearchProgress
+import domain.mordie.SolutionMove
+import domain.mordie.SolutionSource
 import storage.SavedMordie
 import storage.SavedMove
 import web.Arrow

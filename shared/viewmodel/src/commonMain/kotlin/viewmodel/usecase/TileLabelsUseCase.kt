@@ -1,7 +1,7 @@
 package viewmodel.usecase
 
 import analytics.AnalyticsService
-import board_model.BoardModel
+import domain.board_model.BoardModel
 import viewmodel.SessionTileLabels
 import viewmodel.TileLabels
 

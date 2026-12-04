@@ -2,7 +2,7 @@ package viewmodel
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import mordie.SolutionMove
+import domain.mordie.SolutionMove
 
 class SolutionStepsTest {
 

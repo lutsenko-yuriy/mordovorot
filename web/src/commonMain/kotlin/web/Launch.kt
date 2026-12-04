@@ -3,11 +3,11 @@ package web
 import analytics.AnalyticsService
 import analytics.InputMethodAnalyticsService
 import analytics.PlatformAnalyticsService
-import board_model.BoardImpl
-import board_model.BoardModel
-import board_model.BoardSize
+import domain.board_model.BoardImpl
+import domain.board_model.BoardModel
+import domain.board_model.BoardSize
 import kotlinx.coroutines.CoroutineScope
-import mordie.Mordie
+import domain.mordie.Mordie
 import storage.PreferenceRepository
 import storage.SaveRepository
 import viewmodel.CurrentSaveName

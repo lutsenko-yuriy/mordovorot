@@ -1,6 +1,6 @@
 package web.scenario
 
-import board_model.Solvability
+import domain.board_model.Solvability
 import texts.texts
 import kotlin.test.Test
 import kotlin.test.assertEquals

@@ -1,6 +1,6 @@
 package viewmodel
 
-import board_model.BoardImpl
+import domain.board_model.BoardImpl
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
@@ -8,9 +8,9 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlinx.coroutines.test.runTest
-import mordie.Mordie
-import mordie.SearchProgress
-import mordie.SolutionMove
+import domain.mordie.Mordie
+import domain.mordie.SearchProgress
+import domain.mordie.SolutionMove
 import storage.SavedBoard
 import storage.SavedMordie
 import testing.FakeMordieSearchFactory
