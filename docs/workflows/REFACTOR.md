@@ -20,6 +20,7 @@ From plan approval to the final WU's PR, the agent does not ask the user anythin
 2. Get `./gradlew build` green, then smoke-run the real binary over the flows the WU moved.
    For the web client's CSS, also run `scripts/web/harness/styles_diff.sh` against master: it
    should report no differences (GH-156).
+   A WU that adds a rule check (architecture, imports) proves it with a failing fixture per rule and a mutation on the real tree, not only a green run (GH-369).
 3. Open the PR and run `review` + `audit`. Fix every comment, suggestions included, and
    re-run until a round posts **no** findings.
 4. Wait until `gh pr checks` reports every check finished and passed (exit 0, none pending).
