@@ -240,6 +240,7 @@ web/                     # :web - the browser client (GH-110): `jvm()` + `js { b
 │   ├── infrastructure/contracts/AppUpdates.kt    # GH-262: the seam to the offline worker (start/check/apply; DomAppUpdates in jsMain, FakeAppUpdates in the harness), CheckTrigger and OFFLINE_WORKER, the worker's fixed relative URL
 │   ├── WebUpdateFlows.kt # GH-262: the New version available notice (ready, update_available), Update and its confirmation (update_applied), the checks' triggers
 │   ├── infrastructure/contracts/AppInstall.kt    # GH-360: the seam to the browser's install offer (DomAppInstall in jsMain, FakeAppInstall in the harness) and its types; the two pure functions `safariDevice` (Safari on iPhone, iPad, Mac vs other browsers) and `installEntry` (the footer entry's show rule) moved to `InstallEntry.kt` in `web` (GH-369)
+│   ├── InstallEntry.kt  # GH-360, GH-369: `safariDevice` and `installEntry`, the Install entry's pure rules, moved out of the AppInstall contract file (presentation from WU5)
 │   ├── WebInstallFlows.kt # GH-360: the Install entry (footer part, click -> the browser's prompt or WebDialog.Install, install_* analytics, app_launched.display_mode); the update notice wins the footer
 │   ├── WebSolutionFlows.kt # WebGame's Give Up and the solution screen's replay (GH-126, split out in GH-171)
 │   ├── WebMoves.kt      # GH-343: holds the latest move (arrow, shift key, replay step) while `WebRenderer.waveRemainingMs()` says a label wave runs, makes it when it ends if still allowed; dropped by a toolbar action or a drag
@@ -462,7 +463,8 @@ web/                     # :web - the browser client (GH-110): `jvm()` + `js { b
 ├── src/commonTest/kotlin/web/infrastructure/browser/TextScaleTest.kt # GH-168: textScaleOf's ratios, floor and bad readings;
 │                                       # when rootFontPx leaves the default alone
 ├── src/commonTest/kotlin/web/drag/     # LineDragTest, WrapPositionsTest
-├── src/commonTest/kotlin/web/tutorial/ # TutorialScriptTest, TutorialProgressTest, TutorialTextTest (GH-288), TutorialWaysTest (GH-290); TutorialPreferenceTest is in web/
+├── src/commonTest/kotlin/web/tutorial/ # TutorialScriptTest, TutorialProgressTest, TutorialTextTest (GH-288), TutorialWaysTest (GH-290)
+├── src/commonTest/kotlin/web/application/ # ShareLinkTest, ShareTogglePreferenceTest, TutorialPreferenceTest (GH-369: moved with their classes)
 ├── src/commonTest/kotlin/web/infrastructure/storage/  # BrowserSaveRepositoryTest, BrowserPreferenceRepositoryTest
 │                                       # over InMemoryKeyValueStore
 ├── src/jvmTest/kotlin/web/WebManifestTest.kt # GH-357: the manifest's members, relative URLs, colours and icon files
