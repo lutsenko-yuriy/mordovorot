@@ -13,6 +13,12 @@ A record of all versioned releases. For planned work and known issues, see @docs
 - ...
 -->
 
+## [0.61.7] — 2026-12-04 (PR #372 merged)
+
+### Changed
+
+- [wip] [app] (PR #372) GH-369: WU3 of 6, the viewmodel gets its layer package: `viewmodel` is now `application.viewmodel` and `viewmodel.usecase` is `application.viewmodel.usecase` (the whole module is the application layer). 104 files moved with `git mv`, only `package` and `import` lines (and names in comments) changed, the 2005 tests all still run, `keys_check.sh` unchanged.
+
 ## [0.61.6] — 2026-12-04 (PR #371 merged)
 
 ### Changed
