@@ -6,8 +6,12 @@ import kotlinx.browser.window
 import kotlinx.coroutines.MainScope
 import domain.mordie.Mordie
 import org.w3c.dom.HTMLElement
-import web.a11y.DomAnnouncer
-import web.a11y.listenForKeys
+import web.presentation.DomLanguagePicker
+import web.presentation.DomRenderer
+import web.presentation.Focus
+import web.presentation.PressedWith
+import web.presentation.a11y.DomAnnouncer
+import web.presentation.a11y.listenForKeys
 import web.infrastructure.browser.DomAppInstall
 import web.infrastructure.browser.DomAppUpdates
 import web.infrastructure.browser.DomClipboard
@@ -19,6 +23,10 @@ import web.infrastructure.mordie.WorkerMordieSearch
 import web.infrastructure.storage.BrowserPreferenceRepository
 import web.infrastructure.storage.BrowserSaveRepository
 import web.infrastructure.storage.LocalStorageStore
+import web.presentation.element
+import web.presentation.listenForEscape
+import web.presentation.listenForPlayKeys
+import web.presentation.stopPinchZoom
 
 /** The page's composition root (GH-110). */
 fun main() {

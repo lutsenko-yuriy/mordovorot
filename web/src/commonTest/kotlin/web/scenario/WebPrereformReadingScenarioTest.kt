@@ -10,11 +10,11 @@ import texts.texts
 import texts.useLanguage
 import application.viewmodel.TileLabelGroup
 import application.viewmodel.TileLabels
-import web.AlphabetHintButton
-import web.Focus
-import web.PickerControl
-import web.WebDialog
-import web.tutorial.TutorialText
+import web.presentation.AlphabetHintButton
+import web.presentation.Focus
+import web.presentation.PickerControl
+import web.presentation.WebDialog
+import web.presentation.tutorial.TutorialText
 
 /** GH-354: reading the pre-reform labels aloud, their alphabet hint, the tutorial and the events. */
 class WebPrereformReadingScenarioTest {

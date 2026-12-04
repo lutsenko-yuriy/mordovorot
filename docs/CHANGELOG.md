@@ -13,6 +13,12 @@ A record of all versioned releases. For planned work and known issues, see @docs
 - ...
 -->
 
+## [0.61.9] — 2026-12-04 (PR #374 merged)
+
+### Changed
+
+- [wip] [app] (PR #374) GH-369: WU5 of 6, the web client's presentation gets its layer package: the rest of `web` is now `web.presentation` and `web.a11y`, `web.drag`, `web.qr` and `web.tutorial` are `web.presentation.a11y`, `.drag`, `.qr` and `.tutorial`; `Launch`, `Host`, `Layout` and `Main` stay in `web` as the composition root. 94 files moved with `git mv`, the 2005 tests all still run, `styles_diff.sh` shows no differences against master and `keys_check.sh` is unchanged.
+
 ## [0.61.8] — 2026-12-04 (PR #373 merged)
 
 ### Changed

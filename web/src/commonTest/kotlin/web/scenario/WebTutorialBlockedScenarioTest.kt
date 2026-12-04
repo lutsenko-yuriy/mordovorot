@@ -7,12 +7,12 @@ import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import web.Arrow
-import web.Focus
-import web.WebDialog
-import web.drag.Axis
-import web.tutorial.TutorialScript
-import web.tutorial.TutorialText
+import web.presentation.Arrow
+import web.presentation.Focus
+import web.presentation.WebDialog
+import web.presentation.drag.Axis
+import web.presentation.tutorial.TutorialScript
+import web.presentation.tutorial.TutorialText
 
 /** GH-288: shifts that aren't asked for, and the keys and buttons during steps 1 to 5. */
 class WebTutorialBlockedScenarioTest {

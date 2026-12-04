@@ -5,8 +5,8 @@ import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 import domain.mordie.SearchProgress
 import domain.mordie.SolutionMove
-import web.Arrow
-import web.Focus
+import web.presentation.Arrow
+import web.presentation.Focus
 
 /** GH-288: the tutorial's analytics events (docs/ANALYTICS_EVENTS.md, GH-288 section). */
 class WebTutorialAnalyticsScenarioTest {

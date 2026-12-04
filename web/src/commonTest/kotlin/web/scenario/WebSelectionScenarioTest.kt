@@ -6,8 +6,8 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import application.viewmodel.TileSelection
-import web.Arrow
-import web.Focus
+import web.presentation.Arrow
+import web.presentation.Focus
 
 /** GH-287 (WU2): the selected row and column show after a select or shift key, and hide after a tile or arrow press.
  *  The selection itself is kept. A hover never hides it (a cursor can't be moved headless). */

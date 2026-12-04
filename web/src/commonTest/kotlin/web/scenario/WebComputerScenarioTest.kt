@@ -9,10 +9,10 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import domain.mordie.SearchProgress
 import domain.mordie.SolutionMove
-import web.Arrow
-import web.Focus
-import web.ToolbarButton
-import web.WebDialog
+import web.presentation.Arrow
+import web.presentation.Focus
+import web.presentation.ToolbarButton
+import web.presentation.WebDialog
 
 /** GH-287: on a computer everything shows and works, with no mode to choose; a touch screen keeps its look. */
 class WebComputerScenarioTest {

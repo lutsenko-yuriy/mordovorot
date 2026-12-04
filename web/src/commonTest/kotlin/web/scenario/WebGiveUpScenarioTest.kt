@@ -11,10 +11,10 @@ import domain.mordie.SolutionMove
 import application.viewmodel.GiveUpButton
 import application.viewmodel.SolutionState
 import application.viewmodel.SolutionStep
-import web.Arrow
-import web.WebDialog
-import web.drag.Axis
-import web.drag.LineOffset
+import web.presentation.Arrow
+import web.presentation.WebDialog
+import web.presentation.drag.Axis
+import web.presentation.drag.LineOffset
 
 /** GH-126 scenarios: giving up and Mordie's solution screen in the browser, through [WebHarness]
  *  stepping the replay by hand with Prev / Next / Restart. Same setup as

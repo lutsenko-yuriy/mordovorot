@@ -5,8 +5,8 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import application.viewmodel.UnsolvableSaveChoice
-import web.SaveEntry
-import web.WebDialog
+import web.presentation.SaveEntry
+import web.presentation.WebDialog
 
 /** A solvable 5x5: solved, with row 0 shifted one tile right. */
 private val FOO = intArrayOf(4, 0, 1, 2, 3) + IntArray(20) { it + 5 }

@@ -8,8 +8,8 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import domain.mordie.SearchProgress
 import domain.mordie.SolutionMove
-import web.Arrow
-import web.Focus
+import web.presentation.Arrow
+import web.presentation.Focus
 
 /** GH-171: what a screen reader hears in keyboard mode. The reader says the selected cell itself, on
  *  a selection move and on the board taking focus (`docs/knowledge/notes/GH-171.md`). */

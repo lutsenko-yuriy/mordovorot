@@ -8,9 +8,9 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import domain.mordie.SearchProgress
 import application.viewmodel.UnsolvableSaveChoice
-import web.Arrow
-import web.SaveEntry
-import web.WebDialog
+import web.presentation.Arrow
+import web.presentation.SaveEntry
+import web.presentation.WebDialog
 import web.infrastructure.storage.InMemoryKeyValueStore
 
 /** GH-110 scenarios: Save and Load in the browser, kept in the in-memory store. Same setup as

@@ -138,7 +138,7 @@ class ShareLinkTest {
         val link = ShareLink.of(base, 9, IntArray(81) { 80 - it }, TileLabels.PREREFORM_LETTER_PAIRS, SharedProgress.Solving(9999999))
 
         assertTrue(link.contains("&l=prereform_letter_pairs"), link)
-        web.qr.QrCode.encode(link)
+        web.presentation.qr.QrCode.encode(link)
     }
 
     @Test

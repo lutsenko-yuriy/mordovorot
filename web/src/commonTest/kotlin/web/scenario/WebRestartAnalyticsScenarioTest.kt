@@ -4,8 +4,8 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 import kotlinx.coroutines.test.TestScope
-import web.Arrow
-import web.ReplaySaveChoice
+import web.presentation.Arrow
+import web.presentation.ReplaySaveChoice
 
 /** GH-349: the analytics of a restart (docs/ANALYTICS_EVENTS.md). */
 class WebRestartAnalyticsScenarioTest {
@@ -31,7 +31,7 @@ class WebRestartAnalyticsScenarioTest {
     fun pressingRSaysShortcut() = webTest {
         val page = mid()
 
-        page.press("r", web.Focus.Board)
+        page.press("r", web.presentation.Focus.Board)
 
         assertEquals(listOf(mapOf("opened_from" to "shortcut", "move_count" to 3)), page.ownProps("screen_restart_save_dialog"))
     }
@@ -106,7 +106,7 @@ class WebRestartAnalyticsScenarioTest {
     fun aDimmedRestartSendsNothing() = webTest {
         val page = WebHarness(backgroundScope).startOn()
 
-        page.press("r", web.Focus.Board)
+        page.press("r", web.presentation.Focus.Board)
         page.game.restart.onRestart("button")
 
         assertTrue(page.props("screen_restart_save_dialog").isEmpty())

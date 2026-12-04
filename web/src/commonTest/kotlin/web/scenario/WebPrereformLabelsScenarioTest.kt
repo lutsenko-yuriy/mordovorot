@@ -11,10 +11,10 @@ import texts.texts
 import texts.useLanguage
 import application.viewmodel.TileLabelGroup
 import application.viewmodel.TileLabels
-import web.Arrow
-import web.Focus
-import web.WebDialog
-import web.title
+import web.presentation.Arrow
+import web.presentation.Focus
+import web.presentation.WebDialog
+import web.presentation.title
 
 /** GH-354: the pre-reform Russian tile labels on the board, in the dialog, in saves and in links. */
 class WebPrereformLabelsScenarioTest {

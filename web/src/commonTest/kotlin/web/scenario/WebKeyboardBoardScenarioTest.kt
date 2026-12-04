@@ -9,11 +9,11 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import application.viewmodel.KeyboardLayout
 import application.viewmodel.TileSelection
-import web.Arrow
-import web.Focus
-import web.KeyHints
-import web.Slides
-import web.WebDialog
+import web.presentation.Arrow
+import web.presentation.Focus
+import web.presentation.KeyHints
+import web.presentation.Slides
+import web.presentation.WebDialog
 
 /** GH-171: the board from the keyboard - the selected tile, its shifts in both layouts, tile presses,
  *  focus and the key hints. The grid's markup is checked by the harness (`keys_check.sh`). */

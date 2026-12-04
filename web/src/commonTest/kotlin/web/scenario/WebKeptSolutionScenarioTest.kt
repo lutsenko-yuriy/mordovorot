@@ -12,7 +12,7 @@ import domain.mordie.SolutionSource
 import domain.storage.SavedMordie
 import domain.storage.SavedMove
 import application.viewmodel.GiveUpButton
-import web.Arrow
+import web.presentation.Arrow
 
 /** GH-224 scenarios: saves keep Mordie's best solution so far and whether it is proven shortest,
  *  in the browser, through [WebHarness]. Each name notes the work unit that turns it green. */

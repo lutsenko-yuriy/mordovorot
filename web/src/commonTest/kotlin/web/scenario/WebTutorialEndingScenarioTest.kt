@@ -10,11 +10,11 @@ import domain.mordie.SearchProgress
 import domain.mordie.SolutionMove
 import application.viewmodel.GiveUpButton
 import application.viewmodel.TileLabels
-import web.Focus
-import web.fallbackFocus
-import web.WebDialog
-import web.tutorial.TutorialScript
-import web.tutorial.TutorialText
+import web.presentation.Focus
+import web.presentation.fallbackFocus
+import web.presentation.WebDialog
+import web.presentation.tutorial.TutorialScript
+import web.presentation.tutorial.TutorialText
 
 /** GH-288: steps 5 and 6, the game after the tutorial, the phone variant and the labels. */
 class WebTutorialEndingScenarioTest {

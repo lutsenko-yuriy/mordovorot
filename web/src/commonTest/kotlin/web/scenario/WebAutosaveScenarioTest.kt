@@ -7,9 +7,9 @@ import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import application.viewmodel.TileLabels
-import web.Arrow
-import web.SaveEntry
-import web.WebDialog
+import web.presentation.Arrow
+import web.presentation.SaveEntry
+import web.presentation.WebDialog
 
 /** GH-338: leaving the page autosaves to `Autosave_<scheme>_<size>`. `onPageLeft` answers whether the browser's "Leave site?" prompt should show. */
 class WebAutosaveScenarioTest {

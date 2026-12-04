@@ -7,10 +7,10 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import application.viewmodel.TileLabels
-import web.Arrow
-import web.Focus
-import web.WebDialog
-import web.title
+import web.presentation.Arrow
+import web.presentation.Focus
+import web.presentation.WebDialog
+import web.presentation.title
 
 /** A solvable 4x4 other than the harness's: column 0 shifted one tile down. */
 private val LINKED_4X4 = intArrayOf(12, 1, 2, 3, 0, 5, 6, 7, 4, 9, 10, 11, 8, 13, 14, 15)

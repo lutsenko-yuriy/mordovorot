@@ -11,7 +11,7 @@ import domain.mordie.SolutionMove
 import domain.mordie.SolutionSource
 import domain.storage.SavedMordie
 import domain.storage.SavedMove
-import web.Arrow
+import web.presentation.Arrow
 
 /** GH-273 scenarios: Mordie's line on the solution screen opens with how the player's game ended.
  *  Same setup as [WebGiveUpScenarioTest]: a 4x4 board two moves from solved. */

@@ -8,11 +8,11 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import domain.mordie.SearchProgress
 import domain.mordie.SolutionMove
-import web.Arrow
+import web.presentation.Arrow
 import web.infrastructure.contracts.CheckTrigger
-import web.Focus
-import web.FooterPart
-import web.WebDialog
+import web.presentation.Focus
+import web.presentation.FooterPart
+import web.presentation.WebDialog
 
 /** GH-262 scenarios: the New version available notice and the Update flow, through [WebHarness]. */
 class WebUpdateScenarioTest {

@@ -3,8 +3,8 @@ package web.scenario
 import kotlinx.coroutines.test.TestScope
 import domain.mordie.SearchProgress
 import domain.mordie.SolutionMove
-import web.Arrow
-import web.ReplaySaveChoice
+import web.presentation.Arrow
+import web.presentation.ReplaySaveChoice
 
 /** GH-349: what the Restart scenarios share. */
 

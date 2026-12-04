@@ -7,12 +7,12 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlinx.coroutines.test.TestScope
 import texts.texts
-import web.Focus
-import web.FooterPart
+import web.presentation.Focus
+import web.presentation.FooterPart
 import web.infrastructure.contracts.InstallDevice
 import web.Layout
-import web.WebDialog
-import web.fallbackFocus
+import web.presentation.WebDialog
+import web.presentation.fallbackFocus
 
 /**
  * GH-360 scenarios: the Install entry in the footer, through [WebHarness] and a scripted [FakeAppInstall]. Texts and analytics

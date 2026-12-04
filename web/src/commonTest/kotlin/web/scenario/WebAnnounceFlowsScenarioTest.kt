@@ -8,7 +8,7 @@ import domain.mordie.SolutionMove
 import domain.storage.SavedMordie
 import domain.storage.SavedMove
 import application.viewmodel.UnsolvableSaveChoice
-import web.Arrow
+import web.presentation.Arrow
 
 /** A solvable 5x5: solved, with row 0 shifted one tile right. */
 private val FIVE = intArrayOf(4, 0, 1, 2, 3) + IntArray(20) { it + 5 }

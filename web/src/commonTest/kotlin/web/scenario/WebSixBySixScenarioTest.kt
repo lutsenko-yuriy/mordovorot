@@ -8,9 +8,9 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import application.viewmodel.GiveUpButton
 import application.viewmodel.TileLabels
-import web.Arrow
-import web.LabelOption
-import web.WebDialog
+import web.presentation.Arrow
+import web.presentation.LabelOption
+import web.presentation.WebDialog
 
 /** GH-160 scenarios: 6x6 boards in the web client, through [WebHarness]. */
 class WebSixBySixScenarioTest {

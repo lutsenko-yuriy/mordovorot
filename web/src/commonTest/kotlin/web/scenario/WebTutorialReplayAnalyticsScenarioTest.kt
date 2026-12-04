@@ -4,8 +4,8 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 import kotlinx.coroutines.test.TestScope
-import web.Arrow
-import web.ReplaySaveChoice
+import web.presentation.Arrow
+import web.presentation.ReplaySaveChoice
 
 /** GH-289: the replay's analytics, as catalogued in `docs/ANALYTICS_EVENTS.md`. */
 class WebTutorialReplayAnalyticsScenarioTest {

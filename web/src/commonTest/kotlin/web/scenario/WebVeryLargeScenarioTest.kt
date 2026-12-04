@@ -10,13 +10,13 @@ import application.viewmodel.GiveUpButton
 import application.viewmodel.TileLabels
 import application.viewmodel.TileSelection
 import application.viewmodel.UnsolvableSaveChoice
-import web.Arrow
-import web.Focus
-import web.LabelOption
-import web.SaveEntry
-import web.VERY_LARGE_TITLE
-import web.VERY_LARGE_WARNING
-import web.WebDialog
+import web.presentation.Arrow
+import web.presentation.Focus
+import web.presentation.LabelOption
+import web.presentation.SaveEntry
+import web.presentation.VERY_LARGE_TITLE
+import web.presentation.VERY_LARGE_WARNING
+import web.presentation.WebDialog
 
 /** GH-207 scenarios: very large boards (7x7 to 9x9) in the web client, through [WebHarness]. */
 class WebVeryLargeScenarioTest {

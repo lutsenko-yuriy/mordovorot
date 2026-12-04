@@ -8,8 +8,8 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import domain.mordie.SearchProgress
-import web.Arrow
-import web.WebDialog
+import web.presentation.Arrow
+import web.presentation.WebDialog
 
 /** GH-110 scenarios: shifting with the arrows, New, Moves, Mordie and the solved state. Same setup
  *  as [WebStartupScenarioTest]. */

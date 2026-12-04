@@ -10,7 +10,7 @@ import domain.mordie.SearchProgress
 import domain.mordie.SolutionMove
 import domain.mordie.SolutionSource
 import application.viewmodel.GiveUpButton
-import web.Arrow
+import web.presentation.Arrow
 
 /** GH-222 scenarios: Mordie keeps the best solution so far, in the browser, through [WebHarness].
  *  Same setup as [WebGiveUpScenarioTest]. */

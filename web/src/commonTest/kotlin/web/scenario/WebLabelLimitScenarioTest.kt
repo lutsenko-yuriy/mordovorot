@@ -5,11 +5,11 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import application.viewmodel.TileLabelGroup
 import application.viewmodel.TileLabels
-import web.Focus
-import web.WebDialog
-import web.labelGroupSlideFrom
-import web.labelWaveFrom
-import web.previewWaveFrom
+import web.presentation.Focus
+import web.presentation.WebDialog
+import web.presentation.labelGroupSlideFrom
+import web.presentation.labelWaveFrom
+import web.presentation.previewWaveFrom
 
 /** GH-343: a row of the Tile labels dialog that doesn't fit the board shows its limit over the row after a press. */
 class WebLabelLimitScenarioTest {

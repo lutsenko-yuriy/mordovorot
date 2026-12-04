@@ -11,8 +11,8 @@ import kotlinx.coroutines.test.runCurrent
 import domain.mordie.SearchProgress
 import domain.mordie.SolutionMove
 import application.viewmodel.TileLabels
-import web.Arrow
-import web.Focus
+import web.presentation.Arrow
+import web.presentation.Focus
 
 /** GH-343: a move pressed during a label wave waits for it, one at most. Runs with the harness's real LabelMotion on the test clock. */
 @OptIn(ExperimentalCoroutinesApi::class)

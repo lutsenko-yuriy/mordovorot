@@ -6,8 +6,8 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlinx.coroutines.test.TestScope
 import application.viewmodel.UnsolvableSaveChoice
-import web.Focus
-import web.WebDialog
+import web.presentation.Focus
+import web.presentation.WebDialog
 
 /** GH-277 scenarios: in keyboard mode, a dialog that ends in a new, loaded or saved game puts focus on the
  *  board, so the board keys work at once. Cancelling still gives focus back to the opener. */

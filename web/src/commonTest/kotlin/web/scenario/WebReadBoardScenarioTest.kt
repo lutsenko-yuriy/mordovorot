@@ -8,7 +8,7 @@ import kotlin.test.assertTrue
 import domain.mordie.SearchProgress
 import domain.mordie.SolutionMove
 import application.viewmodel.TileLabels
-import web.Arrow
+import web.presentation.Arrow
 
 /** GH-167 scenarios: the board a screen reader reads during play - Read board's words and which
  *  tiles are home. The press itself and the grid's markup are checked by the harness

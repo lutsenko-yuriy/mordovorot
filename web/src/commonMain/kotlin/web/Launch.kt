@@ -28,6 +28,9 @@ import web.infrastructure.contracts.AppInstall
 import web.infrastructure.contracts.AppUpdates
 import web.infrastructure.contracts.Clipboard
 import web.infrastructure.contracts.PageAddress
+import web.presentation.PressedWith
+import web.presentation.WebGame
+import web.presentation.WebRenderer
 
 /** The page's board: the web client alone offers [BoardSize.VERY_LARGE] (GH-207). */
 fun webBoard(): BoardImpl = BoardImpl(maxSide = BoardSize.VERY_LARGE.last)

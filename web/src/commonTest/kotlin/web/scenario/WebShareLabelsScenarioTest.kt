@@ -9,10 +9,10 @@ import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import application.viewmodel.TileLabels
-import web.Focus
+import web.presentation.Focus
 import web.application.ShareLink
-import web.WebDialog
-import web.qr.QrCode
+import web.presentation.WebDialog
+import web.presentation.qr.QrCode
 
 /** GH-267 scenarios: the Share dialog's `Include my tile labels` toggle, through [WebHarness]. */
 class WebShareLabelsScenarioTest {
