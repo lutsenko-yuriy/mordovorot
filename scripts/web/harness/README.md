@@ -127,6 +127,10 @@ version and shows `New version available. Update`. The case is then measured or 
 `update=uncontrolled` skips the reload, so the page the worker never took control of finds the version by itself; `OK` means Update then reloads it. For `update=ready`, e.g. `measure.sh "update=ready&sizes=portrait"` (the footer stays one line) or `keys_check.sh`'s
 `update=ready` query (Update, the dialog, Escape).
 
+## A full store (GH-366)
+
+`storage=full` fills the origin's `localStorage` with filler entries (`harness.filler.N`, not the game's keys) until even a 1-character write throws, before the game loads. The game then meets a quota error, as on a phone with no space, so an autosave fails: Update and the tutorial replay keep their questions (`Update to the new version?`, `Save your game first?`), which a normal run skips. `keys_check.sh` uses it for both.
+
 ## Computed-style diff
 
 ```

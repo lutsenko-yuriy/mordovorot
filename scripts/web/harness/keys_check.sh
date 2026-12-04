@@ -41,8 +41,10 @@ queries=(
   "report=keys&keys=click:Labels,ArrowDown,ArrowDown,ArrowUp,focus:label-group-latin,Enter,ArrowDown,Escape"
   # GH-323: a group of 0-based schemes: its header opens it, and its rows are named like the 1-based ones'.
   "report=keys&keys=click:Labels,focus:label-group-numbers_from_0,Enter,ArrowDown,Escape"
-  # GH-262: the New version available notice; a shift first (Update with no moves reloads at once). GH-338: Update after a move autosaves and reloads the page, with no dialog, once the worker is active (the page is not idle for that, so wait:reload), so this records the startup restore offering the autosave, not the Update dialog the case was written for; a case that reaches that dialog is a follow-up (#366).
+  # GH-262: the New version available notice; a shift first (Update with no moves reloads at once). GH-338: Update after a move autosaves and reloads the page, with no dialog, once the worker is active (the page is not idle for that, so wait:reload), so this records the startup restore offering the autosave, not the Update dialog (the case after it, with storage=full, reaches that).
   "report=keys&update=ready&keys=click:▶,focus:update,Enter,wait:reload,Escape,Tab"
+  # GH-366: storage=full makes the autosave fail, so Update keeps its question: it opens on Cancel; Escape and Cancel return to Update; OK reloads (the page then starts with no saves).
+  "report=keys&update=ready&storage=full&keys=click:▶,focus:update,Enter,Escape,Enter,Tab,Tab,Enter,Enter,Tab,Enter,wait:reload"
   # GH-243: Share opens on Copy link; Tab stays inside it; Escape puts focus back on Share.
   "report=keys&keys=click:Share,Tab,Tab,Tab,Tab,Escape"
   # GH-267: the labels toggle is a check box; Space and Enter flip it, and focus stays on it.
@@ -90,10 +92,13 @@ queries=(
   # GH-289: step 6's redraw (3 s after step 5) under an open Labels dialog keeps focus on OK or Cancel, never the page body; Escape then closes it.
   "report=keys&mode=tutorial&step=5&keys=4,focus:dialog-ok,wait:3500,Escape"
   "report=keys&mode=tutorial&step=5&keys=4,focus:dialog-cancel,wait:3500,Escape"
-  # GH-289: 9 replays the tutorial at once with no moves, focus on the board. GH-338: after a move it autosaves first and starts at once; the question it used to ask (`Save your game first?`, opening on Cancel) appears only when the autosave fails, and no case reaches it now (#366). Tab goes on from the board.
+  # GH-289: 9 replays the tutorial at once with no moves, focus on the board. GH-338: after a move it autosaves first and starts at once; the question it used to ask (`Save your game first?`, opening on Cancel) appears only when the autosave fails (the storage=full cases below reach it). Tab goes on from the board.
   "report=keys&keys=9"
   "report=keys&keys=click:▶,9,Tab,Tab,Tab,Escape"
   "report=keys&keys=click:▶,focus:tutorial-replay,Enter,Tab,Tab,Enter,Escape"
+  # GH-366: with the autosave failing (storage=full) the replay asks `Save your game first?` again, opening on Cancel; Tab visits Don't save, Save and Cancel; Escape returns to the board (9) or to the Tutorial button (the click).
+  "report=keys&storage=full&keys=click:▶,9,Tab,Tab,Tab,Escape"
+  "report=keys&storage=full&keys=click:▶,focus:tutorial-replay,Enter,Escape"
   # GH-200: on a non-Latin layout a letter key acts by its position; a Latin one by what it types.
   "report=keys&grid=1&keys=в@KeyD,р@KeyH,ц@KeyW,z@KeyW"
   # The solution screen: the board takes focus and the keys, in place; off the board the keys are nothing.

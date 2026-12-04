@@ -215,6 +215,8 @@ async function runCase(size, board) {
     for (const name of named("saves")) localStorage.setItem(`mordovorot.save.${name}`, `4\n${[...Array(16).keys()].join(" ")}\n0\n`);
     for (const name of named("corrupt")) localStorage.setItem(`mordovorot.save.${name}`, "not a save");
     const seeded = named("saves").length + named("corrupt").length > 0;
+    // GH-366: storage=full leaves no room, so a save the game writes throws a quota error, as on a phone with no space.
+    if (q.get("storage") === "full") fillStorage();
     f.src = `/${variant}/index.html${modeFragment(mode)}`;
     document.getElementById("frames").append(f);
     await new Promise(r => f.onload = r);
