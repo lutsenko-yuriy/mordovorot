@@ -39,3 +39,4 @@ Write one when a ticket's research or implementation concludes in a decision tha
 | ADR-0006 | play offline from a cache-first service worker that waits, and let only Update switch versions | `accepted` | 2026-11-08 | GH-262 |
 | ADR-0007 | install the game from a manifest whose identity is fixed for good, with icons rendered once from the palette and committed | `accepted` | 2026-11-27 | GH-357 |
 | ADR-0008 | stay an installable PWA and list the game in no app store for now | `accepted` | 2026-11-27 | GH-359 |
+| ADR-0009 | split the code into four layers by package and enforce the import rules with a JVM test | `accepted` | 2026-12-04 | GH-369 |

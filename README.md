@@ -55,12 +55,14 @@ Run the Python tests on Python 3.11+ for full coverage. Under 3.9 the `tomllib` 
 
 ## Architecture
 
-The game uses MVVM (Model-View-ViewModel):
+The code is split into four layers (domain, application, infrastructure, presentation), with MVVM inside them:
 
-- `board_model`: game state and rules.
-- `viewmodel`: mediates between view and model.
-- `web/`: the browser client (the view).
-- `storage` and `analytics`: supporting services.
+- domain (`domain.board_model`, `domain.mordie`, `domain.storage`): the board, Mordie and the save contracts.
+- application (`application.viewmodel`): the game flows, mediating between the view and the model.
+- infrastructure (`infrastructure.*`, `web.infrastructure.*`): save formats, analytics and the browser's own APIs.
+- presentation (`web.presentation`): the browser client, the view.
+
+A test fails the build when a layer imports against the rules, which are in `docs/ARCHITECTURE.md`.
 
 See `docs/ARCHITECTURE.md` for the full layout and the layer rules.
 
