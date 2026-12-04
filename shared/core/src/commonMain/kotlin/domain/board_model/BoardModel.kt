@@ -1,7 +1,7 @@
 package domain.board_model
 
 /**
- * board_model.BoardModel for the Mordovorot game
+ * domain.board_model.BoardModel for the Mordovorot game
  */
 public interface BoardModel {
 

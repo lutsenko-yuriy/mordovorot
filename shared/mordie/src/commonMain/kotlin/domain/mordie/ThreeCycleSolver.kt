@@ -30,7 +30,7 @@ class ThreeCycleSolver(original: IntArray) {
         private set
 
     init {
-        // Same rule as board_model.Solvability: on an odd side only even permutations solve.
+        // Same rule as domain.board_model.Solvability: on an odd side only even permutations solve.
         // This module keeps no project imports, so the parity is counted here.
         val even = isEvenPermutation()
         require(even || n % 2 == 0) { "Unsolvable board" }
