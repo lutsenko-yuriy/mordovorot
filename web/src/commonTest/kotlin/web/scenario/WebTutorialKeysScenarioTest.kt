@@ -6,11 +6,11 @@ import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 import kotlinx.coroutines.test.TestScope
 import application.viewmodel.KeyboardLayout
-import web.Arrow
-import web.Focus
-import web.KeyHints
-import web.ReplaySaveChoice
-import web.tutorial.TutorialText
+import web.presentation.Arrow
+import web.presentation.Focus
+import web.presentation.KeyHints
+import web.presentation.ReplaySaveChoice
+import web.presentation.tutorial.TutorialText
 
 /** GH-290: on a computer, the tutorial's steps list the ways to do the asked shift: drag, click, keys. */
 class WebTutorialKeysScenarioTest {
@@ -133,7 +133,7 @@ class WebTutorialKeysScenarioTest {
 
         page.game.onArrow(Arrow.LEFT, 1)
 
-        assertEquals(TutorialText.blocked(web.drag.Axis.ROW), page.state.guidance?.text)
+        assertEquals(TutorialText.blocked(web.presentation.drag.Axis.ROW), page.state.guidance?.text)
         assertEquals(before, page.ways())
     }
 

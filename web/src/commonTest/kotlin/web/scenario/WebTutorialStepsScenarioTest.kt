@@ -5,10 +5,10 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
-import web.Arrow
-import web.drag.Axis
-import web.tutorial.TutorialScript
-import web.tutorial.TutorialText
+import web.presentation.Arrow
+import web.presentation.drag.Axis
+import web.presentation.tutorial.TutorialScript
+import web.presentation.tutorial.TutorialText
 
 /** GH-288: each step advances on its shift. The board is `8 1 14 3 / 5 2 7 12 / 11 6 9 10 / 13 16 15 4`; the shifts are top row left 1, column 2 up 1, row 3 right 2, column 4 down 1. */
 class WebTutorialStepsScenarioTest {

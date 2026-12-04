@@ -6,10 +6,10 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlinx.coroutines.test.TestScope
-import web.Arrow
-import web.Focus
-import web.ReplaySaveChoice
-import web.WebDialog
+import web.presentation.Arrow
+import web.presentation.Focus
+import web.presentation.ReplaySaveChoice
+import web.presentation.WebDialog
 
 /** GH-349: the R key, the button's key label and focus. */
 class WebRestartKeysScenarioTest {

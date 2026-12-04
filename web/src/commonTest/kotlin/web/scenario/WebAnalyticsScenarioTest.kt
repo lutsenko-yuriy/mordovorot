@@ -4,7 +4,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 import application.viewmodel.UnsolvableSaveChoice
-import web.Arrow
+import web.presentation.Arrow
 import web.Host
 import web.layoutOf
 import web.infrastructure.storage.InMemoryKeyValueStore

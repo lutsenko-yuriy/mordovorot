@@ -7,11 +7,11 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runCurrent
-import web.Arrow
-import web.Focus
-import web.drag.Axis
+import web.presentation.Arrow
+import web.presentation.Focus
+import web.presentation.drag.Axis
 import web.infrastructure.storage.InMemoryKeyValueStore
-import web.tutorial.TutorialScript
+import web.presentation.tutorial.TutorialScript
 
 /** Tiles this far apart, in pixels. */
 private const val PITCH = 40.0

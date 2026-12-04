@@ -7,12 +7,12 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import application.viewmodel.TileLabelGroup
 import application.viewmodel.TileLabels
-import web.Focus
-import web.WebDialog
-import web.WebState
-import web.labelGroupSlideFrom
-import web.labelWaveFrom
-import web.previewWaveFrom
+import web.presentation.Focus
+import web.presentation.WebDialog
+import web.presentation.WebState
+import web.presentation.labelGroupSlideFrom
+import web.presentation.labelWaveFrom
+import web.presentation.previewWaveFrom
 
 /** GH-342: the label wave on the board and the preview strip, and the group slide in the Tile labels dialog. Each scenario reads the frames the page drew. */
 class WebLabelWaveScenarioTest {

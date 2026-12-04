@@ -7,8 +7,8 @@ import kotlin.test.assertNotEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import application.viewmodel.TileLabels
-import web.Arrow
-import web.WebDialog
+import web.presentation.Arrow
+import web.presentation.WebDialog
 
 /** GH-272 scenarios: opening a share link that carries the sender's progress, through [WebHarness]. */
 class WebSharedProgressScenarioTest {

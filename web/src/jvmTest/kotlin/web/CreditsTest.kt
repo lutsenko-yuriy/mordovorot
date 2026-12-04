@@ -3,6 +3,8 @@ package web
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertTrue
+import web.presentation.LOOPOVER_URL
+import web.presentation.ORIGINAL_URL
 
 /** GH-111: the footer's credit and the README's Credits section name the same creator and links. */
 class CreditsTest {

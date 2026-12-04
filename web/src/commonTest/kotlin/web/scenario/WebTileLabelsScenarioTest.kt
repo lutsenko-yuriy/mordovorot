@@ -9,9 +9,9 @@ import kotlin.test.assertTrue
 import domain.mordie.SearchProgress
 import domain.mordie.SolutionMove
 import application.viewmodel.TileLabels
-import web.Arrow
-import web.LabelOption
-import web.WebDialog
+import web.presentation.Arrow
+import web.presentation.LabelOption
+import web.presentation.WebDialog
 
 /** GH-139 scenarios: tile labels in the web client. A relaunch is a new [WebHarness] over the same
  *  store. The toolbar's `[ Labels ]` button itself is `DomRenderer`'s, checked in the smoke test. */

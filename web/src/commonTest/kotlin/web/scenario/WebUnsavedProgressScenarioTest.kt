@@ -4,7 +4,7 @@ import kotlin.test.Test
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import application.viewmodel.UnsolvableSaveChoice
-import web.Arrow
+import web.presentation.Arrow
 
 /** GH-110 scenarios: the unsaved-progress flag behind the leave-site prompt (the prompt itself is a
  *  DOM `beforeunload` check in WU7's checklist). Same setup as [WebStartupScenarioTest]. */

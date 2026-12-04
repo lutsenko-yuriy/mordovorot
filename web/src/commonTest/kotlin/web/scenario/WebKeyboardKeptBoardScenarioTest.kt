@@ -3,8 +3,8 @@ package web.scenario
 import kotlin.test.Test
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import web.Arrow
-import web.Focus
+import web.presentation.Arrow
+import web.presentation.Focus
 
 /** GH-171: which frames keep keyboard mode's board in place. */
 class WebKeyboardKeptBoardScenarioTest {

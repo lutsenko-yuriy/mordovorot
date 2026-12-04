@@ -6,10 +6,10 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import web.Arrow
-import web.Focus
-import web.SaveEntry
-import web.WebDialog
+import web.presentation.Arrow
+import web.presentation.Focus
+import web.presentation.SaveEntry
+import web.presentation.WebDialog
 
 /** GH-251 scenarios: deleting a save from the Load dialog and the startup restore dialog, in the
  *  browser, through [WebHarness]. Saves list sorted by name; a row is pressed by its index. */

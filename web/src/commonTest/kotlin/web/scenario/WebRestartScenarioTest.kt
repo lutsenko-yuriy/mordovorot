@@ -13,10 +13,10 @@ import kotlinx.coroutines.test.runCurrent
 import domain.storage.SavedMordie
 import application.viewmodel.RestartButton
 import application.viewmodel.TileLabels
-import web.Arrow
-import web.Focus
-import web.ReplaySaveChoice
-import web.WebDialog
+import web.presentation.Arrow
+import web.presentation.Focus
+import web.presentation.ReplaySaveChoice
+import web.presentation.WebDialog
 
 /** GH-349: the Restart button and its save question. */
 @OptIn(ExperimentalCoroutinesApi::class)

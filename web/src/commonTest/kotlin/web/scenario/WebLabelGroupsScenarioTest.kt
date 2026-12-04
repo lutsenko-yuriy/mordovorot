@@ -10,8 +10,8 @@ import texts.texts
 import texts.useLanguage
 import application.viewmodel.TileLabelGroup
 import application.viewmodel.TileLabels
-import web.Focus
-import web.WebDialog
+import web.presentation.Focus
+import web.presentation.WebDialog
 
 /** GH-323: the Tile labels dialog's groups and preview strip. */
 class WebLabelGroupsScenarioTest {

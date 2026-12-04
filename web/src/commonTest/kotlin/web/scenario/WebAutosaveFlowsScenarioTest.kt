@@ -5,8 +5,8 @@ import kotlin.test.assertEquals
 import kotlin.test.assertIs
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import web.Arrow
-import web.WebDialog
+import web.presentation.Arrow
+import web.presentation.WebDialog
 
 /** GH-338: Update, a share link and the tutorial replay try an autosave first and ask only if it fails. */
 class WebAutosaveFlowsScenarioTest {

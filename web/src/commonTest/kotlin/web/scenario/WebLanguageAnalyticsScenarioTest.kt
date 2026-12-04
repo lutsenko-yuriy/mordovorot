@@ -6,8 +6,8 @@ import kotlin.test.assertEquals
 import texts.Language
 import texts.useLanguage
 import application.viewmodel.TileLabels
-import web.Arrow
-import web.PickerControl
+import web.presentation.Arrow
+import web.presentation.PickerControl
 
 /** GH-275: the language picker's events; every other event is the same in every language. */
 class WebLanguageAnalyticsScenarioTest {

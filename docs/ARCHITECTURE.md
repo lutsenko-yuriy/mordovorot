@@ -230,69 +230,69 @@ web/                     # :web - the browser client (GH-110): `jvm()` + `js { b
 │                          # page in src/jsMain. `./gradlew :web:serve -t` serves it on localhost:8080;
 │                          # `build.yml`'s `deploy` job publishes it to GitHub Pages (GH-111)
 ├── src/commonMain/kotlin/web/
-│   ├── WebGame.kt       # The browser's View: page intents (onArrow/onDrag*/onNew/onSave/onLoad/dialog answers,
+│   ├── presentation/WebGame.kt       # The browser's View: page intents (onArrow/onDrag*/onNew/onSave/onLoad/dialog answers,
 │   │                    # GH-139's onLabels*, GH-163's onEscape, GH-171's onKey and onTilePressed) ->
 │   │                    # GameViewModel, a WebState to the WebRenderer after every change; drains
 │   │                    # uiRequests; tracks the view-layer analytics (screen views, dialog_cancelled);
 │   │                    # sets each frame's announcement (GH-166); GH-338's onPageLeft and autosave(trigger) try the autosave, not while the tutorial
 │   │                    # runs or an update is being applied; Update, the share link and the tutorial replay ask only if it failed
-│   ├── WebDialogFlows.kt # WebGame's Save, Load, size and can't-be-solved dialogs over its modal (GH-166); Load is a loop that also runs the Delete confirmation (GH-251); the viewModel's size and unsolvable requests (GH-262)
+│   ├── presentation/WebDialogFlows.kt # WebGame's Save, Load, size and can't-be-solved dialogs over its modal (GH-166); Load is a loop that also runs the Delete confirmation (GH-251); the viewModel's size and unsolvable requests (GH-262)
 │   ├── infrastructure/contracts/AppUpdates.kt    # GH-262: the seam to the offline worker (start/check/apply; DomAppUpdates in jsMain, FakeAppUpdates in the harness), CheckTrigger and OFFLINE_WORKER, the worker's fixed relative URL
-│   ├── WebUpdateFlows.kt # GH-262: the New version available notice (ready, update_available), Update and its confirmation (update_applied), the checks' triggers
+│   ├── presentation/WebUpdateFlows.kt # GH-262: the New version available notice (ready, update_available), Update and its confirmation (update_applied), the checks' triggers
 │   ├── infrastructure/contracts/AppInstall.kt    # GH-360: the seam to the browser's install offer (DomAppInstall in jsMain, FakeAppInstall in the harness) and its types; the two pure functions `safariDevice` (Safari on iPhone, iPad, Mac vs other browsers) and `installEntry` (the footer entry's show rule) moved to `InstallEntry.kt` in `web` (GH-369)
-│   ├── InstallEntry.kt  # GH-360, GH-369: `safariDevice` and `installEntry`, the Install entry's pure rules, moved out of the AppInstall contract file (presentation from WU5)
-│   ├── WebInstallFlows.kt # GH-360: the Install entry (footer part, click -> the browser's prompt or WebDialog.Install, install_* analytics, app_launched.display_mode); the update notice wins the footer
-│   ├── WebSolutionFlows.kt # WebGame's Give Up and the solution screen's replay (GH-126, split out in GH-171)
-│   ├── WebMoves.kt      # GH-343: holds the latest move (arrow, shift key, replay step) while `WebRenderer.waveRemainingMs()` says a label wave runs, makes it when it ends if still allowed; dropped by a toolbar action or a drag
-│   ├── WebShifts.kt     # WebGame's shifts: `line` (one step by arrow or key, checked by the tutorial) and `shift` (renders and says any shift; GH-343 split out of WebGame)
-│   ├── WebDragFlows.kt  # WebGame's drag of a row or column: press, moves, release as one shift (GH-110, split out in GH-288)
-│   ├── WebControlsDialog.kt # The Controls dialog's flow over WebGame's modal and the session's mode (GH-171)
-│   ├── WebAlphabetHint.kt # GH-332: the alphabet hint's flow (`[ Hint 8 ]`, `WebDialog.AlphabetHint`), shaped like WebControlsDialog; its spoken letters
+│   ├── presentation/InstallEntry.kt  # GH-360, GH-369: `safariDevice` and `installEntry`, the Install entry's pure rules, moved out of the AppInstall contract file (presentation from WU5)
+│   ├── presentation/WebInstallFlows.kt # GH-360: the Install entry (footer part, click -> the browser's prompt or WebDialog.Install, install_* analytics, app_launched.display_mode); the update notice wins the footer
+│   ├── presentation/WebSolutionFlows.kt # WebGame's Give Up and the solution screen's replay (GH-126, split out in GH-171)
+│   ├── presentation/WebMoves.kt      # GH-343: holds the latest move (arrow, shift key, replay step) while `WebRenderer.waveRemainingMs()` says a label wave runs, makes it when it ends if still allowed; dropped by a toolbar action or a drag
+│   ├── presentation/WebShifts.kt     # WebGame's shifts: `line` (one step by arrow or key, checked by the tutorial) and `shift` (renders and says any shift; GH-343 split out of WebGame)
+│   ├── presentation/WebDragFlows.kt  # WebGame's drag of a row or column: press, moves, release as one shift (GH-110, split out in GH-288)
+│   ├── presentation/WebControlsDialog.kt # The Controls dialog's flow over WebGame's modal and the session's mode (GH-171)
+│   ├── presentation/WebAlphabetHint.kt # GH-332: the alphabet hint's flow (`[ Hint 8 ]`, `WebDialog.AlphabetHint`), shaped like WebControlsDialog; its spoken letters
 │   ├── application/ShareTogglePreference.kt # GH-267, GH-272: a Share dialog toggle (`Include my tile labels` under `share_labels`, `Include my progress` under `share_progress`), on or off, read once per session
-│   ├── WebRestartFlows.kt # GH-349: `[ Restart ]` and R: a won board restarts at once, else the `RestartSave` question (Cancel / Don't save / Save through `saveFlow("restart")`), then `viewModel.restartGame`
-│   ├── WebTutorial.kt   # GH-288: the first-launch tutorial's flow: starts it (switch on, not seen, no saves), checks every shift against the step's (WebShifts.line, WebDragFlows.onEnd), blocks others, the 3 s pause at step 5, Skip, step 6; `guidance()` is the frame's panel (Guidance.kt); GH-289: `offered`, `onReplay` (the `ReplaySave` question, then `begin("replay")`) and `onReplayAnswered` replay it from the Give Up row's `[ Tutorial 9 ]`
-│   ├── Guidance.kt      # GH-288: the panel's step, text, Controls and the asked line (Guidance, TutorialHighlight)
+│   ├── presentation/WebRestartFlows.kt # GH-349: `[ Restart ]` and R: a won board restarts at once, else the `RestartSave` question (Cancel / Don't save / Save through `saveFlow("restart")`), then `viewModel.restartGame`
+│   ├── presentation/WebTutorial.kt   # GH-288: the first-launch tutorial's flow: starts it (switch on, not seen, no saves), checks every shift against the step's (WebShifts.line, WebDragFlows.onEnd), blocks others, the 3 s pause at step 5, Skip, step 6; `guidance()` is the frame's panel (Guidance.kt); GH-289: `offered`, `onReplay` (the `ReplaySave` question, then `begin("replay")`) and `onReplayAnswered` replay it from the Give Up row's `[ Tutorial 9 ]`
+│   ├── presentation/Guidance.kt      # GH-288: the panel's step, text, Controls and the asked line (Guidance, TutorialHighlight)
 │   ├── application/TutorialPreference.kt # GH-288: whether the first-launch tutorial was seen (`tutorial` = `seen`); a failed read counts as seen
-│   ├── tutorial/        # GH-288: TutorialScript (the tutorial board and its four shifts), TutorialProgress (the step, and what each shift means: counts, done, blocked), TutorialText (which of Mordie's texts a step gets, for a computer and a phone), TutorialWays (GH-290: which drag, click and key lines the asked shift gets, from the selection and the hand); both only pick keys, the words are in :shared:texts (GH-274)
-│   ├── PressedWith.kt   # The session's last input, read per event as input_method (GH-171)
+│   ├── presentation/tutorial/        # GH-288: TutorialScript (the tutorial board and its four shifts), TutorialProgress (the step, and what each shift means: counts, done, blocked), TutorialText (which of Mordie's texts a step gets, for a computer and a phone), TutorialWays (GH-290: which drag, click and key lines the asked shift gets, from the selection and the hand); both only pick keys, the words are in :shared:texts (GH-274)
+│   ├── presentation/PressedWith.kt   # The session's last input, read per event as input_method (GH-171)
 │   ├── application/ShareLink.kt     # GH-243 (WU1): `<page address>#b=<board>` built and read; playable, or rejected
 │   │                      # as invalid / unsupported_size / unsolvable. infrastructure.storage.BoardLinkFormat (ADR-0005) holds the board's bits.
 │   │                      # GH-267: an optional `&l=<TileLabels.wireName>` part, read as LinkLabels (None, Unreadable or Scheme)
 │   │                      # GH-272: an optional `&p=<letter><moves>` part (SharedProgress), read as LinkProgress (None, Unreadable or Sent)
-│   ├── qr/              # GH-243 (WU1): a DOM-free QR encoder (byte mode, ECC M, versions 1-10: QrCode, ReedSolomon, QrTables, QrMasks) and its SVG path (QrSvg);
+│   ├── presentation/qr/              # GH-243 (WU1): a DOM-free QR encoder (byte mode, ECC M, versions 1-10: QrCode, ReedSolomon, QrTables, QrMasks) and its SVG path (QrSvg);
 │   │                      # imports only the standard library, a boundary test checks it (as web.a11y)
 │   ├── infrastructure/contracts/Clipboard.kt     # GH-243 (WU3): copy(text, done), which may be refused; DomClipboard (jsMain) tries the async API, then the old copy command on the selected link field
 │   ├── infrastructure/contracts/PageAddress.kt   # GH-243 (WU2): the address bar's base, fragment and clearFragment (DomPageAddress in jsMain; a fake in the harness)
-│   ├── WebShareFlows.kt # GH-243 (WU2): opening a link at startup and on hashchange, the Can't open and Open the shared board dialogs, and (GH-267) the Use the sender's labels prompt over the started board, and the labels toggle's flip; (WU3) the Share dialog and Copy link, and a Clipboard seam (DomClipboard in jsMain; a fake in the harness)
-│   ├── WebKeys.kt       # A key outside a dialog to a PageKey: ToolbarButton's digits, 0, or a shared
+│   ├── presentation/WebShareFlows.kt # GH-243 (WU2): opening a link at startup and on hashchange, the Can't open and Open the shared board dialogs, and (GH-267) the Use the sender's labels prompt over the started board, and the labels toggle's flip; (WU3) the Share dialog and Copy link, and a Clipboard seam (DomClipboard in jsMain; a fake in the harness)
+│   ├── presentation/WebKeys.kt       # A key outside a dialog to a PageKey: ToolbarButton's digits, 0, or a shared
 │   │                    # BoardKey or SolutionKey while the board has focus (GH-171); a non-Latin
 │   │                    # key counts as the Latin letter at its position (GH-200)
-│   ├── WebKeyPlay.kt    # WebGame's keys outside dialogs, tile presses and the TileSelection (GH-171)
-│   ├── KeyHints.kt      # The web's Controls key list and the hints under the board, in play and on
+│   ├── presentation/WebKeyPlay.kt    # WebGame's keys outside dialogs, tile presses and the TileSelection (GH-171)
+│   ├── presentation/KeyHints.kt      # The web's Controls key list and the hints under the board, in play and on
 │   │                    # the solution screen (GH-171); selectKeys/shiftKeys name a key for the
 │   │                    # tutorial's ways lines (GH-290)
-│   ├── WebState.kt      # One frame: tiles (1-based), Moves, Mordie's spot, solved, status, WebDialog,
+│   ├── presentation/WebState.kt      # One frame: tiles (1-based), Moves, Mordie's spot, solved, status, WebDialog,
 │   │                    # the dragged line's live offset; the Give Up row, the solution screen and
 │   │                    # the replay shift to slide (GH-126); the tile labels and tileTexts (GH-139);
 │   │                    # LabelOption.available and Labels.message (GH-160); the one-time focus (GH-163)
 │   │                    # and announcement (GH-166); which tiles are home and Read board's words (GH-167)
-│   ├── WebRenderer.kt   # fun interface render(WebState), and scrollSteps (GH-171) - the DOM on the page, a recorder in tests
-│   ├── WebRequestRouter.kt # Answers each UiRequest (exhaustive `when`)
-│   ├── WebLabelsDialog.kt # The Tile labels dialog's intents and flows over WebGame's modal (GH-160; the intents moved here in GH-243) - GH-323 added `onGroupOpened` and the open group (`WebDialog.Labels.open`), and the preview strip's three labels
-│   ├── WebModal.kt      # WebGame's dialog machinery: open/answer a WebDialog, the button that
+│   ├── presentation/WebRenderer.kt   # fun interface render(WebState), and scrollSteps (GH-171) - the DOM on the page, a recorder in tests
+│   ├── presentation/WebRequestRouter.kt # Answers each UiRequest (exhaustive `when`)
+│   ├── presentation/WebLabelsDialog.kt # The Tile labels dialog's intents and flows over WebGame's modal (GH-160; the intents moved here in GH-243) - GH-323 added `onGroupOpened` and the open group (`WebDialog.Labels.open`), and the preview strip's three labels
+│   ├── presentation/WebModal.kt      # WebGame's dialog machinery: open/answer a WebDialog, the button that
 │   │                    # opened it, the cancel's `via` (GH-163); `ask(leadsOn)` skips the dialog-less frame
 │   │                    # between chained dialogs (Load → Delete 'foo'?, GH-251)
-│   ├── DialogFocus.kt   # GH-163: Focus (a FocusTarget: the game's controls by data-focus key), each
+│   ├── presentation/DialogFocus.kt   # GH-163: Focus (a FocusTarget: the game's controls by data-focus key), each
 │   │                    # dialog's default focus and title; every dialog button has a key (DialogOk,
 │   │                    # DialogCancel, GH-289), so a redraw under a dialog finds it again
-│   ├── PageFocus.kt     # GH-164: fallbackFocus - where focus goes when its control is gone or disabled;
+│   ├── presentation/PageFocus.kt     # GH-164: fallbackFocus - where focus goes when its control is gone or disabled;
 │   │                    # under an open dialog, the dialog's default control (GH-289)
-│   ├── Arrow.kt         # Which arrow was clicked, with its viewmodel Direction (GH-201)
+│   ├── presentation/Arrow.kt         # Which arrow was clicked, with its viewmodel Direction (GH-201)
 │   ├── Layout.kt        # layoutOf(width, height): WIDE (wider than tall) or TALL
-│   ├── Slides.kt        # The eased slide after an arrow shift, a drag release or a replay shift
+│   ├── presentation/Slides.kt        # The eased slide after an arrow shift, a drag release or a replay shift
 │   │                    # (GH-126), drawn by WrapPositions
-│   ├── MessageFeed.kt   # Chat-like timing for Mordie's lines: the old one rises out, then the new rises in
-│   ├── LabelWave.kt     # GH-342: timing of the label wave (600 ms on the board, a 40 ms step in the preview, 150 ms per label) and the group slide (250 ms), and the frame rules that start them (`WebState.labelWaveFrom`: any change of scheme, GH-343, arrive-only while `WebState.opening` or when the side changed; `previewWaveFrom`, `labelGroupSlideFrom`)
+│   ├── presentation/MessageFeed.kt   # Chat-like timing for Mordie's lines: the old one rises out, then the new rises in
+│   ├── presentation/LabelWave.kt     # GH-342: timing of the label wave (600 ms on the board, a 40 ms step in the preview, 150 ms per label) and the group slide (250 ms), and the frame rules that start them (`WebState.labelWaveFrom`: any change of scheme, GH-343, arrive-only while `WebState.opening` or when the side changed; `previewWaveFrom`, `labelGroupSlideFrom`)
 │   ├── Launch.kt        # startWebGame: the page's wiring (PlatformAnalyticsService "web" wrapped
 │   │                    # by InputMethodAnalyticsService "rich_ui"), app_launched {mode, layout,
 │   │                    # app_version, host} (GH-111) and tile_labels (GH-139); webBoard(): the
@@ -301,8 +301,8 @@ web/                     # :web - the browser client (GH-110): `jvm()` + `js { b
 │   ├── infrastructure/browser/TextScale.kt     # GH-168: textScaleOf(root, appleBody): the system text size as a scale, never below 1;
 │   │                    # rootFontPx: the root's size for it, null when the default already is
 │   ├── Host.kt          # hostOf(hostname): PUBLIC_SITE, LOCALHOST or OTHER - only the bucket is sent (GH-111)
-│   ├── Footer.kt        # footer(version, updateReady, install): the footer line as Text/Link parts, worded as the README's Credits (GH-111); with a new version, the notice and its UpdateLink part (GH-262); with an install entry, the credit flagged and the InstallLink part (GH-360)
-│   ├── a11y/            # GH-179: web.a11y, screen readers and focus (also in jsMain below). web
+│   ├── presentation/Footer.kt        # footer(version, updateReady, install): the footer line as Text/Link parts, worded as the README's Credits (GH-111); with a new version, the notice and its UpdateLink part (GH-262); with an install entry, the credit flagged and the InstallLink part (GH-360)
+│   ├── presentation/a11y/            # GH-179: web.a11y, screen readers and focus (also in jsMain below). web
 │   │   │                # depends on it, not it on web: it imports only the standard library, the DOM
 │   │   │                # and a few :shared:viewmodel and :shared:texts types, pinned by A11yBoundaryTest (GH-201). The
 │   │   │                # game's ARIA moving in is GH-201's next step; a Gradle module is future work
@@ -310,7 +310,7 @@ web/                     # :web - the browser client (GH-110): `jvm()` + `js { b
 │   │   │                # solution steps - and the arrows' accessible names; Read board's
 │   │   │                # row-by-row words, letters in the phonetic alphabet (GH-167), Cyrillic labels in the Russian spelling words (GH-313), Greek labels by the letters' names in the game's language, `alpha` to `omega`, and the question mark (GH-322), the pre-reform letters the Cyrillic scheme lacks by their traditional names (GH-354)
 │   │   └── FocusTarget.kt # GH-201: a control's data-focus key, and whether focus falls back from it
-│   ├── drag/            # LineDrag: one drag in pixels - axis lock past a threshold, live offset,
+│   ├── presentation/drag/            # LineDrag: one drag in pixels - axis lock past a threshold, live offset,
 │   │                    # snap to whole tiles mod the side; WrapPositions: a part-shifted line's tiles
 │   └── infrastructure/storage/         # BrowserSaveRepository: one KeyValueStore entry per save under
 │                        # `mordovorot.save.<name>`, in SaveFileCodec's format, SaveNames' rules;
@@ -351,28 +351,28 @@ web/                     # :web - the browser client (GH-110): `jvm()` + `js { b
 │                                       # the beforeunload prompt shows only if that autosave failed;
 │                                       # the footer, once, outside #app (GH-111); stopPinchZoom;
 │                                       # applySystemTextSize first (GH-168)
-├── src/jsMain/kotlin/web/DomGestures.kt # stopPinchZoom: on touch screens, cancels WebKit's pinch
+├── src/jsMain/kotlin/web/presentation/DomGestures.kt # stopPinchZoom: on touch screens, cancels WebKit's pinch
 │                                       # events, which iOS fires whatever touch-action says (GH-149)
-├── src/jsMain/kotlin/web/DomRenderer.kt # WebState -> DOM, clicks -> WebGame
+├── src/jsMain/kotlin/web/presentation/DomRenderer.kt # WebState -> DOM, clicks -> WebGame
 │                                       # intents; the page root holds a drag's pointer capture;
 │                                       # runs Slides and MessageFeed on animation frames, redrawing
 │                                       # only the tiles and Mordie's line; keeps the step list's
 │                                       # scroll across frames, the current step in view (GH-126);
 │                                       # the board sits in `.stage`, the box the tall layout's
 │                                       # tiles are sized from (GH-147)
-├── src/jsMain/kotlin/web/DomBoard.kt   # The board: tiles, arrows and pointer drags -> WebGame, split from DomRenderer (GH-171).
+├── src/jsMain/kotlin/web/presentation/DomBoard.kt   # The board: tiles, arrows and pointer drags -> WebGame, split from DomRenderer (GH-171).
 │                                       # Its cells are kept and rewritten across a slide; on a computer, where
 │                                       # WebState.keepsBoardFrom says, across a frame too, so a screen reader hears
 │                                       # the live region rather than a refocused board
-├── src/jsMain/kotlin/web/DomKeyboardMode.kt # GH-171: the selection's outlines and the key hints, drawn beside the board
+├── src/jsMain/kotlin/web/presentation/DomKeyboardMode.kt # GH-171: the selection's outlines and the key hints, drawn beside the board
 ├── src/jsMain/kotlin/web/infrastructure/browser/DomTextSize.kt # GH-168: at load, reads the browser's font size and (iPhone/iPad)
 │                                       # Dynamic Type from a removed `-apple-system-body` probe; sets
 │                                       # `--text-scale`, and the root font size where the default isn't it
-├── src/jsMain/kotlin/web/DomFooter.kt  # fillFooter: the <footer>'s links in a new tab (GH-111), wide-only parts in
+├── src/jsMain/kotlin/web/presentation/DomFooter.kt  # fillFooter: the <footer>'s links in a new tab (GH-111), wide-only parts in
 │                                       # `.wide-only` (GH-147), the Update button (GH-262), the Install entry and a `.credit` span around the credit (GH-360);
 │                                       # drawFooter hands focus on when the control it holds goes away (GH-360); Main creates the empty
 │                                       # <footer> and DomRenderer redraws it when WebState.footer changes
-├── src/jsMain/kotlin/web/DomLanguagePicker.kt # GH-275: the language picker in the page's top right corner, outside #app like the
+├── src/jsMain/kotlin/web/presentation/DomLanguagePicker.kt # GH-275: the language picker in the page's top right corner, outside #app like the
 │                                       # footer and kept across frames: `EN DE RU` toggles (aria-pressed, a native-name title) and a
 │                                       # native <select> over a visible `EN ▾`; Main creates its element before the <footer> (Tab
 │                                       # order), DomRenderer shows the language in it and `setBehindDialog` makes it inert
@@ -380,30 +380,30 @@ web/                     # :web - the browser client (GH-110): `jvm()` + `js { b
 ├── src/jsMain/kotlin/web/infrastructure/browser/DomAppUpdates.kt # GH-262: AppUpdates over navigator.serviceWorker: registers offline-worker.js,
 │                                       # ready = a waiting worker beside an active one, apply = skip-waiting message then
 │                                       # reload; every failure (no workers, offline, no worker file) is dropped
-├── src/jsMain/kotlin/web/DomQr.kt      # GH-243: the Share dialog's QR code as an inline SVG from QrSvg, hidden from readers
-├── src/jsMain/kotlin/web/DomDialogs.kt  # The modal dialogs, and Escape -> WebGame.onEscape (GH-163, listenForEscape);
+├── src/jsMain/kotlin/web/presentation/DomQr.kt      # GH-243: the Share dialog's QR code as an inline SVG from QrSvg, hidden from readers
+├── src/jsMain/kotlin/web/presentation/DomDialogs.kt  # The modal dialogs, and Escape -> WebGame.onEscape (GH-163, listenForEscape);
 │                                       # DomElements.kt: element/text/button helpers, and KeyboardEvent.composing
-├── src/commonMain/kotlin/web/LabelMotion.kt # GH-342: the running label wave and group slide on a clock; hands DomBoard and the labels dialog each cell's old text and CSS `animation-delay` (negative once under way, so the per-frame rebuild resumes it); no animation frames, the browser plays the keyframes
-├── src/jsMain/kotlin/web/DomLabelsDialog.kt # GH-323: the Tile labels dialog's DOM: the preview strip, the group headers (`aria-expanded`) and the open group's two radio options side by side; a row that doesn't fit the board is focusable, and its limit covers it (GH-343)
-├── src/jsMain/kotlin/web/a11y/DomKeyboard.kt # GH-163: Tab wraps inside the open dialog, the page
+├── src/commonMain/kotlin/web/presentation/LabelMotion.kt # GH-342: the running label wave and group slide on a clock; hands DomBoard and the labels dialog each cell's old text and CSS `animation-delay` (negative once under way, so the per-frame rebuild resumes it); no animation frames, the browser plays the keyframes
+├── src/jsMain/kotlin/web/presentation/DomLabelsDialog.kt # GH-323: the Tile labels dialog's DOM: the preview strip, the group headers (`aria-expanded`) and the open group's two radio options side by side; a row that doesn't fit the board is focusable, and its limit covers it (GH-343)
+├── src/jsMain/kotlin/web/presentation/a11y/DomKeyboard.kt # GH-163: Tab wraps inside the open dialog, the page
 │                                       # behind it `inert`, applyFocus puts a FocusTarget on the page;
 │                                       # keeps the focused control across redraws, else the fallback
 │                                       # it is given, and drops held Enter repeats (GH-164)
-├── src/jsMain/kotlin/web/DomPlayKeys.kt # GH-171: keys outside dialogs -> WebGame.onKey, and PressedWith from
+├── src/jsMain/kotlin/web/presentation/DomPlayKeys.kt # GH-171: keys outside dialogs -> WebGame.onKey, and PressedWith from
 │                                       # every keydown and pointerdown, in the capture phase
-├── src/jsMain/kotlin/web/DomSolution.kt # The step list, Prev/Next/Restart and the Give Up row (GH-126), with its `[ Tutorial ]` button (GH-289); GH-332: `[ Hint ]` between them, `[ Tutorial 9 ]`
-├── src/jsMain/kotlin/web/DomAlphabetHint.kt # GH-332: the alphabet hint dialog's grid of letters (the board's in an outline, the rest greyed)
-├── src/jsMain/kotlin/web/DomGuidance.kt # GH-288: the tutorial's bubble and buttons (they stand where the toolbar does, and are the
+├── src/jsMain/kotlin/web/presentation/DomSolution.kt # The step list, Prev/Next/Restart and the Give Up row (GH-126), with its `[ Tutorial ]` button (GH-289); GH-332: `[ Hint ]` between them, `[ Tutorial 9 ]`
+├── src/jsMain/kotlin/web/presentation/DomAlphabetHint.kt # GH-332: the alphabet hint dialog's grid of letters (the board's in an outline, the rest greyed)
+├── src/jsMain/kotlin/web/presentation/DomGuidance.kt # GH-288: the tutorial's bubble and buttons (they stand where the toolbar does, and are the
 │                                       # element Mordie's arriving line rises from) and the asked line's highlight, placed by DomBoard
-├── src/jsMain/kotlin/web/a11y/DomBoardGrid.kt # GH-167: during play, the tiles as a table for screen
+├── src/jsMain/kotlin/web/presentation/a11y/DomBoardGrid.kt # GH-167: during play, the tiles as a table for screen
 │                                       # readers - a row element per board row, each cell heard as
 │                                       # said (`delta, in place`), a wrapped copy aria-hidden - and the hidden Read board
 │                                       # button, which says its words through DomAnnouncer. In keyboard
 │                                       # mode a grid, one Tab stop, the selected cell its
 │                                       # aria-activedescendant; on the solution screen a named group, one Tab stop
-├── src/jsMain/kotlin/web/a11y/DomAria.kt # GH-201: every role and aria- attribute the page sets (dialogs, radios,
+├── src/jsMain/kotlin/web/presentation/a11y/DomAria.kt # GH-201: every role and aria- attribute the page sets (dialogs, radios,
 │                                       # lists, hidden, shortcuts); A11yBoundaryTest keeps them out of the rest of web
-├── src/jsMain/kotlin/web/a11y/DomAnnouncer.kt # GH-166: says WebState.announcement through #announcer,
+├── src/jsMain/kotlin/web/presentation/a11y/DomAnnouncer.kt # GH-166: says WebState.announcement through #announcer,
 │                                       # emptied then refilled after 100 ms so a repeat is re-read
 ├── src/jsMain/kotlin/web/infrastructure/storage/LocalStorageStore.kt # KeyValueStore over window.localStorage
 ├── src/jsMain/resources/index.html     # The page: `<title>Mordovorot</title>`, links the seven
@@ -450,20 +450,20 @@ web/                     # :web - the browser client (GH-110): `jvm()` + `js { b
 │                                       # save/load, unsaved progress, drag, analytics; GH-126 give up; GH-288 the tutorial,
 │                                       # with WebHarness's `firstLaunch` (else it seeds `tutorial=seen`);
 │                                       # GH-139 tile labels; GH-166 announcements, as WebHarness.said)
-├── src/commonTest/kotlin/web/FooterTest.kt # GH-111: the footer's wording and links; GH-262: the notice, and the worker's relative URL; GH-360: the install entry, narrow and wide, and the credit flags
-├── src/commonTest/kotlin/web/InstallDetectionTest.kt # GH-360: safariDevice over real user agents (Safari on iPhone, iPad, Mac vs other iOS browsers, Chrome, Firefox, in-app views)
-├── src/commonTest/kotlin/web/InstallEntryTest.kt # GH-360: installEntry's show rule as a table
+├── src/commonTest/kotlin/web/presentation/FooterTest.kt # GH-111: the footer's wording and links; GH-262: the notice, and the worker's relative URL; GH-360: the install entry, narrow and wide, and the credit flags
+├── src/commonTest/kotlin/web/presentation/InstallDetectionTest.kt # GH-360: safariDevice over real user agents (Safari on iPhone, iPad, Mac vs other iOS browsers, Chrome, Firefox, in-app views)
+├── src/commonTest/kotlin/web/presentation/InstallEntryTest.kt # GH-360: installEntry's show rule as a table
 ├── src/commonTest/kotlin/web/scenario/FakeAppInstall.kt # GH-360: the browser's install support, scripted (offer, answer, appinstalled), and the user agents the scenarios use
 ├── src/commonTest/kotlin/web/scenario/WebInstallScenarioTest.kt # GH-360: when the entry shows, the prompt, the Safari steps, focus
 ├── src/jvmTest/kotlin/web/LanguageStylesTest.kt # GH-275: the picker shows the toggles on wide windows and the dropdown on phones
 ├── src/jvmTest/kotlin/web/UpdateNoticeStylesTest.kt # GH-262: the footer's Update looks like a link and keeps a keyboard ring
 ├── src/commonTest/kotlin/web/HostTest.kt # GH-111: hostOf's buckets
 ├── src/commonTest/kotlin/web/LayoutTest.kt, SlidesTest.kt, MessageFeedTest.kt, LabelWaveTest.kt, LabelMotionTest.kt (GH-342)
-├── src/commonTest/kotlin/web/a11y/      # AnnouncementsTest (GH-179); DialogFocusTest, PageFocusTest are in web/ (GH-201)
+├── src/commonTest/kotlin/web/presentation/a11y/      # AnnouncementsTest (GH-179); DialogFocusTest, PageFocusTest are in web/ (GH-201)
 ├── src/commonTest/kotlin/web/infrastructure/browser/TextScaleTest.kt # GH-168: textScaleOf's ratios, floor and bad readings;
 │                                       # when rootFontPx leaves the default alone
-├── src/commonTest/kotlin/web/drag/     # LineDragTest, WrapPositionsTest
-├── src/commonTest/kotlin/web/tutorial/ # TutorialScriptTest, TutorialProgressTest, TutorialTextTest (GH-288), TutorialWaysTest (GH-290)
+├── src/commonTest/kotlin/web/presentation/drag/     # LineDragTest, WrapPositionsTest
+├── src/commonTest/kotlin/web/presentation/tutorial/ # TutorialScriptTest, TutorialProgressTest, TutorialTextTest (GH-288), TutorialWaysTest (GH-290)
 ├── src/commonTest/kotlin/web/application/ # ShareLinkTest, ShareTogglePreferenceTest, TutorialPreferenceTest (GH-369: moved with their classes)
 ├── src/commonTest/kotlin/web/infrastructure/storage/  # BrowserSaveRepositoryTest, BrowserPreferenceRepositoryTest
 │                                       # over InMemoryKeyValueStore
@@ -474,10 +474,10 @@ web/                     # :web - the browser client (GH-110): `jvm()` + `js { b
 │                                       # and relative asset URLs (GH-111: the public site's sub-path);
 │                                       # every sheet linked, in order (GH-153); #announcer (GH-166);
 │                                       # the `text-scale` meta (GH-168)
-├── src/jvmTest/kotlin/web/a11y/AnnouncerStylesTest.kt # GH-166: .visually-hidden clips, never hides from
+├── src/jvmTest/kotlin/web/presentation/a11y/AnnouncerStylesTest.kt # GH-166: .visually-hidden clips, never hides from
 │                                       # screen readers (no display: none or visibility: hidden)
-├── src/jvmTest/kotlin/web/a11y/A11yBoundaryTest.kt # GH-201: nothing in web.a11y imports another package of web
-├── src/jvmTest/kotlin/web/a11y/KeyboardFocusStylesTest.kt # GH-163: the focus ring waits for the first key
+├── src/jvmTest/kotlin/web/presentation/a11y/A11yBoundaryTest.kt # GH-201: nothing in web.a11y imports another package of web
+├── src/jvmTest/kotlin/web/presentation/a11y/KeyboardFocusStylesTest.kt # GH-163: the focus ring waits for the first key
 ├── src/jvmTest/kotlin/web/BuildInfoTest.kt, CreditsTest.kt # GH-111: the stamped version is the
 │                                       # build's; the footer's credit matches the README's
 ├── src/jvmTest/kotlin/web/PhoneFitStylesTest.kt # GH-147, GH-148: pins the tall and wide fit rules

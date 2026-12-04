@@ -8,9 +8,9 @@ import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import application.viewmodel.GiveUpButton
-import web.WebDialog
-import web.tutorial.TutorialScript
-import web.tutorial.TutorialText
+import web.presentation.WebDialog
+import web.presentation.tutorial.TutorialScript
+import web.presentation.tutorial.TutorialText
 
 /** GH-288: when the tutorial shows, how it starts and how it ends (Skip, the share link, the leave-site prompt). */
 class WebTutorialStartScenarioTest {

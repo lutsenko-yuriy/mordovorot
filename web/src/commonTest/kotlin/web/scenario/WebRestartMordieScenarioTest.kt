@@ -8,7 +8,7 @@ import kotlin.test.assertTrue
 import domain.storage.SavedMordie
 import texts.texts
 import application.viewmodel.GiveUpButton
-import web.Arrow
+import web.presentation.Arrow
 
 /** GH-349: what Mordie does after a restart. */
 class WebRestartMordieScenarioTest {

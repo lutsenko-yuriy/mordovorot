@@ -8,9 +8,9 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import infrastructure.storage.BoardLinkFormat
 import application.viewmodel.TileLabels
-import web.Arrow
-import web.Focus
-import web.WebDialog
+import web.presentation.Arrow
+import web.presentation.Focus
+import web.presentation.WebDialog
 
 /** A solvable 5x5: solved, with row 0 shifted one tile right. */
 private val SHARED_5X5 = intArrayOf(4, 0, 1, 2, 3) + IntArray(20) { it + 5 }

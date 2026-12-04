@@ -14,9 +14,9 @@ import texts.Language
 import texts.activeLanguage
 import texts.useLanguage
 import application.viewmodel.TileLabels
-import web.Arrow
-import web.PickerControl
-import web.WebDialog
+import web.presentation.Arrow
+import web.presentation.PickerControl
+import web.presentation.WebDialog
 
 /** GH-275: the game follows the browser's language, a picker switches it, and a switch keeps the game.
  *  The picker's own markup (and the toolbar's buttons, which `DomRenderer` words) is checked in the smoke test. */
@@ -41,7 +41,7 @@ class WebLanguageScenarioTest {
         game(page).onLanguage(Language.DE, PickerControl.TOGGLES, byPointer = false)
         assertNull(page.state.focus)
         game(page).onLanguage(Language.RU, PickerControl.TOGGLES, byPointer = true)
-        assertEquals(web.Focus.Board, page.state.focus)
+        assertEquals(web.presentation.Focus.Board, page.state.focus)
     }
 
     private fun game(page: WebHarness) = page.game.language

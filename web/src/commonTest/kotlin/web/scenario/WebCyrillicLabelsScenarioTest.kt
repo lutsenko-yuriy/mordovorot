@@ -10,11 +10,11 @@ import texts.Language
 import texts.texts
 import texts.useLanguage
 import application.viewmodel.TileLabels
-import web.Focus
-import web.LabelOption
-import web.WebDialog
-import web.title
-import web.tutorial.TutorialText
+import web.presentation.Focus
+import web.presentation.LabelOption
+import web.presentation.WebDialog
+import web.presentation.title
+import web.presentation.tutorial.TutorialText
 
 /** GH-313: the two Cyrillic tile-label schemes. */
 class WebCyrillicLabelsScenarioTest {

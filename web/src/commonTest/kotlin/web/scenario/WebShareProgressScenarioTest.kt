@@ -13,11 +13,11 @@ import domain.mordie.SolutionMove
 import domain.storage.SavedMordie
 import domain.storage.SavedMove
 import application.viewmodel.SharedProgress
-import web.Arrow
-import web.Focus
+import web.presentation.Arrow
+import web.presentation.Focus
 import web.application.ShareLink
-import web.WebDialog
-import web.qr.QrCode
+import web.presentation.WebDialog
+import web.presentation.qr.QrCode
 
 /** GH-272 scenarios: the Share dialog's `Include my progress` toggle, through [WebHarness]. */
 class WebShareProgressScenarioTest {

@@ -11,12 +11,12 @@ import kotlinx.coroutines.test.TestScope
 import domain.mordie.SearchProgress
 import domain.mordie.SolutionMove
 import application.viewmodel.GiveUpButton
-import web.Arrow
-import web.Focus
-import web.ReplaySaveChoice
-import web.ToolbarButton
-import web.WebDialog
-import web.tutorial.TutorialScript
+import web.presentation.Arrow
+import web.presentation.Focus
+import web.presentation.ReplaySaveChoice
+import web.presentation.ToolbarButton
+import web.presentation.WebDialog
+import web.presentation.tutorial.TutorialScript
 
 /** GH-289: the Tutorial button, key 9, the save question, and Skip and the end of a replay. */
 class WebTutorialReplayScenarioTest {

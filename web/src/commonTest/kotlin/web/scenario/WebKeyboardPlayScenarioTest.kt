@@ -10,10 +10,10 @@ import kotlin.test.assertTrue
 import domain.mordie.SearchProgress
 import domain.mordie.SolutionMove
 import application.viewmodel.GiveUpButton
-import web.Arrow
-import web.Focus
-import web.ToolbarButton
-import web.WebDialog
+import web.presentation.Arrow
+import web.presentation.Focus
+import web.presentation.ToolbarButton
+import web.presentation.WebDialog
 
 /** GH-171: the digit toolbar in keyboard mode. The board's keys are in [WebKeyboardBoardScenarioTest]. */
 class WebKeyboardPlayScenarioTest {

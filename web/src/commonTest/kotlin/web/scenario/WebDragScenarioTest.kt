@@ -4,9 +4,9 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import web.Arrow
-import web.drag.Axis
-import web.drag.LineOffset
+import web.presentation.Arrow
+import web.presentation.drag.Axis
+import web.presentation.drag.LineOffset
 
 /** Tiles this far apart, in pixels. */
 private const val PITCH = 40.0

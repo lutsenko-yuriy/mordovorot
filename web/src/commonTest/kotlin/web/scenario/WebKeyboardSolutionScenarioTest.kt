@@ -9,10 +9,10 @@ import domain.mordie.SearchProgress
 import domain.mordie.SolutionMove
 import application.viewmodel.GiveUpButton
 import application.viewmodel.KeyboardLayout
-import web.Arrow
-import web.Focus
-import web.KeyHints
-import web.fallbackFocus
+import web.presentation.Arrow
+import web.presentation.Focus
+import web.presentation.KeyHints
+import web.presentation.fallbackFocus
 
 /** GH-171: the solution screen from the keyboard, and where focus goes on the way there. */
 class WebKeyboardSolutionScenarioTest {

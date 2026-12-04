@@ -11,10 +11,11 @@ import kotlin.test.assertTrue
 import domain.mordie.SearchProgress
 import domain.mordie.SolutionMove
 import application.viewmodel.TileLabels
-import web.Arrow
-import web.Focus
-import web.WebDialog
-import web.qr.QrCode
+import web.presentation.Arrow
+import web.presentation.Focus
+import web.presentation.ToolbarButton
+import web.presentation.WebDialog
+import web.presentation.qr.QrCode
 
 /** GH-243 scenarios: the Share dialog and Copy link, through [WebHarness]. */
 class WebShareDialogScenarioTest {
@@ -159,7 +160,7 @@ class WebShareDialogScenarioTest {
         assertNull(touch.state.dialog)
 
         val page = WebHarness(backgroundScope).remembering().startOn()
-        assertEquals(7, page.state.digitOf(web.ToolbarButton.SHARE))
+        assertEquals(7, page.state.digitOf(web.presentation.ToolbarButton.SHARE))
         assertTrue(page.press("7", from = Focus.ShareButton))
         assertIs<WebDialog.Share>(page.state.dialog)
         page.game.onEscape()

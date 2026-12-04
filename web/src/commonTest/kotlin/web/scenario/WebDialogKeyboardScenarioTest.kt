@@ -9,9 +9,9 @@ import domain.mordie.SearchProgress
 import domain.mordie.SolutionMove
 import application.viewmodel.TileLabels
 import application.viewmodel.UnsolvableSaveChoice
-import web.Arrow
-import web.Focus
-import web.WebDialog
+import web.presentation.Arrow
+import web.presentation.Focus
+import web.presentation.WebDialog
 
 /** GH-163 scenarios: the web's dialogs from the keyboard - focus on open, Escape, focus on close -
  *  through [WebHarness], reading the frame's `focus`. Same setup as [WebStartupScenarioTest]. */

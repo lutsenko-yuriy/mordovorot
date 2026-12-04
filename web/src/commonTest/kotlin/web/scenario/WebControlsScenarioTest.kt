@@ -8,8 +8,8 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import application.viewmodel.KeyScheme
 import application.viewmodel.KeyboardLayout
-import web.Focus
-import web.WebDialog
+import web.presentation.Focus
+import web.presentation.WebDialog
 import web.infrastructure.storage.InMemoryKeyValueStore
 
 /** GH-171, GH-287: the web's Controls dialog (`[ Controls 6 ]` / 6) picks the keyboard layout, which is remembered.

@@ -14,12 +14,12 @@ import domain.mordie.SolutionMove
 import texts.Language
 import texts.useLanguage
 import application.viewmodel.TileLabels
-import web.AlphabetHintButton
-import web.Arrow
-import web.Focus
-import web.PickerControl
-import web.ToolbarButton
-import web.WebDialog
+import web.presentation.AlphabetHintButton
+import web.presentation.Arrow
+import web.presentation.Focus
+import web.presentation.PickerControl
+import web.presentation.ToolbarButton
+import web.presentation.WebDialog
 
 /** GH-332: the alphabet hint, `[ Hint 8 ]` between Give Up and Tutorial (Tutorial moves to 9). */
 class WebAlphabetHintScenarioTest {

@@ -5,7 +5,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 import domain.mordie.SearchProgress
-import web.Arrow
+import web.presentation.Arrow
 
 /** Tiles this far apart, in pixels. */
 private const val PITCH = 40.0
