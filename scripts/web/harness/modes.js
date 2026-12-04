@@ -1,4 +1,5 @@
 // harness.html's modes (split out of it, GH-267): what each does once the board is up, and the address a mode opens the page on.
+// GH-366: also the `storage=full` seeding, which harness.html keeps out of its own length.
 
 /** The fragment the page opens with. mode=shared-labels is a visit to a share link (GH-267) to a 4x4 board that
  *  carries Pairs, which the default Numbers differ from, so the page asks about them. mode=shared-progress (GH-272)
@@ -71,4 +72,17 @@ async function untilGiveUp(win, budget = 30000) {
         await wait(50);
     }
     return lit();
+}
+
+// GH-366: filler entries of the size the quota still takes, halving until a 1-character one no longer fits. Their keys
+// are not the game's (`mordovorot.`), so it never reads them.
+function fillStorage() {
+    for (let size = 1 << 20, n = 0; size > 0;) {
+        try {
+            localStorage.setItem(`harness.filler.${n}`, "x".repeat(size));
+            n++;
+        } catch (e) {
+            size >>= 1;
+        }
+    }
 }
