@@ -1,6 +1,6 @@
 package web
 
-import viewmodel.GiveUpButton
+import application.viewmodel.GiveUpButton
 
 private const val ARROW_PREFIX = "arrow-"
 

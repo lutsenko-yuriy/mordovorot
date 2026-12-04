@@ -1,9 +1,9 @@
 package web
 
 import texts.texts
-import viewmodel.KeyboardLayout
-import viewmodel.TileLabelGroup
-import viewmodel.TileLabels
+import application.viewmodel.KeyboardLayout
+import application.viewmodel.TileLabelGroup
+import application.viewmodel.TileLabels
 import web.a11y.FocusTarget
 
 /** A control the page focuses once a frame is drawn (GH-163), or keeps focused across one (GH-164);

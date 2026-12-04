@@ -4,7 +4,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import web.drag.Axis
-import viewmodel.SolutionStep
+import application.viewmodel.SolutionStep
 import web.drag.LineOffset
 
 class SlidesTest {

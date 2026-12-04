@@ -2,7 +2,7 @@ package web.drag
 
 import kotlin.math.abs
 import kotlin.math.roundToInt
-import viewmodel.Direction
+import application.viewmodel.Direction
 
 enum class Axis { ROW, COLUMN }
 

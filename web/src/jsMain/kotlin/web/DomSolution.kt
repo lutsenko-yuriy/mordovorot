@@ -2,8 +2,8 @@ package web
 
 import org.w3c.dom.Element
 import texts.texts
-import viewmodel.GiveUpButton
-import viewmodel.SolutionState
+import application.viewmodel.GiveUpButton
+import application.viewmodel.SolutionState
 import web.a11y.asList
 import web.a11y.asListItem
 import web.a11y.focusKey

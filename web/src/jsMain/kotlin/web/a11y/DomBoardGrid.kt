@@ -4,7 +4,7 @@ import kotlinx.browser.document
 import org.w3c.dom.Element
 import org.w3c.dom.HTMLButtonElement
 import texts.texts
-import viewmodel.TileSelection
+import application.viewmodel.TileSelection
 
 // GH-167: during play, the tiles as a table a screen reader reads - a row element per board row,
 // each tile its cell - and the hidden Read board button that says the whole board.

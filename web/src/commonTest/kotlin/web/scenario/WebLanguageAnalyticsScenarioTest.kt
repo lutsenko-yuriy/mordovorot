@@ -5,7 +5,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import texts.Language
 import texts.useLanguage
-import viewmodel.TileLabels
+import application.viewmodel.TileLabels
 import web.Arrow
 import web.PickerControl
 

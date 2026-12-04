@@ -1,8 +1,8 @@
 package web
 
 import infrastructure.analytics.contracts.AnalyticsService
-import viewmodel.GameViewModel
-import viewmodel.ShiftSource
+import application.viewmodel.GameViewModel
+import application.viewmodel.ShiftSource
 import web.a11y.Announcements
 import web.drag.Axis
 import web.drag.LineOffset

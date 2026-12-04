@@ -7,8 +7,8 @@ import kotlin.test.assertIs
 import kotlin.test.assertNotEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import viewmodel.KeyboardLayout
-import viewmodel.TileSelection
+import application.viewmodel.KeyboardLayout
+import application.viewmodel.TileSelection
 import web.Arrow
 import web.Focus
 import web.KeyHints

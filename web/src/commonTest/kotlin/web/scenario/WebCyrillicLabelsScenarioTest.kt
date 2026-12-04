@@ -9,7 +9,7 @@ import kotlin.test.assertTrue
 import texts.Language
 import texts.texts
 import texts.useLanguage
-import viewmodel.TileLabels
+import application.viewmodel.TileLabels
 import web.Focus
 import web.LabelOption
 import web.WebDialog

@@ -1,10 +1,10 @@
 package web
 
-import viewmodel.BoardKey
-import viewmodel.Direction
-import viewmodel.KeyScheme
-import viewmodel.KeyboardLayout
-import viewmodel.SolutionKey
+import application.viewmodel.BoardKey
+import application.viewmodel.Direction
+import application.viewmodel.KeyScheme
+import application.viewmodel.KeyboardLayout
+import application.viewmodel.SolutionKey
 
 /** The toolbar's buttons and their digits (ADR-0003). */
 enum class ToolbarButton(val digit: Int) { NEW(1), SAVE(2), LOAD(3), LABELS(4), GIVE_UP_ROW(5), CONTROLS(6), SHARE(7), ALPHABET_HINT(8), TUTORIAL(9) }

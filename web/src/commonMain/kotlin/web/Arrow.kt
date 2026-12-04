@@ -1,6 +1,6 @@
 package web
 
-import viewmodel.Direction
+import application.viewmodel.Direction
 
 /** Which arrow was clicked: [LEFT]/[RIGHT] shift a row, [UP]/[DOWN] a column. */
 enum class Arrow(val direction: Direction) {

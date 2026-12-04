@@ -5,7 +5,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import viewmodel.Direction
+import application.viewmodel.Direction
 import web.drag.Axis.COLUMN
 import web.drag.Axis.ROW
 import web.tutorial.Verdict.BLOCKED

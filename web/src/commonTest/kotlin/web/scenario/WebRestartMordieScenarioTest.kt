@@ -7,7 +7,7 @@ import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
 import domain.storage.SavedMordie
 import texts.texts
-import viewmodel.GiveUpButton
+import application.viewmodel.GiveUpButton
 import web.Arrow
 
 /** GH-349: what Mordie does after a restart. */

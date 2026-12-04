@@ -5,8 +5,8 @@ import domain.board_model.Solvability
 import kotlin.math.sqrt
 import infrastructure.storage.BoardLinkFormat
 import infrastructure.storage.BoardLinkFormatException
-import viewmodel.SharedProgress
-import viewmodel.TileLabels
+import application.viewmodel.SharedProgress
+import application.viewmodel.TileLabels
 
 /** The tile labels a share link carries (GH-267): [None] without an `l=` part, [Unreadable] when it names
  *  none the page knows for the board, which the page ignores without a word. */

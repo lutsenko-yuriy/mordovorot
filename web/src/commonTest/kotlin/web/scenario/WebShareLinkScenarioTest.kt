@@ -7,7 +7,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import infrastructure.storage.BoardLinkFormat
-import viewmodel.TileLabels
+import application.viewmodel.TileLabels
 import web.Arrow
 import web.Focus
 import web.WebDialog

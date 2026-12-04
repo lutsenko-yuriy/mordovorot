@@ -1,7 +1,7 @@
 package web.tutorial
 
 import kotlin.math.abs
-import viewmodel.Direction
+import application.viewmodel.Direction
 import web.drag.Axis
 import web.drag.DragShift
 import web.drag.direction

@@ -11,8 +11,8 @@ import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runCurrent
 import domain.storage.SavedMordie
-import viewmodel.RestartButton
-import viewmodel.TileLabels
+import application.viewmodel.RestartButton
+import application.viewmodel.TileLabels
 import web.Arrow
 import web.Focus
 import web.ReplaySaveChoice

@@ -5,11 +5,11 @@ import kotlin.test.assertEquals
 import kotlin.test.assertIs
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import viewmodel.TileLabels
+import application.viewmodel.TileLabels
 import web.WebDialog
 import web.WebState
 import web.labelWaveFrom
-import viewmodel.UnsolvableSaveChoice
+import application.viewmodel.UnsolvableSaveChoice
 
 /** GH-343: the label wave on every label change outside the Tile labels dialog, and the arriving half alone on a page load or another board size. Each scenario reads the frames the page drew. */
 class WebLabelChangeWaveScenarioTest {

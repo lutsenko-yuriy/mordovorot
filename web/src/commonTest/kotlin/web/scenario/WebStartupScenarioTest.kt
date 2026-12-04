@@ -4,7 +4,7 @@ import texts.texts
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
-import viewmodel.UnsolvableSaveChoice
+import application.viewmodel.UnsolvableSaveChoice
 import web.SaveEntry
 import web.WebDialog
 

@@ -10,18 +10,18 @@ import kotlinx.coroutines.CoroutineScope
 import domain.mordie.Mordie
 import domain.storage.PreferenceRepository
 import domain.storage.SaveRepository
-import viewmodel.CurrentSaveName
-import viewmodel.GameShiftSources
-import viewmodel.KeyboardLayoutPreference
-import viewmodel.LanguagePreference
-import viewmodel.SessionLanguage
-import viewmodel.SessionKeyboardLayout
-import viewmodel.SessionTileLabels
-import viewmodel.TileLabelsPreference
-import viewmodel.SolutionScreen
-import viewmodel.UiRequestChannel
-import viewmodel.UnsavedProgress
-import viewmodel.buildGameViewModel
+import application.viewmodel.CurrentSaveName
+import application.viewmodel.GameShiftSources
+import application.viewmodel.KeyboardLayoutPreference
+import application.viewmodel.LanguagePreference
+import application.viewmodel.SessionLanguage
+import application.viewmodel.SessionKeyboardLayout
+import application.viewmodel.SessionTileLabels
+import application.viewmodel.TileLabelsPreference
+import application.viewmodel.SolutionScreen
+import application.viewmodel.UiRequestChannel
+import application.viewmodel.UnsavedProgress
+import application.viewmodel.buildGameViewModel
 
 /** The page's board: the web client alone offers [BoardSize.VERY_LARGE] (GH-207). */
 fun webBoard(): BoardImpl = BoardImpl(maxSide = BoardSize.VERY_LARGE.last)

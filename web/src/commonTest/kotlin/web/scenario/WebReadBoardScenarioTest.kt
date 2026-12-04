@@ -7,7 +7,7 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import domain.mordie.SearchProgress
 import domain.mordie.SolutionMove
-import viewmodel.TileLabels
+import application.viewmodel.TileLabels
 import web.Arrow
 
 /** GH-167 scenarios: the board a screen reader reads during play - Read board's words and which

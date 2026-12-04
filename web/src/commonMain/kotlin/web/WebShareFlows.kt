@@ -3,8 +3,8 @@ package web
 import infrastructure.analytics.contracts.AnalyticsService
 import domain.board_model.BoardSize
 import texts.texts
-import viewmodel.GameViewModel
-import viewmodel.TileLabels
+import application.viewmodel.GameViewModel
+import application.viewmodel.TileLabels
 import web.qr.QrCode
 
 /** Sharing a board (GH-243, ADR-0005): opening a share link, at startup and when the address changes, and the

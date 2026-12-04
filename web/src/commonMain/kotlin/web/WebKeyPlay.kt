@@ -1,12 +1,12 @@
 package web
 
-import viewmodel.BoardKey
-import viewmodel.Direction
-import viewmodel.GameViewModel
-import viewmodel.GiveUpButton
-import viewmodel.KeyShift
-import viewmodel.SolutionKey
-import viewmodel.TileSelection
+import application.viewmodel.BoardKey
+import application.viewmodel.Direction
+import application.viewmodel.GameViewModel
+import application.viewmodel.GiveUpButton
+import application.viewmodel.KeyShift
+import application.viewmodel.SolutionKey
+import application.viewmodel.TileSelection
 import web.a11y.Announcements
 
 /** The keys outside dialogs and the selected tile (GH-171). */

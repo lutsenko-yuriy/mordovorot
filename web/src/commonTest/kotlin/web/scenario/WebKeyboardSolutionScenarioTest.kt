@@ -7,8 +7,8 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import domain.mordie.SearchProgress
 import domain.mordie.SolutionMove
-import viewmodel.GiveUpButton
-import viewmodel.KeyboardLayout
+import application.viewmodel.GiveUpButton
+import application.viewmodel.KeyboardLayout
 import web.Arrow
 import web.Focus
 import web.KeyHints

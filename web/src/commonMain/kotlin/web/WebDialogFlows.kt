@@ -3,13 +3,13 @@ package web
 import infrastructure.analytics.contracts.AnalyticsService
 import domain.board_model.BoardSize
 import texts.texts
-import viewmodel.DeleteResult
-import viewmodel.GameViewModel
-import viewmodel.SaveInfo
-import viewmodel.UnsolvableSaveChoice
-import viewmodel.analyticsState
-import viewmodel.display
-import viewmodel.displayWithSize
+import application.viewmodel.DeleteResult
+import application.viewmodel.GameViewModel
+import application.viewmodel.SaveInfo
+import application.viewmodel.UnsolvableSaveChoice
+import application.viewmodel.analyticsState
+import application.viewmodel.display
+import application.viewmodel.displayWithSize
 import web.a11y.Announcements
 
 /** What the Load dialog was answered with (GH-251). */

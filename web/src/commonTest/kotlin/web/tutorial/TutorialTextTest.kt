@@ -5,7 +5,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import viewmodel.TileLabels
+import application.viewmodel.TileLabels
 import web.drag.Axis
 
 /** GH-288: Mordie's texts, for a computer and a phone, under each label scheme. */

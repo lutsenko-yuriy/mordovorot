@@ -4,11 +4,11 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeout
 import kotlin.time.Duration.Companion.seconds
-import viewmodel.TileLabels
-import viewmodel.UiRequest
-import viewmodel.UnsolvableSaveChoice
-import viewmodel.GameViewModel
-import viewmodel.display
+import application.viewmodel.TileLabels
+import application.viewmodel.UiRequest
+import application.viewmodel.UnsolvableSaveChoice
+import application.viewmodel.GameViewModel
+import application.viewmodel.display
 
 /**
  * Drains a [GameViewModel]'s [GameViewModel.uiRequests] and answers from scripted lists - the

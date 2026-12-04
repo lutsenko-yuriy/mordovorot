@@ -3,7 +3,7 @@ package web.scenario
 import kotlin.test.Test
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import viewmodel.UnsolvableSaveChoice
+import application.viewmodel.UnsolvableSaveChoice
 import web.Arrow
 
 /** GH-110 scenarios: the unsaved-progress flag behind the leave-site prompt (the prompt itself is a

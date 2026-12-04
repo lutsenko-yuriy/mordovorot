@@ -2,9 +2,9 @@ package web.tutorial
 
 import kotlin.math.abs
 import texts.texts
-import viewmodel.Direction
-import viewmodel.KeyboardLayout
-import viewmodel.TileSelection
+import application.viewmodel.Direction
+import application.viewmodel.KeyboardLayout
+import application.viewmodel.TileSelection
 import web.KeyHints
 
 /** The three lines under a guided step's text on a computer (GH-290): drag, click and keys, for the shift still asked. */

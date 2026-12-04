@@ -3,7 +3,7 @@ package web
 import kotlin.test.Test
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import viewmodel.TileSelection
+import application.viewmodel.TileSelection
 import web.drag.Axis
 
 /** GH-287: only the outlines follow `selectionShown`, so a change to it alone keeps the board's element (VoiceOver, GH-171). */
@@ -34,7 +34,7 @@ class WebStateSelectionTest {
 
     @Test
     fun `other labels rebuild the board, so its Cyrillic pairs class follows them (GH-313)`() {
-        assertFalse(shown.copy(labels = viewmodel.TileLabels.CYRILLIC_LETTER_PAIRS).keepsBoardFrom(shown))
-        assertFalse(shown.keepsBoardFrom(shown.copy(labels = viewmodel.TileLabels.CYRILLIC_LETTER_PAIRS)))
+        assertFalse(shown.copy(labels = application.viewmodel.TileLabels.CYRILLIC_LETTER_PAIRS).keepsBoardFrom(shown))
+        assertFalse(shown.keepsBoardFrom(shown.copy(labels = application.viewmodel.TileLabels.CYRILLIC_LETTER_PAIRS)))
     }
 }

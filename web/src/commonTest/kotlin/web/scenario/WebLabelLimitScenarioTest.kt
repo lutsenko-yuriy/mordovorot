@@ -3,8 +3,8 @@ package web.scenario
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
-import viewmodel.TileLabelGroup
-import viewmodel.TileLabels
+import application.viewmodel.TileLabelGroup
+import application.viewmodel.TileLabels
 import web.Focus
 import web.WebDialog
 import web.labelGroupSlideFrom

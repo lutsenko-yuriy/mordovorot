@@ -5,7 +5,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import viewmodel.TileSelection
+import application.viewmodel.TileSelection
 import web.Arrow
 import web.Focus
 

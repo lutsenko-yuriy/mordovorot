@@ -7,7 +7,7 @@ import kotlin.test.assertIs
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import viewmodel.GiveUpButton
+import application.viewmodel.GiveUpButton
 import web.WebDialog
 import web.tutorial.TutorialScript
 import web.tutorial.TutorialText

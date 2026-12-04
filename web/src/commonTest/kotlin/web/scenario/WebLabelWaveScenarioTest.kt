@@ -5,8 +5,8 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import viewmodel.TileLabelGroup
-import viewmodel.TileLabels
+import application.viewmodel.TileLabelGroup
+import application.viewmodel.TileLabels
 import web.Focus
 import web.WebDialog
 import web.WebState

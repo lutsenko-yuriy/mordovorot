@@ -1,9 +1,9 @@
 package web
 
 import texts.texts
-import viewmodel.Direction
-import viewmodel.KeyScheme
-import viewmodel.KeyboardLayout
+import application.viewmodel.Direction
+import application.viewmodel.KeyScheme
+import application.viewmodel.KeyboardLayout
 
 /** One column of the key hints: the [keys] above what they [does]. */
 data class KeyHint(val keys: String, val does: String)

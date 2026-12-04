@@ -1,8 +1,8 @@
 package web
 
 import infrastructure.analytics.contracts.AnalyticsService
-import viewmodel.GameViewModel
-import viewmodel.RestartButton
+import application.viewmodel.GameViewModel
+import application.viewmodel.RestartButton
 
 /** [WebGame]'s Restart (GH-349): `[ Restart ]` or R puts the game back to its start. A won board restarts at once; with moves made the
  *  save question comes first, and on Save the restart goes on only once the game is saved. A Cancel, Escape or failed save leaves the

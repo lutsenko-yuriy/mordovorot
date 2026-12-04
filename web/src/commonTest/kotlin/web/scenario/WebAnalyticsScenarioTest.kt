@@ -3,7 +3,7 @@ package web.scenario
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
-import viewmodel.UnsolvableSaveChoice
+import application.viewmodel.UnsolvableSaveChoice
 import web.Arrow
 import web.Host
 import web.layoutOf

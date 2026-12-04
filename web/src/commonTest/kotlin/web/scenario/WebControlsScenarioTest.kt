@@ -6,8 +6,8 @@ import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import viewmodel.KeyScheme
-import viewmodel.KeyboardLayout
+import application.viewmodel.KeyScheme
+import application.viewmodel.KeyboardLayout
 import web.Focus
 import web.WebDialog
 import web.storage.InMemoryKeyValueStore

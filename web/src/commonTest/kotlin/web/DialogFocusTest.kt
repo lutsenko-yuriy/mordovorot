@@ -3,10 +3,10 @@ package web
 import texts.texts
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import viewmodel.AlphabetHint
-import viewmodel.KeyboardLayout
-import viewmodel.TileLabelGroup
-import viewmodel.TileLabels
+import application.viewmodel.AlphabetHint
+import application.viewmodel.KeyboardLayout
+import application.viewmodel.TileLabelGroup
+import application.viewmodel.TileLabels
 
 /** GH-163: each dialog's control focused on open, and its title, the dialog's accessible name. */
 class DialogFocusTest {

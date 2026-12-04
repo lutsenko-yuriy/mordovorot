@@ -4,9 +4,9 @@ import texts.Language
 import texts.texts
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import viewmodel.Direction
-import viewmodel.TileLabels
-import viewmodel.SolutionStep
+import application.viewmodel.Direction
+import application.viewmodel.TileLabels
+import application.viewmodel.SolutionStep
 
 class AnnouncementsTest {
     private val reader = texts().reader

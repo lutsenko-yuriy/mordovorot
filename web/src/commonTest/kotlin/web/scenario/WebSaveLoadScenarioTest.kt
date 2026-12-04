@@ -7,7 +7,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import domain.mordie.SearchProgress
-import viewmodel.UnsolvableSaveChoice
+import application.viewmodel.UnsolvableSaveChoice
 import web.Arrow
 import web.SaveEntry
 import web.WebDialog

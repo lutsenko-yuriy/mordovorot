@@ -8,9 +8,9 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import domain.mordie.SearchProgress
 import domain.mordie.SolutionMove
-import viewmodel.GiveUpButton
-import viewmodel.SolutionState
-import viewmodel.SolutionStep
+import application.viewmodel.GiveUpButton
+import application.viewmodel.SolutionState
+import application.viewmodel.SolutionStep
 import web.Arrow
 import web.WebDialog
 import web.drag.Axis

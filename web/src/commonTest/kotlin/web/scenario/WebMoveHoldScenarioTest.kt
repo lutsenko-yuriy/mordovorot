@@ -10,7 +10,7 @@ import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runCurrent
 import domain.mordie.SearchProgress
 import domain.mordie.SolutionMove
-import viewmodel.TileLabels
+import application.viewmodel.TileLabels
 import web.Arrow
 import web.Focus
 

@@ -6,10 +6,10 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import viewmodel.GiveUpButton
-import viewmodel.TileLabels
-import viewmodel.TileSelection
-import viewmodel.UnsolvableSaveChoice
+import application.viewmodel.GiveUpButton
+import application.viewmodel.TileLabels
+import application.viewmodel.TileSelection
+import application.viewmodel.UnsolvableSaveChoice
 import web.Arrow
 import web.Focus
 import web.LabelOption

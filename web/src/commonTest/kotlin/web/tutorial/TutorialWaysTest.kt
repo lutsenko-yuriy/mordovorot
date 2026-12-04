@@ -3,9 +3,9 @@ package web.tutorial
 import texts.texts
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import viewmodel.Direction
-import viewmodel.KeyboardLayout
-import viewmodel.TileSelection
+import application.viewmodel.Direction
+import application.viewmodel.KeyboardLayout
+import application.viewmodel.TileSelection
 
 /** GH-290: the three lines under a step's text on a computer. */
 class TutorialWaysTest {

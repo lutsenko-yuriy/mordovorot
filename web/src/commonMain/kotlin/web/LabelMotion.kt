@@ -1,6 +1,6 @@
 package web
 
-import viewmodel.TileLabelGroup
+import application.viewmodel.TileLabelGroup
 import web.a11y.Waving
 
 /** GH-342, GH-343: the label wave on the board and in the Tile labels dialog's preview, and the dialog's group slide, which the page's per-frame rebuild must not restart.

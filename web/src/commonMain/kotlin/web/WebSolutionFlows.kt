@@ -1,9 +1,9 @@
 package web
 
 import infrastructure.analytics.contracts.AnalyticsService
-import viewmodel.GameViewModel
-import viewmodel.GiveUpButton
-import viewmodel.SolutionStep
+import application.viewmodel.GameViewModel
+import application.viewmodel.GiveUpButton
+import application.viewmodel.SolutionStep
 import web.a11y.Announcements
 
 /** [WebGame]'s Give Up and Mordie's solution screen (GH-126): the confirmation and the replay. */

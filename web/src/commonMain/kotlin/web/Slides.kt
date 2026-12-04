@@ -2,7 +2,7 @@ package web
 
 import kotlin.math.pow
 import kotlin.math.roundToInt
-import viewmodel.SolutionStep
+import application.viewmodel.SolutionStep
 import web.drag.Axis
 import web.drag.LineOffset
 import web.drag.WrapPositions

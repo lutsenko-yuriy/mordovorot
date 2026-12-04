@@ -1,7 +1,7 @@
 package web
 
 import texts.Language
-import viewmodel.GameViewModel
+import application.viewmodel.GameViewModel
 
 /** What the player used to pick a language (GH-275); [wire] is `language_changed.control`. */
 enum class PickerControl(val wire: String) { DROPDOWN("dropdown"), TOGGLES("toggles") }

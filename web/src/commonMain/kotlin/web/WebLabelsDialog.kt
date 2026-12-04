@@ -1,8 +1,8 @@
 package web
 
-import viewmodel.GameViewModel
-import viewmodel.TileLabelGroup
-import viewmodel.TileLabels
+import application.viewmodel.GameViewModel
+import application.viewmodel.TileLabelGroup
+import application.viewmodel.TileLabels
 
 /** The Tile labels dialog's flows (GH-139, GH-160), as [WebControlsDialog] does Controls. */
 internal class WebLabelsDialog(

@@ -1,8 +1,8 @@
 package web
 
 import kotlin.math.abs
-import viewmodel.GameViewModel
-import viewmodel.PointerShift
+import application.viewmodel.GameViewModel
+import application.viewmodel.PointerShift
 import web.a11y.Announcements
 import web.drag.Axis
 import web.drag.LineDrag

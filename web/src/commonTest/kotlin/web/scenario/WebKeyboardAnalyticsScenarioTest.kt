@@ -2,7 +2,7 @@ package web.scenario
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import viewmodel.KeyboardLayout
+import application.viewmodel.KeyboardLayout
 import web.Arrow
 import web.Focus
 
