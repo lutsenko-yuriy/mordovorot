@@ -9,7 +9,7 @@ import kotlin.test.assertTrue
 import domain.mordie.SearchProgress
 import domain.mordie.SolutionMove
 import web.Arrow
-import web.CheckTrigger
+import web.infrastructure.contracts.CheckTrigger
 import web.Focus
 import web.FooterPart
 import web.WebDialog

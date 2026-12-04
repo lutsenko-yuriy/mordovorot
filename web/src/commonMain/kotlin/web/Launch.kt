@@ -22,6 +22,12 @@ import application.viewmodel.SolutionScreen
 import application.viewmodel.UiRequestChannel
 import application.viewmodel.UnsavedProgress
 import application.viewmodel.buildGameViewModel
+import web.application.ShareTogglePreference
+import web.application.TutorialPreference
+import web.infrastructure.contracts.AppInstall
+import web.infrastructure.contracts.AppUpdates
+import web.infrastructure.contracts.Clipboard
+import web.infrastructure.contracts.PageAddress
 
 /** The page's board: the web client alone offers [BoardSize.VERY_LARGE] (GH-207). */
 fun webBoard(): BoardImpl = BoardImpl(maxSide = BoardSize.VERY_LARGE.last)

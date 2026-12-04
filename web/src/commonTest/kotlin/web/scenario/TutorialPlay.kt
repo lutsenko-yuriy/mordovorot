@@ -10,7 +10,7 @@ import kotlinx.coroutines.test.runCurrent
 import web.Arrow
 import web.Focus
 import web.drag.Axis
-import web.storage.InMemoryKeyValueStore
+import web.infrastructure.storage.InMemoryKeyValueStore
 import web.tutorial.TutorialScript
 
 /** Tiles this far apart, in pixels. */

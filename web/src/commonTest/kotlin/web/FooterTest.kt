@@ -4,6 +4,8 @@ import texts.Language
 import texts.texts
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import web.infrastructure.contracts.InstallMethod
+import web.infrastructure.contracts.OFFLINE_WORKER
 
 /** GH-111 scenarios: the footer's wording and links. */
 class FooterTest {

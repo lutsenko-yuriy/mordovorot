@@ -1,6 +1,7 @@
 package web
 
 import texts.texts
+import web.infrastructure.contracts.InstallMethod
 
 internal const val ORIGINAL_URL = "https://openprocessing.org/@carykh/580366"
 internal const val LOOPOVER_URL = "https://loopover.xyz"

@@ -10,7 +10,7 @@ import application.viewmodel.KeyScheme
 import application.viewmodel.KeyboardLayout
 import web.Focus
 import web.WebDialog
-import web.storage.InMemoryKeyValueStore
+import web.infrastructure.storage.InMemoryKeyValueStore
 
 /** GH-171, GH-287: the web's Controls dialog (`[ Controls 6 ]` / 6) picks the keyboard layout, which is remembered.
  *  There is no input mode to pick: a computer plays by mouse and keys alike. */

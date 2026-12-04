@@ -12,6 +12,7 @@ import application.viewmodel.TileLabels
 import application.viewmodel.TileSelection
 import web.a11y.Announcements
 import web.drag.LineOffset
+import web.infrastructure.contracts.InstallDevice
 import web.qr.QrCode
 
 /** One frame of the page (GH-110): what [WebRenderer] draws. [tiles] are 1-based, row by row. */

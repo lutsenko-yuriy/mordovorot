@@ -180,5 +180,5 @@ class WebShareDialogScenarioTest {
         assertIs<WebDialog.Share>(page.state.dialog)
     }
 
-    private fun ShareLinkOf(page: WebHarness, tiles: IntArray) = web.ShareLink.of(page.address.base(), kotlin.math.sqrt(tiles.size.toDouble()).toInt(), tiles)
+    private fun ShareLinkOf(page: WebHarness, tiles: IntArray) = web.application.ShareLink.of(page.address.base(), kotlin.math.sqrt(tiles.size.toDouble()).toInt(), tiles)
 }

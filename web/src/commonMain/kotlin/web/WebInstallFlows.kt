@@ -2,6 +2,9 @@ package web
 
 import infrastructure.analytics.contracts.AnalyticsService
 import kotlinx.coroutines.CompletableDeferred
+import web.infrastructure.contracts.AppInstall
+import web.infrastructure.contracts.InstallDevice
+import web.infrastructure.contracts.InstallMethod
 
 /** The Install entry in the footer (GH-360): when it shows, its click, the browser's install prompt, the Safari steps dialog and the install
  *  analytics. [tutorialDone], [tutorialRunning] and [updateReady] are the game's other flows, read when a frame is built. With [enabled] off

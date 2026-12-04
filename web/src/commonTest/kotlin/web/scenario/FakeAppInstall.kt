@@ -1,7 +1,7 @@
 package web.scenario
 
-import web.AppInstall
-import web.InstallSignals
+import web.infrastructure.contracts.AppInstall
+import web.infrastructure.contracts.InstallSignals
 
 /** A page whose browser can't install the game, as Firefox on a computer: the default, so a scenario that isn't about the Install entry (GH-360) sees the footer as it was. */
 internal val FIREFOX_DESKTOP = InstallSignals("Mozilla/5.0 (X11; Linux x86_64; rv:130.0) Gecko/20100101 Firefox/130.0", appleTouch = false, promptCapable = false)

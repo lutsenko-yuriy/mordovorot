@@ -5,6 +5,7 @@ import application.viewmodel.GameViewModel
 import application.viewmodel.GiveUpButton
 import application.viewmodel.SolutionStep
 import web.a11y.Announcements
+import web.infrastructure.contracts.CheckTrigger
 
 /** [WebGame]'s Give Up and Mordie's solution screen (GH-126): the confirmation and the replay. */
 internal class WebSolutionFlows(

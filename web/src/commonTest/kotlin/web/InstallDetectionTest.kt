@@ -3,6 +3,8 @@ package web
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
+import web.infrastructure.contracts.InstallDevice
+import web.infrastructure.contracts.InstallSignals
 
 /** GH-360: which browsers get the Safari steps dialog, over real user agents. */
 class InstallDetectionTest {

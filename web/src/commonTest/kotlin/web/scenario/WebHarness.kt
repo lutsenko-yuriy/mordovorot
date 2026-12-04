@@ -24,20 +24,20 @@ import web.Focus
 import web.LabelMotion
 import web.Host
 import web.KeyPress
-import web.AppUpdates
-import web.Clipboard
+import web.infrastructure.contracts.AppUpdates
+import web.infrastructure.contracts.Clipboard
 import web.Layout
-import web.PageAddress
-import web.ShareLink
+import web.infrastructure.contracts.PageAddress
+import web.application.ShareLink
 import web.PressedWith
 import web.WebDialog
 import web.WebGame
 import web.WebRenderer
 import web.WebState
 import web.startWebGame
-import web.storage.BrowserPreferenceRepository
-import web.storage.BrowserSaveRepository
-import web.storage.InMemoryKeyValueStore
+import web.infrastructure.storage.BrowserPreferenceRepository
+import web.infrastructure.storage.BrowserSaveRepository
+import web.infrastructure.storage.InMemoryKeyValueStore
 
 /** Solved 4x4 with row 0 shifted one tile right: `shiftLeft(0)` solves it. */
 internal val ONE_SHIFT_FROM_SOLVED = intArrayOf(3, 0, 1, 2) + IntArray(12) { it + 4 }

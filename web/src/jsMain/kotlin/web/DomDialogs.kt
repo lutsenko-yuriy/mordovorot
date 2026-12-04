@@ -15,6 +15,7 @@ import web.a11y.asRadioGroupLabelledBy
 import web.a11y.focusKey
 import web.a11y.hiddenFromReaders
 import web.a11y.named
+import web.infrastructure.contracts.InstallDevice
 
 /** The modal dialog for [dialog], its answers going to [game] (GH-110). [onSaveWarning] gets the
  *  Save dialog's warning line, which [DomRenderer] updates in place while the player types. */

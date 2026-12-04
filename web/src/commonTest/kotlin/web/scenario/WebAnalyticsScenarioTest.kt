@@ -7,7 +7,7 @@ import application.viewmodel.UnsolvableSaveChoice
 import web.Arrow
 import web.Host
 import web.layoutOf
-import web.storage.InMemoryKeyValueStore
+import web.infrastructure.storage.InMemoryKeyValueStore
 
 /** GH-110 scenarios: the web's analytics, per `docs/ANALYTICS_EVENTS.md`. Same setup as
  *  [WebStartupScenarioTest]. */
