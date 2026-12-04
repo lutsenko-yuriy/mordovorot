@@ -1,6 +1,6 @@
 package web
 
-import analytics.AnalyticsService
+import infrastructure.analytics.contracts.AnalyticsService
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay

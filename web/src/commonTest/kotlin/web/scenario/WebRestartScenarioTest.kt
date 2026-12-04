@@ -10,7 +10,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runCurrent
-import storage.SavedMordie
+import domain.storage.SavedMordie
 import viewmodel.RestartButton
 import viewmodel.TileLabels
 import web.Arrow

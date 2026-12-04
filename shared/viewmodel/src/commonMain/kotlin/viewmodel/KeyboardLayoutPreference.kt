@@ -1,6 +1,6 @@
 package viewmodel
 
-import storage.PreferenceRepository
+import domain.storage.PreferenceRepository
 
 /** The player's chosen keyboard layout (GH-170), kept like [TileLabelsPreference]: a failed read
  *  means no preference, a failed write isn't remembered. */

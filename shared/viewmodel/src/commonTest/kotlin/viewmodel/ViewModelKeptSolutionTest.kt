@@ -10,8 +10,8 @@ import domain.mordie.Mordie
 import domain.mordie.SearchProgress
 import domain.mordie.SolutionMove
 import domain.mordie.SolutionSource
-import storage.SavedMordie
-import storage.SavedMove
+import domain.storage.SavedMordie
+import domain.storage.SavedMove
 import testing.FakeMordieSearchFactory
 import testing.FakeSaveRepository
 import testing.FakeViewModelUi

@@ -1,6 +1,6 @@
 package testing
 
-import storage.PreferenceRepository
+import domain.storage.PreferenceRepository
 
 /** A [PreferenceRepository] test double backed by an in-memory map. */
 class FakePreferenceRepository(

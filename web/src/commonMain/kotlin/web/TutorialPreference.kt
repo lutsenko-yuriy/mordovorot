@@ -1,6 +1,6 @@
 package web
 
-import storage.PreferenceRepository
+import domain.storage.PreferenceRepository
 
 /** Whether the first-launch tutorial has been seen (GH-288), kept under `tutorial` as `seen`. A failed read counts
  *  as seen, so a storage that throws doesn't show the tutorial on every launch; a failed write isn't remembered. */

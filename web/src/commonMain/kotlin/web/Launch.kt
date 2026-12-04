@@ -1,15 +1,15 @@
 package web
 
-import analytics.AnalyticsService
-import analytics.InputMethodAnalyticsService
-import analytics.PlatformAnalyticsService
+import infrastructure.analytics.contracts.AnalyticsService
+import infrastructure.analytics.InputMethodAnalyticsService
+import infrastructure.analytics.PlatformAnalyticsService
 import domain.board_model.BoardImpl
 import domain.board_model.BoardModel
 import domain.board_model.BoardSize
 import kotlinx.coroutines.CoroutineScope
 import domain.mordie.Mordie
-import storage.PreferenceRepository
-import storage.SaveRepository
+import domain.storage.PreferenceRepository
+import domain.storage.SaveRepository
 import viewmodel.CurrentSaveName
 import viewmodel.GameShiftSources
 import viewmodel.KeyboardLayoutPreference

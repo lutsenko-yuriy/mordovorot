@@ -1,14 +1,14 @@
 package web.storage
 
-import storage.SaveFileCodec
-import storage.SaveNames
-import storage.SaveRepository
-import storage.SavedBoard
-import storage.SavedMordie
+import infrastructure.storage.SaveFileCodec
+import domain.storage.SaveNames
+import domain.storage.SaveRepository
+import domain.storage.SavedBoard
+import domain.storage.SavedMordie
 
 /** The page's saves (GH-110): one [store] entry per save under `mordovorot.save.<name>`, in
- *  [storage.SaveFileCodec]'s packed format (GH-237; entries saved as text still load), under
- *  [storage.SaveNames]'s rules. */
+ *  [infrastructure.storage.SaveFileCodec]'s packed format (GH-237; entries saved as text still load), under
+ *  [domain.storage.SaveNames]'s rules. */
 class BrowserSaveRepository(private val store: KeyValueStore) : SaveRepository {
 
     override fun listSaves(): List<String> =

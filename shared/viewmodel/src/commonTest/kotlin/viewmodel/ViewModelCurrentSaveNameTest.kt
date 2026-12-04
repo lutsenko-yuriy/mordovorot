@@ -5,8 +5,8 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlinx.coroutines.test.runTest
-import storage.SaveFileFormatException
-import storage.SavedBoard
+import domain.storage.SaveFileFormatException
+import domain.storage.SavedBoard
 import testing.FakeSaveRepository
 import testing.FakeViewModelUi
 import testing.RecordingAnalyticsService

@@ -3,7 +3,7 @@ package viewmodel
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlinx.coroutines.test.runTest
-import storage.SavedBoard
+import domain.storage.SavedBoard
 import testing.FakeBoardModel
 import testing.FakeSaveRepository
 import testing.FakeViewModelUi

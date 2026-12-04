@@ -5,8 +5,8 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import domain.mordie.SearchProgress
 import domain.mordie.SolutionMove
-import storage.SavedMordie
-import storage.SavedMove
+import domain.storage.SavedMordie
+import domain.storage.SavedMove
 import viewmodel.UnsolvableSaveChoice
 import web.Arrow
 

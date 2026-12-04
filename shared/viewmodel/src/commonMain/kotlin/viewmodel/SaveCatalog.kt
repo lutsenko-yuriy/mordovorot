@@ -1,7 +1,7 @@
 package viewmodel
 
 import domain.board_model.Solvability
-import storage.SaveRepository
+import domain.storage.SaveRepository
 import texts.texts
 
 /** Read-only view of [saves] as the viewmodel shows them (GH-78): [SaveInfo]s and the

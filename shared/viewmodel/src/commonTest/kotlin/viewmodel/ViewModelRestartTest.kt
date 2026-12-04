@@ -11,8 +11,8 @@ import kotlinx.coroutines.test.runTest
 import domain.mordie.Mordie
 import domain.mordie.SearchProgress
 import domain.mordie.SolutionMove
-import storage.SavedBoard
-import storage.SavedMordie
+import domain.storage.SavedBoard
+import domain.storage.SavedMordie
 import testing.FakeMordieSearchFactory
 import testing.FakeSaveRepository
 import testing.FakeViewModelUi

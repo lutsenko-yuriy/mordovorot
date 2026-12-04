@@ -2,7 +2,7 @@ package viewmodel
 
 import domain.board_model.BoardImpl
 import kotlinx.coroutines.test.runTest
-import storage.SavedBoard
+import domain.storage.SavedBoard
 import domain.mordie.Mordie
 import domain.mordie.SearchProgress
 import domain.mordie.SolutionMove

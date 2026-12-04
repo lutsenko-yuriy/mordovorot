@@ -1,8 +1,8 @@
 package testing
 
-import storage.SaveRepository
-import storage.SavedBoard
-import storage.SavedMordie
+import domain.storage.SaveRepository
+import domain.storage.SavedBoard
+import domain.storage.SavedMordie
 
 /**
  * A [SaveRepository] test double backed by an in-memory map instead of the filesystem.
@@ -29,7 +29,7 @@ class FakeSaveRepository(
     var saveException: Throwable? = null
 
     /** When set, [load] throws this instead of returning - simulates an unsafe name, a
-     *  corrupted save file ([storage.SaveFileFormatException]), or a filesystem failure. */
+     *  corrupted save file ([domain.storage.SaveFileFormatException]), or a filesystem failure. */
     var loadException: Throwable? = null
 
     /** When set, [exists] throws this instead of returning - simulates an unsafe name (e.g.
@@ -77,7 +77,7 @@ class FakeSaveRepository(
         return saves.remove(name) != null
     }
 
-    /** Mirrors [storage.SaveNames]' safety rule, so tests exercising name validation
+    /** Mirrors [domain.storage.SaveNames]' safety rule, so tests exercising name validation
      *  don't need the real repository. */
     override fun isValidName(name: String): Boolean =
         name.isNotBlank() &&

@@ -6,7 +6,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertIs
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import storage.BoardLinkFormat
+import infrastructure.storage.BoardLinkFormat
 import viewmodel.SharedProgress
 import viewmodel.TileLabels
 

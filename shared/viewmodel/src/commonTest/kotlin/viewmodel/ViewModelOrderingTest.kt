@@ -7,7 +7,7 @@ import kotlin.test.assertEquals
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runTest
-import storage.SavedBoard
+import domain.storage.SavedBoard
 import testing.FakeSaveRepository
 import testing.testViewModel
 

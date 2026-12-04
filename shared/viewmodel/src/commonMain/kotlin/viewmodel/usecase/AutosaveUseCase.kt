@@ -1,8 +1,8 @@
 package viewmodel.usecase
 
-import analytics.AnalyticsService
+import infrastructure.analytics.contracts.AnalyticsService
 import domain.board_model.BoardModel
-import storage.SaveRepository
+import domain.storage.SaveRepository
 import viewmodel.AutosaveResult
 import viewmodel.AutosaveSlot
 import viewmodel.MordieHooks

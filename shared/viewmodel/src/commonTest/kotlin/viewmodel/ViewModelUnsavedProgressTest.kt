@@ -5,7 +5,7 @@ import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import storage.SavedBoard
+import domain.storage.SavedBoard
 import testing.FakeSaveRepository
 import testing.FakeViewModelUi
 import testing.testViewModel

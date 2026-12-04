@@ -6,7 +6,7 @@ import kotlin.test.assertContentEquals
 import kotlin.test.assertNull
 import kotlinx.coroutines.test.runTest
 import domain.mordie.Mordie
-import storage.SavedBoard
+import domain.storage.SavedBoard
 import testing.FakeMordieSearchFactory
 import testing.FakeSaveRepository
 import testing.FakeViewModelUi

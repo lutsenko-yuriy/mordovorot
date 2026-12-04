@@ -1,6 +1,6 @@
 package viewmodel
 
-import analytics.AnalyticsService
+import infrastructure.analytics.contracts.AnalyticsService
 import domain.board_model.BoardModel
 import kotlin.math.abs
 import kotlinx.coroutines.channels.ReceiveChannel

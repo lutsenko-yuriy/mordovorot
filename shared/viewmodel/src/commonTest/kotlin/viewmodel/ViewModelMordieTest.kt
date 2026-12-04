@@ -14,10 +14,10 @@ import domain.mordie.MordieSearch
 import domain.mordie.MordieSearchFactory
 import domain.mordie.SearchProgress
 import domain.mordie.SolutionMove
-import storage.SaveFileCodec
-import storage.SavedBoard
-import storage.SavedMordie
-import storage.SavedMove
+import infrastructure.storage.SaveFileCodec
+import domain.storage.SavedBoard
+import domain.storage.SavedMordie
+import domain.storage.SavedMove
 import testing.FakeMordieSearchFactory
 import testing.FakeSaveRepository
 import testing.FakeViewModelUi

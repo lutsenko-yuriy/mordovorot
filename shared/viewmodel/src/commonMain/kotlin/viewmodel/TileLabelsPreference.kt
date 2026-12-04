@@ -1,6 +1,6 @@
 package viewmodel
 
-import storage.PreferenceRepository
+import domain.storage.PreferenceRepository
 
 /** The player's chosen tile labels (GH-139), kept in a [PreferenceRepository]. A storage error
  *  never reaches the player: a failed read means no preference, a failed write isn't remembered. */

@@ -4,8 +4,8 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import storage.SaveFileFormatException
-import storage.SavedBoard
+import domain.storage.SaveFileFormatException
+import domain.storage.SavedBoard
 import testing.FakeBoardModel
 import testing.FakeSaveRepository
 import testing.testViewModel

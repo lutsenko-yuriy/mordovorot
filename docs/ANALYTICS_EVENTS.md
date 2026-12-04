@@ -355,8 +355,8 @@ report as `hjkl` in `board_solved.shift_keys`. The system keyboard layout, wheth
 were used, and letters the terminal doesn't know are not tracked: each would point to a player's
 language, and possibly their nationality or location.
 
-<!-- All events above are sent through `analytics.AnalyticsService`, currently backed by
-     `analytics.NoopAnalyticsService` (no real SDK wired up yet). -->
+<!-- All events above are sent through `infrastructure.analytics.contracts.AnalyticsService`, currently backed by
+     `infrastructure.analytics.NoopAnalyticsService` (no real SDK wired up yet). -->
 
 ---
 

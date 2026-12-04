@@ -1,6 +1,6 @@
 package web
 
-import analytics.AnalyticsService
+import infrastructure.analytics.contracts.AnalyticsService
 import domain.board_model.BoardSize
 import texts.texts
 import viewmodel.DeleteResult

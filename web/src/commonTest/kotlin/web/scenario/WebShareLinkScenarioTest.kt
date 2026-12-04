@@ -6,7 +6,7 @@ import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
-import storage.BoardLinkFormat
+import infrastructure.storage.BoardLinkFormat
 import viewmodel.TileLabels
 import web.Arrow
 import web.Focus
