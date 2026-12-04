@@ -13,6 +13,12 @@ A record of all versioned releases. For planned work and known issues, see @docs
 - ...
 -->
 
+## [0.61.6] — 2026-12-04 (PR #371 merged)
+
+### Changed
+
+- [wip] [app] (PR #371) GH-369: WU2 of 6, storage and analytics get layer packages: `storage` is now `domain.storage` (the save and preference contracts, the `Saved*` carriers, both exceptions, `SaveNames`) and `infrastructure.storage` (the codecs and formats, `BoardLinkFormat`); `analytics` is now `infrastructure.analytics.contracts` (`AnalyticsService`) and `infrastructure.analytics` (the decorators). Files moved with `git mv`, only `package` and `import` lines (and names in comments and docs) changed, the 2005 tests all still run, `keys_check.sh` unchanged.
+
 ## [0.61.5] — 2026-12-04 (PR #370 merged)
 
 ### Changed
