@@ -1,8 +1,8 @@
 package worker
 
-import mordie.BackgroundMordieSearch
-import mordie.SearchProgress
-import mordie.SearchProtocol
+import infrastructure.mordie.BackgroundMordieSearch
+import domain.mordie.SearchProgress
+import infrastructure.mordie.SearchProtocol
 import org.w3c.dom.DedicatedWorkerGlobalScope
 
 private external val self: DedicatedWorkerGlobalScope

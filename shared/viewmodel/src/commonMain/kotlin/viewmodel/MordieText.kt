@@ -1,9 +1,9 @@
 package viewmodel
 
-import mordie.Mordie
-import mordie.MordieLine
-import mordie.MordieOutcome
-import mordie.MordieResult
+import domain.mordie.Mordie
+import domain.mordie.MordieLine
+import domain.mordie.MordieOutcome
+import domain.mordie.MordieResult
 import texts.texts
 
 /** Mordie's words (GH-83), picked from `:shared:texts` (GH-274). [line] leaves out the `Mordie:` prefix - the view colors it. */

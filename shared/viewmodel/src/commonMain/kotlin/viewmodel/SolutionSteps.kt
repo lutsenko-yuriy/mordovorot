@@ -1,6 +1,6 @@
 package viewmodel
 
-import mordie.SolutionMove
+import domain.mordie.SolutionMove
 import texts.texts
 
 /** One step of Mordie's solution as the solution screen shows and replays it (GH-126): [count]

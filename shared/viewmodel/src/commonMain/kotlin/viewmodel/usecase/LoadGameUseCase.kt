@@ -1,8 +1,8 @@
 package viewmodel.usecase
 
 import analytics.AnalyticsService
-import board_model.BoardModel
-import board_model.Solvability
+import domain.board_model.BoardModel
+import domain.board_model.Solvability
 import storage.SaveFileFormatException
 import storage.SaveFromNewerVersionException
 import storage.SaveRepository

@@ -7,7 +7,7 @@ import testing.FakeBoardModel
 import testing.RecordingAnalyticsService
 import testing.testViewModel
 
-/** Covers [ViewModelImpl.newGame] (GH-44): delegates to [board_model.BoardModel.newGame],
+/** Covers [ViewModelImpl.newGame] (GH-44): delegates to [domain.board_model.BoardModel.newGame],
  *  then tracks `new_game_size_selected` - unless the board rejects the size, in which case
  *  nothing is tracked and the throw propagates unchanged (mirrors `shiftLeft`'s contract). */
 class ViewModelNewGameTest {

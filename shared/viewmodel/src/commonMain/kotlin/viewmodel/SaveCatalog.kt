@@ -1,6 +1,6 @@
 package viewmodel
 
-import board_model.Solvability
+import domain.board_model.Solvability
 import storage.SaveRepository
 import texts.texts
 

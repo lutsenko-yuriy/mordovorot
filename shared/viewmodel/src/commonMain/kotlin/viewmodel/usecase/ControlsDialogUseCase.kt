@@ -1,7 +1,7 @@
 package viewmodel.usecase
 
 import analytics.AnalyticsService
-import board_model.BoardModel
+import domain.board_model.BoardModel
 
 /** The Controls dialog (GH-170): its screen view. Switching mode is the platform's own business. */
 internal class ControlsDialogUseCase(

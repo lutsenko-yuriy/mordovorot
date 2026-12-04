@@ -1,10 +1,10 @@
 package web
 
-import mordie.MordieSearch
-import mordie.MordieSearchFactory
-import mordie.SearchProgress
-import mordie.SearchProtocol
-import mordie.SolutionMove
+import domain.mordie.MordieSearch
+import domain.mordie.MordieSearchFactory
+import domain.mordie.SearchProgress
+import infrastructure.mordie.SearchProtocol
+import domain.mordie.SolutionMove
 
 /** The page's end of a Web Worker, so [WorkerMordieSearch] needs no DOM (GH-218). */
 interface SearchPort {

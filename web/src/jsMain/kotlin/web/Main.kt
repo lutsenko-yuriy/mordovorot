@@ -4,7 +4,7 @@ import analytics.NoopAnalyticsService
 import kotlinx.browser.document
 import kotlinx.browser.window
 import kotlinx.coroutines.MainScope
-import mordie.Mordie
+import domain.mordie.Mordie
 import org.w3c.dom.HTMLElement
 import web.a11y.DomAnnouncer
 import web.a11y.listenForKeys

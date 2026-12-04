@@ -8,8 +8,8 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runCurrent
-import mordie.SearchProgress
-import mordie.SolutionMove
+import domain.mordie.SearchProgress
+import domain.mordie.SolutionMove
 import viewmodel.TileLabels
 import web.Arrow
 import web.Focus

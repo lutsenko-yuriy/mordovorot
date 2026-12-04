@@ -1,12 +1,12 @@
 package viewmodel
 
-import board_model.BoardImpl
+import domain.board_model.BoardImpl
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlinx.coroutines.test.runTest
-import mordie.Mordie
-import mordie.SearchProgress
-import mordie.SolutionMove
+import domain.mordie.Mordie
+import domain.mordie.SearchProgress
+import domain.mordie.SolutionMove
 import storage.SavedBoard
 import testing.FakeMordieSearchFactory
 import testing.FakeSaveRepository

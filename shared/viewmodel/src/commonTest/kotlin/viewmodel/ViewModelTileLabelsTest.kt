@@ -1,11 +1,11 @@
 package viewmodel
 
-import board_model.BoardImpl
+import domain.board_model.BoardImpl
 import texts.texts
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlinx.coroutines.test.runTest
-import mordie.Mordie
+import domain.mordie.Mordie
 import storage.SavedMordie
 import storage.SavedMove
 import testing.FakeMordieSearchFactory

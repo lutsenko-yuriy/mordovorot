@@ -1,7 +1,7 @@
 package viewmodel
 
 import analytics.AnalyticsService
-import board_model.BoardModel
+import domain.board_model.BoardModel
 import kotlin.math.abs
 import kotlinx.coroutines.channels.ReceiveChannel
 import viewmodel.usecase.ControlsDialogUseCase

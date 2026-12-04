@@ -4,7 +4,7 @@ import texts.texts
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
-import mordie.SearchProgress
+import domain.mordie.SearchProgress
 import web.Arrow
 
 /** Tiles this far apart, in pixels. */

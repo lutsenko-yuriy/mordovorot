@@ -1,9 +1,9 @@
 package testing
 
 import analytics.AnalyticsService
-import board_model.BoardModel
-import mordie.Mordie
-import mordie.MordieSearchFactory
+import domain.board_model.BoardModel
+import domain.mordie.Mordie
+import domain.mordie.MordieSearchFactory
 import storage.SaveRepository
 import viewmodel.CurrentSaveName
 import viewmodel.GameShiftSources

@@ -1,6 +1,6 @@
 package web.tutorial
 
-import board_model.BoardImpl
+import domain.board_model.BoardImpl
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

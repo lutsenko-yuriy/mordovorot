@@ -1,6 +1,6 @@
 package viewmodel
 
-import board_model.BoardModel
+import domain.board_model.BoardModel
 
 /** Where the current game began (GH-349), for Restart: the arrangement and the moves already on the
  *  counter, and how often it was restarted. A new game, share link and load record it; one per session. */

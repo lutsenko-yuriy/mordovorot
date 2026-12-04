@@ -1,13 +1,13 @@
 package viewmodel
 
-import board_model.BoardImpl
+import domain.board_model.BoardImpl
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
-import mordie.Mordie
+import domain.mordie.Mordie
 import testing.FakeMordieSearchFactory
 import testing.FakePreferenceRepository
 import testing.FakeViewModelUi

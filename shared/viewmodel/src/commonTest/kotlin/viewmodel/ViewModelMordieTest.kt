@@ -1,19 +1,19 @@
 package viewmodel
 
 import kotlinx.coroutines.test.runTest
-import board_model.BoardImpl
+import domain.board_model.BoardImpl
 import texts.texts
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import mordie.IdaStarSolver
-import mordie.Mordie
-import mordie.MordieSearch
-import mordie.MordieSearchFactory
-import mordie.SearchProgress
-import mordie.SolutionMove
+import domain.mordie.IdaStarSolver
+import domain.mordie.Mordie
+import domain.mordie.MordieSearch
+import domain.mordie.MordieSearchFactory
+import domain.mordie.SearchProgress
+import domain.mordie.SolutionMove
 import storage.SaveFileCodec
 import storage.SavedBoard
 import storage.SavedMordie

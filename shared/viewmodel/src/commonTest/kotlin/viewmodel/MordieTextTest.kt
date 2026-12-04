@@ -1,7 +1,7 @@
 package viewmodel
 
-import mordie.MordieLine
-import mordie.MordieOutcome
+import domain.mordie.MordieLine
+import domain.mordie.MordieOutcome
 import texts.texts
 import kotlin.test.Test
 import kotlin.test.assertEquals

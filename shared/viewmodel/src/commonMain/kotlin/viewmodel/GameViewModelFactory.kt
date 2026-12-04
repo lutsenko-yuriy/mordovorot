@@ -1,8 +1,8 @@
 package viewmodel
 
 import analytics.AnalyticsService
-import board_model.BoardModel
-import mordie.Mordie
+import domain.board_model.BoardModel
+import domain.mordie.Mordie
 import storage.SaveRepository
 import viewmodel.usecase.AutosaveUseCase
 import viewmodel.usecase.ControlsDialogUseCase

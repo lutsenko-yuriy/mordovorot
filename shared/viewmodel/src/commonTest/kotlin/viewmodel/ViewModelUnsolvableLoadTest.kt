@@ -1,7 +1,7 @@
 package viewmodel
 
-import board_model.BoardImpl
-import board_model.Solvability
+import domain.board_model.BoardImpl
+import domain.board_model.Solvability
 import texts.texts
 import kotlin.test.Test
 import kotlin.test.assertEquals

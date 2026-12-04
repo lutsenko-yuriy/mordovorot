@@ -13,6 +13,12 @@ A record of all versioned releases. For planned work and known issues, see @docs
 - ...
 -->
 
+## [0.61.5] — 2026-12-04 (PR #370 merged)
+
+### Changed
+
+- [wip] [app] (PR #370) GH-369: WU1 of 6, the board and Mordie get layer packages: `board_model` is now `domain.board_model`, `mordie` is `domain.mordie`, and `BackgroundMordieSearch`, `SearchProtocol` and their tests are in `infrastructure.mordie`. Files moved with `git mv`, only `package` and `import` lines changed, the 2005 tests all still run. `docs/ARCHITECTURE.md`'s tree names the new packages (the layers narrative comes in WU6).
+
 ## [0.61.4] — 2026-12-04 (PR #368 merged)
 
 ### Added

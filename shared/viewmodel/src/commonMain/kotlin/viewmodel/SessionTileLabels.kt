@@ -1,6 +1,6 @@
 package viewmodel
 
-import board_model.BoardSize
+import domain.board_model.BoardSize
 
 /** Where the current labels came from (GH-139); lowercased, `tile_labels_changed.from_source`.
  *  [LETTERS_UNAVAILABLE]: numbers stand in for a scheme too small for the board (GH-160).

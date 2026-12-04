@@ -1,8 +1,8 @@
 package web.scenario
 
 import kotlinx.coroutines.test.TestScope
-import mordie.SearchProgress
-import mordie.SolutionMove
+import domain.mordie.SearchProgress
+import domain.mordie.SolutionMove
 import web.Arrow
 import web.ReplaySaveChoice
 

@@ -17,10 +17,10 @@ GH-228.
 ```
 shared/                  # GH-41: the platform-independent game as Kotlin Multiplatform modules
 │                          # (`:shared:<name>`), each `jvm()` + `js { nodejs() }` (GH-103), so a
-│                          # JVM-only API fails the build. Packages are unchanged; main code is in
+│                          # JVM-only API fails the build. Package names start with their layer (GH-369: `domain.`, `infrastructure.`, ...); main code is in
 │                          # `<module>/src/commonMain/kotlin/`, tests in `src/commonTest/kotlin/`
 ├── core/                # :shared:core
-│   └── board_model/
+│   └── domain/board_model/   # GH-369: package domain.board_model
 │       ├── BoardModel.kt    # Board interface (domain contract)
 │       ├── BoardSize.kt     # The valid board side range (MIN 3 / MAX 6 / DEFAULT 4) and its
 │       │                      # validation - the one place the range lives (GH-44, GH-160); VERY_LARGE
@@ -61,41 +61,42 @@ shared/                  # GH-41: the platform-independent game as Kotlin Multip
 │       │                                # whether the answer is proven shortest and R (GH-224),
 │       │                                # and how the player's game ended (GH-273)
 │       ├── SavedPlayerResult.kt       # Gave up or solved, and the move count (GH-273)
-│       └── SavedMove.kt               # One step of that solution; mirrors mordie.SolutionMove (GH-126)
+│       └── SavedMove.kt               # One step of that solution; mirrors domain.mordie.SolutionMove (GH-126)
 ├── mordie/              # :shared:mordie (depends on kotlinx-coroutines-core)
-│   └── mordie/              # GH-83: the computer opponent - pure domain, no project imports
-│       ├── MoveMetricHeuristic.kt   # Admissible lower bound in the GH-62 move metric:
-│       │                              # ceil(wrong-row tiles/n) + ceil(wrong-column tiles/n)
-│       ├── IdaStarSolver.kt         # Steppable IDA* (explicit stack, O(depth) memory): ruledOut,
-│       │                              # solutionLength and its solution (GH-126); can resume
-│       │                              # above a saved N; max with a PatternDatabase bound (GH-282)
-│       ├── PatternDatabase.kt       # GH-282: exact distance of row 0 + one more tile, built by BFS in
-│       │                              # slices; read through its 2*n*n symmetric copies as a lower bound
-│       ├── SolutionMove.kt          # One move of a solution (row/column, index, amount), shared by
-│       │                              # both solvers (GH-213)
-│       ├── ThreeCycleSolver.kt      # Fast, non-minimal solver (GH-213): places tiles one per step
-│       │                              # with row/column commutator 3-cycles; run by BestSolutionSolver (GH-222)
-│       ├── BestSolutionSolver.kt    # GH-222: steps ThreeCycleSolver, then IdaStarSolver (up to 4x4 only, GH-260); keeps the
-│       │                              # best solution so far, its source and whether it is proven shortest;
-│       │                              # a kept best (GH-224) is the answer from the start and skips the fast solver;
-│       │                              # builds the PatternDatabase in slices alongside the exact search (GH-282)
-│       ├── MordieSearch.kt          # MordieSearch / SearchProgress / MordieSearchFactory (+ NONE) -
-│       │                              # the seam tests replace with FakeMordieSearchFactory;
-│       │                              # start(original, ruledOut, best) - best is the kept solution (GH-224)
+│   ├── domain/mordie/       # GH-83: the computer opponent - pure domain, no project imports (GH-369: package domain.mordie)
+│   │   ├── MoveMetricHeuristic.kt   # Admissible lower bound in the GH-62 move metric:
+│   │   │                              # ceil(wrong-row tiles/n) + ceil(wrong-column tiles/n)
+│   │   ├── IdaStarSolver.kt         # Steppable IDA* (explicit stack, O(depth) memory): ruledOut,
+│   │   │                              # solutionLength and its solution (GH-126); can resume
+│   │   │                              # above a saved N; max with a PatternDatabase bound (GH-282)
+│   │   ├── PatternDatabase.kt       # GH-282: exact distance of row 0 + one more tile, built by BFS in
+│   │   │                              # slices; read through its 2*n*n symmetric copies as a lower bound
+│   │   ├── SolutionMove.kt          # One move of a solution (row/column, index, amount), shared by
+│   │   │                              # both solvers (GH-213)
+│   │   ├── ThreeCycleSolver.kt      # Fast, non-minimal solver (GH-213): places tiles one per step
+│   │   │                              # with row/column commutator 3-cycles; run by BestSolutionSolver (GH-222)
+│   │   ├── BestSolutionSolver.kt    # GH-222: steps ThreeCycleSolver, then IdaStarSolver (up to 4x4 only, GH-260); keeps the
+│   │   │                              # best solution so far, its source and whether it is proven shortest;
+│   │   │                              # a kept best (GH-224) is the answer from the start and skips the fast solver;
+│   │   │                              # builds the PatternDatabase in slices alongside the exact search (GH-282)
+│   │   ├── MordieSearch.kt          # MordieSearch / SearchProgress / MordieSearchFactory (+ NONE) -
+│   │   │                              # the seam tests replace with FakeMordieSearchFactory;
+│   │   │                              # start(original, ruledOut, best) - best is the kept solution (GH-224)
+│   │   ├── Mordie.kt                # Opponent state: shift count, 5-shift checks, opening/resume
+│   │   │                              # kind, found reveal, a shorter solution announced at a check
+│   │   │                              # (MordieCheck, GH-223), frozen outcome, save snapshot (MordieSnapshot.kt);
+│   │   │                              # restart() puts the game back to its start, keeping his search (GH-349);
+│   │   │                              # plays every board size, 3x3 to 9x9 (GH-225)
+│   │   └── MordieLine.kt            # MordieLine (sealed, incl. FoundUnproven / Shorter) /
+│   │                                  # MordieCheck / MordieOutcome / MordieResult (incl.
+│   │                                  # BEAT_MORDIE) / MordieSnapshot (what a save stores);
+│   │                                  # MordieLine.Friend (GH-272): a share link's progress opens the game
+│   └── infrastructure/mordie/  # GH-369: the real search and its worker messages (package infrastructure.mordie)
 │       ├── BackgroundMordieSearch.kt # The real search: one throttled coroutine on
 │       │                               # Dispatchers.Default stepping a BestSolutionSolver until proven (GH-222), or on 5x5+ until the fast answer is in (GH-260), publishing a volatile snapshot;
 │       │                               # onSnapshot forwards each one (the browser's worker, GH-218)
-│       ├── SearchProtocol.kt        # GH-218: the page <-> Web Worker messages as plain strings
-│       │                              # (start: arrangement + saved N + kept solution; progress, with the solution)
-│       ├── Mordie.kt                # Opponent state: shift count, 5-shift checks, opening/resume
-│       │                              # kind, found reveal, a shorter solution announced at a check
-│       │                              # (MordieCheck, GH-223), frozen outcome, save snapshot (MordieSnapshot.kt);
-│       │                              # restart() puts the game back to its start, keeping his search (GH-349);
-│       │                              # plays every board size, 3x3 to 9x9 (GH-225)
-│       └── MordieLine.kt            # MordieLine (sealed, incl. FoundUnproven / Shorter) /
-│                                      # MordieCheck / MordieOutcome / MordieResult (incl.
-│                                      # BEAT_MORDIE) / MordieSnapshot (what a save stores);
-│                                      # MordieLine.Friend (GH-272): a share link's progress opens the game
+│       └── SearchProtocol.kt # GH-218: the page <-> Web Worker messages as plain strings
+│                                      # (start: arrangement + saved N + kept solution; progress, with the solution)
 ├── viewmodel/           # :shared:viewmodel - the game flows (api
 │   │                      # dependency on the four modules above + coroutines)
 │   └── viewmodel/
