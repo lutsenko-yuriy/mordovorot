@@ -13,6 +13,12 @@ A record of all versioned releases. For planned work and known issues, see @docs
 - ...
 -->
 
+## [0.61.4] — 2026-12-04 (PR #368 merged)
+
+### Added
+
+- [test] (PR #368) GH-366: keys cases that reach the two questions the autosave made rare: a `storage=full` harness query fills `localStorage` (filler entries, helper in `modes.js`) so the autosave fails; `keys_check.sh` then covers Update's `Update to the new version?` (opens on Cancel; Escape and Cancel return to Update; OK reloads) and the tutorial replay's `Save your game first?` (Tab order, Escape), with 25 new lines in `keys_expected.txt` from 5 identical runs; no product change.
+
 ## [0.61.3] — 2026-12-03 (PR #367 merged)
 
 ### Added
