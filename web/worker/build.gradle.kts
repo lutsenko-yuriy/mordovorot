@@ -29,9 +29,11 @@ kotlin {
 // named "webpack", the dev server's name too. For the worker that left shipToWeb nothing to copy
 // yet and :web's dev server never started. There is no setting for it, so the plugin's private
 // flag is cleared and this webpack finishes within its task. If a Kotlin upgrade renames the
-// field, every -t build fails here; scripts/web/serve_check.sh checks the result.
+// field, or a newer JDK refuses to write a final one, every -t build fails here;
+// scripts/web/serve_check.sh checks the result.
 if (gradle.startParameter.isContinuous) {
-    tasks.withType<KotlinWebpack>().configureEach {
+    // This task alone: the worker's own webpack run tasks are servers and must stay in the background.
+    tasks.withType<KotlinWebpack>().matching { it.name == "jsBrowserProductionWebpack" }.configureEach {
         KotlinWebpack::class.java.getDeclaredField("isContinuous").apply { isAccessible = true }.setBoolean(this, false)
     }
 }
