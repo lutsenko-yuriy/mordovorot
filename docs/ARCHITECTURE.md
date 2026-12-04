@@ -8,9 +8,48 @@
 
 ## Overview
 
-MVVM (Model-View-ViewModel): board_model + viewmodel + view packages, plus the `mordie`
-opponent package (GH-83). The browser is the only client; the terminal client was dropped in
-GH-228.
+Four layers in the DDD style (GH-369, ADR-0009), with MVVM inside them: the board, Mordie and the
+save contracts are the domain; the viewmodel and its use cases are the application; the saves'
+codecs and formats, analytics and the browser's own APIs are the infrastructure; the browser UI
+is the presentation. The browser is the only client; the terminal client was dropped in GH-228.
+The Gradle modules did not change (`:shared:<name>` and `:web`): the layers are packages inside
+them, and a test enforces which may import which.
+
+### The layers
+
+| Layer | Packages in `:shared` | Packages in `:web` | What it holds |
+|---|---|---|---|
+| domain | `domain.board_model`, `domain.mordie`, `domain.storage` | none | The rules of the game and Mordie's reasoning, and the contracts the rest depends on: `SaveRepository`, `PreferenceRepository`, the `Saved*` carriers, the save exceptions, `SaveNames` |
+| application | `application.viewmodel`, `application.viewmodel.usecase` | `web.application` | The game flows and what the web client builds on them: the preferences and the share link |
+| infrastructure | `infrastructure.storage` (codecs, formats, `BoardLinkFormat`), `infrastructure.mordie` (the real search and its worker messages), `infrastructure.analytics.contracts`, `infrastructure.analytics` (decorators) | `web.infrastructure.contracts` (seams: `AppUpdates`, `AppInstall`, `Clipboard`, `PageAddress`), `web.infrastructure.storage`, `.mordie`, `.browser` (the DOM implementations); the modules `:web:worker` (`worker`) and `:web:offline` (`offline`) | Everything that talks to the outside: storage, the browser, the worker |
+| presentation | none | `web.presentation` and `.a11y`, `.drag`, `.qr`, `.tutorial` | The page: `WebGame`, the flows, the DOM renderers, screen-reader support, the QR code, the tutorial |
+| composition root | none | `web`: `Launch`, `Host`, `Layout`, `Main`, the generated `BuildInfo` | Wires the layers together, so it may import anything; nothing imports it |
+| l10n | `texts` (outside the four layers) | none | Every sentence the player reads, in one module |
+
+A package starts with its layer, and keeps its old name after it (`domain.board_model`, not
+`board_model.domain`); in `:web` the layer comes second, so `web.infrastructure.storage` and
+`infrastructure.storage` are two packages. Four exceptions: the worker modules (`worker`, `offline`)
+count as infrastructure, `web` itself is the composition root, `texts` is outside the four layers, and
+tests and the `:shared:testing` support module are outside the layers.
+
+### The rules
+
+- **domain** imports domain and `kotlin.*` only.
+- **infrastructure** imports domain, infrastructure and outside libraries only (never application, presentation or `texts`).
+- **application** imports domain, infrastructure, `texts` and application; never presentation or the root.
+- **presentation** imports presentation, application, `texts` and domain, except `domain.storage` (the
+  strict rule of habit-loop: the UI goes through an application service, never to a repository), and
+  infrastructure only through `contracts` packages, never an implementation.
+- **The composition root** may import any layer, but not `testing`; nothing but tests imports it.
+- **`texts`** imports only itself and outside libraries, and only application, presentation and the root import it.
+- Outside libraries (`kotlinx.*`, `org.w3c.*`) are free everywhere but domain; no main code imports `testing`.
+- A package that maps to no layer fails, and so does a package that differs from its directory.
+
+`LayerBoundaryTest` (`web/src/jvmTest/kotlin/web/layers/`) runs these rules over every main source
+set of the project as part of `./gradlew check`, so CI's `build` job runs it; `LayerRulesTest` has
+a failing fixture for each rule. `LayerRules` reads imports and names written out in code, and skips
+comments and strings. It sees a written-out name only when its last part is capitalised (`web.Launch`, not `web.startWebGame()`). It does not yet see a type that reaches a layer through another file without
+an import (an inferred type), which is the compiler's business.
 
 ## Directory structure
 
@@ -467,6 +506,8 @@ web/                     # :web - the browser client (GH-110): `jvm()` + `js { b
 ├── src/commonTest/kotlin/web/application/ # ShareLinkTest, ShareTogglePreferenceTest, TutorialPreferenceTest (GH-369: moved with their classes)
 ├── src/commonTest/kotlin/web/infrastructure/storage/  # BrowserSaveRepositoryTest, BrowserPreferenceRepositoryTest
 │                                       # over InMemoryKeyValueStore
+├── src/jvmTest/kotlin/web/layers/      # GH-369: LayerRules (which layer may import which), LayerRulesTest (a failing fixture per rule),
+│                                       # LayerBoundaryTest (the rules over every main source set; runs in `./gradlew check`)
 ├── src/jvmTest/kotlin/web/WebManifestTest.kt # GH-357: the manifest's members, relative URLs, colours and icon files
 ├── src/jvmTest/kotlin/web/Palette.kt   # GH-357: palette.css's tokens, light and dark, for tests that pin a copy
 ├── src/jvmTest/kotlin/web/AppIconsTest.kt # GH-357: the icon PNGs' sizes, opacity, tile colours (from palette.css) and maskable safe zone
@@ -498,7 +539,8 @@ and `web` use KMP's source sets (`src/commonMain/kotlin`, `src/commonTest/kotlin
 
 ## Layers
 
-Classic MVVM. `board_model` is an interface + one implementation; the `view` is the browser's
+The sections below describe each part's design. Inside the layers above, the game is classic MVVM:
+`board_model` is an interface + one implementation; the view is the browser's
 `web.presentation.WebGame` (no interface: it is the only client).
 `viewmodel` (GH-42) is the shared `GameViewModel` interface + one `GameViewModelImpl`
 (`:shared:viewmodel`, GH-41),
@@ -506,7 +548,7 @@ holding no reference to any `View` — it communicates with whichever `View` is 
 through a request channel instead of a constructor-injected dependency. Callers should always depend on an interface, not an impl,
 to keep layers swappable.
 
-### board_model (Domain)
+### board_model (domain layer: `domain.board_model`)
 Core game state and rules: board array, shifting, reset, and the win check
 (`isCorrect`). No dependency on `viewmodel` or `view`.
 
@@ -530,7 +572,7 @@ counts a move only if its line differs from the last shift's. `resetGame`/`newGa
 zero the count; `restoreState(state, moveCount)` sets it and clears the last line,
 so the first shift after a load always starts a new move.
 
-### mordie (GH-83: the computer opponent)
+### mordie (GH-83: the computer opponent; domain layer `domain.mordie`, the real search in `infrastructure.mordie`)
 Pure domain: plain `IntArray` arrangements, no dependency on `board_model`,
 `storage`, `viewmodel` or `view` (`viewmodel` → `mordie`). `IdaStarSolver` searches the
 game's original arrangement for its shortest solution in the GH-62 move metric, with
@@ -553,7 +595,7 @@ Mordie data, is sat out through `Mordie.clear()` (GH-83).
 Test builders default to an inert `Mordie(MordieSearchFactory.NONE)`, so unit tests never
 leave real searches running.
 
-### viewmodel (GH-42: ViewModel-style, no View reference)
+### viewmodel (GH-42: ViewModel-style, no View reference; application layer `application.viewmodel`)
 **Status: landed (WU4/4 of the GH-42 redesign — final WU).** Everything described below is
 real and in use; the `presenter` package/naming this superseded is gone.
 
@@ -567,7 +609,7 @@ default: `buildGameViewModel` wires them; tests build it through `testViewModel`
 
 The interactions that used to be blocking calls into `View` (`showMessage`,
 `confirmRestore`, `chooseSaveToRestore`, and later the size and unsolvable-save prompts)
-are now `viewmodel.UiRequest<R>` values sent on `ViewModel.uiRequests`, a
+are now `application.viewmodel.UiRequest<R>` values sent on `ViewModel.uiRequests`, a
 `Channel.RENDEZVOUS` the owning `View` drains in a sibling coroutine and answers via
 `UiRequest.respond`. `WebGame` hands each to `WebRequestRouter`, which routes it to the
 web dialog that answers it; `ShowMessage` becomes the status line. Rendezvous delivery
@@ -607,13 +649,13 @@ animate it. `SolutionScreen` is one per session, like `CurrentSaveName`. The giv
 calls the synchronous `giveUp()`. `screen_solution` is tracked here rather than in the views,
 since all four ways onto the screen are shared flows.
 
-### view
+### view (presentation layer: `web.presentation`)
 UI only: `web.presentation.WebGame` drives the page, renders the board and
 calls into `GameViewModel`. Should not manipulate `board_model` directly. The terminal client
 (GH-3, GH-18) and the line-based console mode (GH-79) are gone (GH-228).
 
 **1-based display dialect (GH-10):** displayed tile values are 1-based by default;
-`board_model` and `storage` stay 0-based. `viewmodel.TileLabels` is the single
+`board_model` and `storage` stay 0-based. `application.viewmodel.TileLabels` is the single
 translation point: `NUMBERS` adds 1, and the other schemes (GH-139) label the 0-based
 tile their own way. `WebState.tileTexts` is read from `GameViewModel.tileLabels()` on every frame, so nothing
 parses a typed index.
@@ -624,12 +666,12 @@ stating an explicit numeric range (e.g. "contain each of N tile values
 exactly once" rather than "permutation of 0..N-1") so they read correctly
 next to the 1-based board when shown in a Load dialog message.
 
-### storage
+### storage (the contracts in `domain.storage`, the codecs and formats in `infrastructure.storage`)
 Persistence for save games and preferences. `SaveRepository` is the contract `viewmodel`
 depends on; the web's `BrowserSaveRepository` is the only class that touches the saves, one
 `localStorage` entry each (deleted by `KeyValueStore.remove`, without decoding it, so a corrupted save can go too, GH-251), and `BrowserPreferenceRepository` (GH-139) the preferences.
 `PreferenceRepository` is a plain string store, so `storage` still knows no viewmodel types;
-`viewmodel.TileLabelsPreference` gives it a type. The save format (`SaveFileCodec`) and the accepted names (`SaveNames`)
+`application.viewmodel.TileLabelsPreference` gives it a type. The save format (`SaveFileCodec`) and the accepted names (`SaveNames`)
 live in `:shared:storage` so every platform reads and writes the same saves (GH-110). No dependency on `board_model`, `viewmodel`, or `view` — it
 deals in plain data (`SavedBoard`), not domain objects.
 
@@ -661,7 +703,7 @@ Every width that depends on the side is read after the side. `SaveFileCodec.deco
 to the packed reader (V1, behind `PackedSaveFormat.Version` since GH-313, so several versions can be read in parallel), a digit, whitespace or an empty save to the text reader, so old saves keep loading, and any other first character throws `SaveFromNewerVersionException` (a `SaveFileFormatException`), which the loader words as a save from a newer version. The Cyrillic label names (GH-313) are not in V1's list and take its escape (code 7 + UTF-8 name), so older builds load such a save with the preference's labels; and `encode` accepts a side of 2 to 15 only; a save that fails either is a
 `SaveFileFormatException`. A 9x9 save with a 340-move solution is about 600 characters (2.1 KB as text).
 
-### analytics
+### analytics (infrastructure layer: `infrastructure.analytics.contracts`, `infrastructure.analytics`)
 Cross-cutting: `AnalyticsService` is injected into `viewmodel` (and any layer
 that needs to track an event), currently backed by `NoopAnalyticsService`.
 `InputMethodAnalyticsService` (GH-3) decorates another `AnalyticsService`,

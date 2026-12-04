@@ -14,7 +14,7 @@ vcs = "github"
 # tracked files. Empty values are left as placeholders so `onboard.py check` still reports them.
 name = "Mordovorot"
 description = "A browser version of Loopover, a sliding-row/column puzzle"
-architecture_summary = "MVVM (Model-View-ViewModel): board_model + viewmodel + view packages"
+architecture_summary = "MVVM inside four DDD-style layers: domain, application, infrastructure and presentation packages"
 issue_prefix = "GH"
 git_host = "github.com"
 pm_project_url = "https://github.com/lutsenko-yuriy/mordovorot/issues"

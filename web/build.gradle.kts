@@ -70,6 +70,9 @@ tasks.named("jvmTest") {
     inputs.dir("src").withPropertyName("sources").withPathSensitivity(PathSensitivity.RELATIVE)
     // GH-262: SkipWaitingMessageTest reads the offline worker's message from its module.
     inputs.dir("offline/src").withPropertyName("offlineSources").withPathSensitivity(PathSensitivity.RELATIVE)
+    // GH-369: LayerBoundaryTest reads every module's main sources, so a change in :shared or the worker modules reruns it.
+    inputs.files(fileTree("../shared") { include("*/src/**/*.kt") }).withPropertyName("sharedSources").withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.dir("worker/src").withPropertyName("workerSources").withPathSensitivity(PathSensitivity.RELATIVE)
     // GH-357: AppIconsTest checks its sizes against the icon renderer's.
     inputs.file("../scripts/web/icons/render_icons.js").withPropertyName("iconRenderer").withPathSensitivity(PathSensitivity.NONE)
 }
