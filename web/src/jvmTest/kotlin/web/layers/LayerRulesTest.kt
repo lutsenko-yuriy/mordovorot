@@ -25,6 +25,26 @@ class LayerRulesTest {
         assertFails(source("domain.mordie", "application.viewmodel.GameViewModel"), "File.kt", "application.viewmodel.GameViewModel", "domain imports only domain")
 
     @Test
+    fun `a star import is checked as its package`() =
+        assertFails(source("web.presentation", "web.infrastructure.storage.*"), "web.infrastructure.storage", "contracts")
+
+    @Test
+    fun `an import with a trailing comment is checked`() =
+        assertFails(source("web.presentation", "web.infrastructure.storage.LocalStorageStore // note"), "web.infrastructure.storage.LocalStorageStore")
+
+    @Test
+    fun `an import the check cannot read is a violation`() =
+        assertFails(source("web.presentation", "web.infrastructure.storage.LocalStorageStore; val x = 1"), "unreadable import")
+
+    @Test
+    fun `a composition root name written out in presentation is a violation`() =
+        assertFails(source("web.presentation", body = "val g = web.Launch"), "web", "composition root")
+
+    @Test
+    fun `a worker name written out in presentation is a violation`() =
+        assertFails(source("web.presentation", body = "val w = worker.MordieWorker.start()"), "worker")
+
+    @Test
     fun `domain may not import texts`() = assertFails(source("domain.mordie", "texts.Texts"), "texts.Texts")
 
     @Test

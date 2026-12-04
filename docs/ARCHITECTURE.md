@@ -28,8 +28,9 @@ them, and a test enforces which may import which.
 
 A package starts with its layer, and keeps its old name after it (`domain.board_model`, not
 `board_model.domain`); in `:web` the layer comes second, so `web.infrastructure.storage` and
-`infrastructure.storage` are two packages. Tests, and the `:shared:testing` support module, are
-outside the layers.
+`infrastructure.storage` are two packages. Four exceptions: the worker modules (`worker`, `offline`)
+count as infrastructure, `web` itself is the composition root, `texts` is outside the four layers, and
+tests and the `:shared:testing` support module are outside the layers.
 
 ### The rules
 
@@ -39,14 +40,15 @@ outside the layers.
 - **presentation** imports presentation, application, `texts` and domain, except `domain.storage` (the
   strict rule of habit-loop: the UI goes through an application service, never to a repository), and
   infrastructure only through `contracts` packages, never an implementation.
-- **The composition root** may import anything; nothing but tests imports it.
-- **`texts`** imports only itself, and only application, presentation and the root import it.
+- **The composition root** may import any layer, but not `testing`; nothing but tests imports it.
+- **`texts`** imports only itself and outside libraries, and only application, presentation and the root import it.
+- Outside libraries (`kotlinx.*`, `org.w3c.*`) are free everywhere but domain; no main code imports `testing`.
 - A package that maps to no layer fails, and so does a package that differs from its directory.
 
 `LayerBoundaryTest` (`web/src/jvmTest/kotlin/web/layers/`) runs these rules over every main source
 set of the project as part of `./gradlew check`, so CI's `build` job runs it; `LayerRulesTest` has
 a failing fixture for each rule. `LayerRules` reads imports and names written out in code, and skips
-comments and strings. It does not yet see a type that reaches a layer through another file without
+comments and strings. It sees a written-out name only when its last part is capitalised (`web.Launch`, not `web.startWebGame()`). It does not yet see a type that reaches a layer through another file without
 an import (an inferred type), which is the compiler's business.
 
 ## Directory structure

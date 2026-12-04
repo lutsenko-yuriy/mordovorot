@@ -75,8 +75,10 @@ internal object LayerRules {
         return problems
     }
 
-    private fun importsOf(text: String): List<String> = Regex("^import ([\\w.]+)(?: as \\w+)?\\s*$", RegexOption.MULTILINE)
-        .findAll(text).map { it.groupValues[1] }.toList()
+    /** Every import, with a star import read as its package; a line it cannot read is reported as `unreadable import`, so none slips by. */
+    private fun importsOf(text: String): List<String> = text.lines().filter { it.startsWith("import ") }.map { line ->
+        Regex("^import ([\\w.]+?)(?:\\.\\*)?(?: as \\w+)?\\s*(?://.*)?$").find(line)?.groupValues?.get(1) ?: "unreadable import: ${line.trim()}"
+    }
 
     /** Names written out in code (`application.viewmodel.TileLabels.LETTERS`), which an import list doesn't show. Comments and strings are skipped. */
     private fun qualifiedReferences(text: String): List<String> {
@@ -84,12 +86,13 @@ internal object LayerRules {
             .replace(Regex("/\\*.*?\\*/", RegexOption.DOT_MATCHES_ALL), "")
             .replace(Regex("(?<!:)//.*"), "")
             .replace(Regex("\"(\\\\.|[^\"\\\\])*\""), "\"\"")
-        return Regex("(?<![\\w.])((?:domain|application|infrastructure|texts|testing)(?:\\.[a-z_]\\w*)*|web\\.(?:presentation|application|infrastructure)(?:\\.[a-z_]\\w*)*)\\.[A-Z]\\w*")
+        return Regex("(?<![\\w.])((?:domain|application|infrastructure|texts|testing|worker|offline)(?:\\.[a-z_]\\w*)*|web\\.(?:presentation|application|infrastructure)(?:\\.[a-z_]\\w*)*|web)\\.[A-Z]\\w*")
             .findAll(code).map { it.groupValues[1] }.toList()
     }
 
     /** Why code in [layer] may not use [target] (an imported or written-out name), or `null` when it may. */
     private fun forbidden(layer: Layer, target: String): String? {
+        if (target.startsWith("unreadable import")) return "a line the check cannot read: write the import as `import a.b.C`"
         val to = place(target)
         if (to.external) {
             return if (layer == Layer.DOMAIN && !target.startsWith("kotlin.")) "domain imports only domain and kotlin.*" else null
