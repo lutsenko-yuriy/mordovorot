@@ -13,6 +13,12 @@ A record of all versioned releases. For planned work and known issues, see @docs
 - ...
 -->
 
+## [0.61.10] — 2026-12-04 (PR #375 merged)
+
+### Changed
+
+- [app] (PR #375) GH-369: WU6 of 6, the layers are enforced: `LayerBoundaryTest` reads every main source set and fails on an import that breaks the rules (domain, application, infrastructure, presentation, the composition root and `texts`), with a failing fixture per rule in `LayerRulesTest`; it runs in `./gradlew check`, so CI runs it. `docs/ARCHITECTURE.md`, the code style, the glossary and ADR-0009 describe the four layers. The code is now split into `domain`, `application`, `infrastructure` and `presentation` packages in `:shared` and `:web`, with no change in behaviour (WU1 to WU5 moved the files, 0.61.5 to 0.61.9).
+
 ## [0.61.9] — 2026-12-04 (PR #374 merged)
 
 ### Changed
