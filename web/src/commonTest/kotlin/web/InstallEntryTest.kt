@@ -2,6 +2,8 @@ package web
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import web.infrastructure.contracts.InstallDevice
+import web.infrastructure.contracts.InstallMethod
 
 /** GH-360: which entry the footer shows, as a table over [installEntry]. */
 class InstallEntryTest {

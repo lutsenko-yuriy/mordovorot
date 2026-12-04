@@ -10,7 +10,7 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import application.viewmodel.TileLabels
 import web.Focus
-import web.ShareLink
+import web.application.ShareLink
 import web.WebDialog
 import web.qr.QrCode
 

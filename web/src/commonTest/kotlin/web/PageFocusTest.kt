@@ -6,6 +6,7 @@ import kotlin.test.assertEquals
 import application.viewmodel.GiveUpButton
 import application.viewmodel.SolutionState
 import application.viewmodel.TileSelection
+import web.infrastructure.contracts.InstallDevice
 
 /** GH-164: where focus goes when the control that had it is gone or disabled after a redraw. */
 class PageFocusTest {

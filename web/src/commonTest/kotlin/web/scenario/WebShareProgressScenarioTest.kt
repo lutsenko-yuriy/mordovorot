@@ -15,7 +15,7 @@ import domain.storage.SavedMove
 import application.viewmodel.SharedProgress
 import web.Arrow
 import web.Focus
-import web.ShareLink
+import web.application.ShareLink
 import web.WebDialog
 import web.qr.QrCode
 

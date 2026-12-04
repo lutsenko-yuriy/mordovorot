@@ -14,7 +14,13 @@ import application.viewmodel.SessionKeyboardLayout
 import application.viewmodel.TileLabels
 import application.viewmodel.UnsolvableSaveChoice
 import web.a11y.Announcements
+import web.application.ShareTogglePreference
+import web.application.TutorialPreference
 import web.drag.LineOffset
+import web.infrastructure.contracts.AppInstall
+import web.infrastructure.contracts.AppUpdates
+import web.infrastructure.contracts.Clipboard
+import web.infrastructure.contracts.PageAddress
 
 /** The browser's View (GH-110): takes the page's intents, runs them on [viewModel] and renders a
  *  [WebState] after every change. A dialog is modal: while one is open, or a toolbar action or the

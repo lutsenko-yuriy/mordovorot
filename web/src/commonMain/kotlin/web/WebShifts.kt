@@ -6,6 +6,7 @@ import application.viewmodel.ShiftSource
 import web.a11y.Announcements
 import web.drag.Axis
 import web.drag.LineOffset
+import web.infrastructure.contracts.CheckTrigger
 
 /** [WebGame]'s shifts on the unsolved board (GH-110): one step of a line by arrow or key, and any shift the page renders and says. */
 internal class WebShifts(private val game: WebGame, private val viewModel: GameViewModel, private val analytics: AnalyticsService) {

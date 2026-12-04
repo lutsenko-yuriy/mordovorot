@@ -7,6 +7,7 @@ import application.viewmodel.AlphabetHint
 import application.viewmodel.KeyboardLayout
 import application.viewmodel.TileLabelGroup
 import application.viewmodel.TileLabels
+import web.infrastructure.contracts.InstallDevice
 
 /** GH-163: each dialog's control focused on open, and its title, the dialog's accessible name. */
 class DialogFocusTest {

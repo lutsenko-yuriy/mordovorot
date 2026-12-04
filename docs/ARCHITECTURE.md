@@ -237,9 +237,10 @@ web/                     # :web - the browser client (GH-110): `jvm()` + `js { b
 │   │                    # sets each frame's announcement (GH-166); GH-338's onPageLeft and autosave(trigger) try the autosave, not while the tutorial
 │   │                    # runs or an update is being applied; Update, the share link and the tutorial replay ask only if it failed
 │   ├── WebDialogFlows.kt # WebGame's Save, Load, size and can't-be-solved dialogs over its modal (GH-166); Load is a loop that also runs the Delete confirmation (GH-251); the viewModel's size and unsolvable requests (GH-262)
-│   ├── AppUpdates.kt    # GH-262: the seam to the offline worker (start/check/apply; DomAppUpdates in jsMain, FakeAppUpdates in the harness), CheckTrigger and OFFLINE_WORKER, the worker's fixed relative URL
+│   ├── infrastructure/contracts/AppUpdates.kt    # GH-262: the seam to the offline worker (start/check/apply; DomAppUpdates in jsMain, FakeAppUpdates in the harness), CheckTrigger and OFFLINE_WORKER, the worker's fixed relative URL
 │   ├── WebUpdateFlows.kt # GH-262: the New version available notice (ready, update_available), Update and its confirmation (update_applied), the checks' triggers
-│   ├── AppInstall.kt    # GH-360: the seam to the browser's install offer (DomAppInstall in jsMain, FakeAppInstall in the harness) and two pure functions: `safariDevice` (Safari on iPhone, iPad, Mac vs other browsers) and `installEntry` (the footer entry's show rule)
+│   ├── infrastructure/contracts/AppInstall.kt    # GH-360: the seam to the browser's install offer (DomAppInstall in jsMain, FakeAppInstall in the harness) and its types; the two pure functions `safariDevice` (Safari on iPhone, iPad, Mac vs other browsers) and `installEntry` (the footer entry's show rule) moved to `InstallEntry.kt` in `web` (GH-369)
+│   ├── InstallEntry.kt  # GH-360, GH-369: `safariDevice` and `installEntry`, the Install entry's pure rules, moved out of the AppInstall contract file (presentation from WU5)
 │   ├── WebInstallFlows.kt # GH-360: the Install entry (footer part, click -> the browser's prompt or WebDialog.Install, install_* analytics, app_launched.display_mode); the update notice wins the footer
 │   ├── WebSolutionFlows.kt # WebGame's Give Up and the solution screen's replay (GH-126, split out in GH-171)
 │   ├── WebMoves.kt      # GH-343: holds the latest move (arrow, shift key, replay step) while `WebRenderer.waveRemainingMs()` says a label wave runs, makes it when it ends if still allowed; dropped by a toolbar action or a drag
@@ -247,21 +248,21 @@ web/                     # :web - the browser client (GH-110): `jvm()` + `js { b
 │   ├── WebDragFlows.kt  # WebGame's drag of a row or column: press, moves, release as one shift (GH-110, split out in GH-288)
 │   ├── WebControlsDialog.kt # The Controls dialog's flow over WebGame's modal and the session's mode (GH-171)
 │   ├── WebAlphabetHint.kt # GH-332: the alphabet hint's flow (`[ Hint 8 ]`, `WebDialog.AlphabetHint`), shaped like WebControlsDialog; its spoken letters
-│   ├── ShareTogglePreference.kt # GH-267, GH-272: a Share dialog toggle (`Include my tile labels` under `share_labels`, `Include my progress` under `share_progress`), on or off, read once per session
+│   ├── application/ShareTogglePreference.kt # GH-267, GH-272: a Share dialog toggle (`Include my tile labels` under `share_labels`, `Include my progress` under `share_progress`), on or off, read once per session
 │   ├── WebRestartFlows.kt # GH-349: `[ Restart ]` and R: a won board restarts at once, else the `RestartSave` question (Cancel / Don't save / Save through `saveFlow("restart")`), then `viewModel.restartGame`
 │   ├── WebTutorial.kt   # GH-288: the first-launch tutorial's flow: starts it (switch on, not seen, no saves), checks every shift against the step's (WebShifts.line, WebDragFlows.onEnd), blocks others, the 3 s pause at step 5, Skip, step 6; `guidance()` is the frame's panel (Guidance.kt); GH-289: `offered`, `onReplay` (the `ReplaySave` question, then `begin("replay")`) and `onReplayAnswered` replay it from the Give Up row's `[ Tutorial 9 ]`
 │   ├── Guidance.kt      # GH-288: the panel's step, text, Controls and the asked line (Guidance, TutorialHighlight)
-│   ├── TutorialPreference.kt # GH-288: whether the first-launch tutorial was seen (`tutorial` = `seen`); a failed read counts as seen
+│   ├── application/TutorialPreference.kt # GH-288: whether the first-launch tutorial was seen (`tutorial` = `seen`); a failed read counts as seen
 │   ├── tutorial/        # GH-288: TutorialScript (the tutorial board and its four shifts), TutorialProgress (the step, and what each shift means: counts, done, blocked), TutorialText (which of Mordie's texts a step gets, for a computer and a phone), TutorialWays (GH-290: which drag, click and key lines the asked shift gets, from the selection and the hand); both only pick keys, the words are in :shared:texts (GH-274)
 │   ├── PressedWith.kt   # The session's last input, read per event as input_method (GH-171)
-│   ├── ShareLink.kt     # GH-243 (WU1): `<page address>#b=<board>` built and read; playable, or rejected
+│   ├── application/ShareLink.kt     # GH-243 (WU1): `<page address>#b=<board>` built and read; playable, or rejected
 │   │                      # as invalid / unsupported_size / unsolvable. infrastructure.storage.BoardLinkFormat (ADR-0005) holds the board's bits.
 │   │                      # GH-267: an optional `&l=<TileLabels.wireName>` part, read as LinkLabels (None, Unreadable or Scheme)
 │   │                      # GH-272: an optional `&p=<letter><moves>` part (SharedProgress), read as LinkProgress (None, Unreadable or Sent)
 │   ├── qr/              # GH-243 (WU1): a DOM-free QR encoder (byte mode, ECC M, versions 1-10: QrCode, ReedSolomon, QrTables, QrMasks) and its SVG path (QrSvg);
 │   │                      # imports only the standard library, a boundary test checks it (as web.a11y)
-│   ├── Clipboard.kt     # GH-243 (WU3): copy(text, done), which may be refused; DomClipboard (jsMain) tries the async API, then the old copy command on the selected link field
-│   ├── PageAddress.kt   # GH-243 (WU2): the address bar's base, fragment and clearFragment (DomPageAddress in jsMain; a fake in the harness)
+│   ├── infrastructure/contracts/Clipboard.kt     # GH-243 (WU3): copy(text, done), which may be refused; DomClipboard (jsMain) tries the async API, then the old copy command on the selected link field
+│   ├── infrastructure/contracts/PageAddress.kt   # GH-243 (WU2): the address bar's base, fragment and clearFragment (DomPageAddress in jsMain; a fake in the harness)
 │   ├── WebShareFlows.kt # GH-243 (WU2): opening a link at startup and on hashchange, the Can't open and Open the shared board dialogs, and (GH-267) the Use the sender's labels prompt over the started board, and the labels toggle's flip; (WU3) the Share dialog and Copy link, and a Clipboard seam (DomClipboard in jsMain; a fake in the harness)
 │   ├── WebKeys.kt       # A key outside a dialog to a PageKey: ToolbarButton's digits, 0, or a shared
 │   │                    # BoardKey or SolutionKey while the board has focus (GH-171); a non-Latin
@@ -297,7 +298,7 @@ web/                     # :web - the browser client (GH-110): `jvm()` + `js { b
 │   │                    # app_version, host} (GH-111) and tile_labels (GH-139); webBoard(): the
 │   │                    # page's BoardImpl(maxSide = 9), shared with WebHarness (GH-207); its
 │   │                    # `tutorial` switch is Main.kt's `false` until the panel is drawn (GH-288)
-│   ├── TextScale.kt     # GH-168: textScaleOf(root, appleBody): the system text size as a scale, never below 1;
+│   ├── infrastructure/browser/TextScale.kt     # GH-168: textScaleOf(root, appleBody): the system text size as a scale, never below 1;
 │   │                    # rootFontPx: the root's size for it, null when the default already is
 │   ├── Host.kt          # hostOf(hostname): PUBLIC_SITE, LOCALHOST or OTHER - only the bucket is sent (GH-111)
 │   ├── Footer.kt        # footer(version, updateReady, install): the footer line as Text/Link parts, worded as the README's Credits (GH-111); with a new version, the notice and its UpdateLink part (GH-262); with an install entry, the credit flagged and the InstallLink part (GH-360)
@@ -311,7 +312,7 @@ web/                     # :web - the browser client (GH-110): `jvm()` + `js { b
 │   │   └── FocusTarget.kt # GH-201: a control's data-focus key, and whether focus falls back from it
 │   ├── drag/            # LineDrag: one drag in pixels - axis lock past a threshold, live offset,
 │   │                    # snap to whole tiles mod the side; WrapPositions: a part-shifted line's tiles
-│   └── storage/         # BrowserSaveRepository: one KeyValueStore entry per save under
+│   └── infrastructure/storage/         # BrowserSaveRepository: one KeyValueStore entry per save under
 │                        # `mordovorot.save.<name>`, in SaveFileCodec's format, SaveNames' rules;
 │                        # BrowserPreferenceRepository: `mordovorot.pref.<key>` (GH-139)
 ├── worker/                              # :web:worker (GH-218): Kotlin/JS executable, depends only on
@@ -339,10 +340,10 @@ web/                     # :web - the browser client (GH-110): `jvm()` + `js { b
 │                                        # <first 12 hex of the files' combined hash>`) and manifest.tsv;
 │                                        # shipToWeb copies the worker into :web's generated dist inputs.
 │                                        # Compiling the worker builds :web's production bundle first
-├── src/commonMain/kotlin/web/WorkerMordieSearch.kt # GH-218: the page's MordieSearch over a SearchPort
+├── src/commonMain/kotlin/web/infrastructure/mordie/WorkerMordieSearch.kt # GH-218: the page's MordieSearch over a SearchPort
 │                                        # (one worker per search; cancel terminates it); DOM-free
-├── src/jsMain/kotlin/web/DomSearchPort.kt # GH-218: SearchPort over Worker("mordie-worker.js")
-├── src/commonTest/kotlin/web/WorkerMordieSearchTest.kt # GH-218: with a fake port
+├── src/jsMain/kotlin/web/infrastructure/mordie/DomSearchPort.kt # GH-218: SearchPort over Worker("mordie-worker.js")
+├── src/commonTest/kotlin/web/infrastructure/mordie/WorkerMordieSearchTest.kt # GH-218: with a fake port
 ├── src/jsMain/kotlin/web/Main.kt       # The page's composition root: BoardImpl, saves and
 │                                       # preferences in localStorage, Mordie with the worker search,
 │                                       # MainScope, the window's Layout; beforeunload, pagehide and
@@ -364,7 +365,7 @@ web/                     # :web - the browser client (GH-110): `jvm()` + `js { b
 │                                       # WebState.keepsBoardFrom says, across a frame too, so a screen reader hears
 │                                       # the live region rather than a refocused board
 ├── src/jsMain/kotlin/web/DomKeyboardMode.kt # GH-171: the selection's outlines and the key hints, drawn beside the board
-├── src/jsMain/kotlin/web/DomTextSize.kt # GH-168: at load, reads the browser's font size and (iPhone/iPad)
+├── src/jsMain/kotlin/web/infrastructure/browser/DomTextSize.kt # GH-168: at load, reads the browser's font size and (iPhone/iPad)
 │                                       # Dynamic Type from a removed `-apple-system-body` probe; sets
 │                                       # `--text-scale`, and the root font size where the default isn't it
 ├── src/jsMain/kotlin/web/DomFooter.kt  # fillFooter: the <footer>'s links in a new tab (GH-111), wide-only parts in
@@ -375,8 +376,8 @@ web/                     # :web - the browser client (GH-110): `jvm()` + `js { b
 │                                       # footer and kept across frames: `EN DE RU` toggles (aria-pressed, a native-name title) and a
 │                                       # native <select> over a visible `EN ▾`; Main creates its element before the <footer> (Tab
 │                                       # order), DomRenderer shows the language in it and `setBehindDialog` makes it inert
-├── src/jsMain/kotlin/web/DomAppInstall.kt # GH-360: AppInstall over beforeinstallprompt (kept, preventDefault), appinstalled and display-mode: standalone; created first in Main.kt so an early event isn't missed
-├── src/jsMain/kotlin/web/DomAppUpdates.kt # GH-262: AppUpdates over navigator.serviceWorker: registers offline-worker.js,
+├── src/jsMain/kotlin/web/infrastructure/browser/DomAppInstall.kt # GH-360: AppInstall over beforeinstallprompt (kept, preventDefault), appinstalled and display-mode: standalone; created first in Main.kt so an early event isn't missed
+├── src/jsMain/kotlin/web/infrastructure/browser/DomAppUpdates.kt # GH-262: AppUpdates over navigator.serviceWorker: registers offline-worker.js,
 │                                       # ready = a waiting worker beside an active one, apply = skip-waiting message then
 │                                       # reload; every failure (no workers, offline, no worker file) is dropped
 ├── src/jsMain/kotlin/web/DomQr.kt      # GH-243: the Share dialog's QR code as an inline SVG from QrSvg, hidden from readers
@@ -404,7 +405,7 @@ web/                     # :web - the browser client (GH-110): `jvm()` + `js { b
 │                                       # lists, hidden, shortcuts); A11yBoundaryTest keeps them out of the rest of web
 ├── src/jsMain/kotlin/web/a11y/DomAnnouncer.kt # GH-166: says WebState.announcement through #announcer,
 │                                       # emptied then refilled after 100 ms so a repeat is re-read
-├── src/jsMain/kotlin/web/storage/LocalStorageStore.kt # KeyValueStore over window.localStorage
+├── src/jsMain/kotlin/web/infrastructure/storage/LocalStorageStore.kt # KeyValueStore over window.localStorage
 ├── src/jsMain/resources/index.html     # The page: `<title>Mordovorot</title>`, links the seven
 │                                       # sheets below in this order (the cascade relies on it), loads web.js;
 │                                       # #announcer, the polite live region, next to #app so no redraw
@@ -459,11 +460,12 @@ web/                     # :web - the browser client (GH-110): `jvm()` + `js { b
 ├── src/commonTest/kotlin/web/HostTest.kt # GH-111: hostOf's buckets
 ├── src/commonTest/kotlin/web/LayoutTest.kt, SlidesTest.kt, MessageFeedTest.kt, LabelWaveTest.kt, LabelMotionTest.kt (GH-342)
 ├── src/commonTest/kotlin/web/a11y/      # AnnouncementsTest (GH-179); DialogFocusTest, PageFocusTest are in web/ (GH-201)
-├── src/commonTest/kotlin/web/TextScaleTest.kt # GH-168: textScaleOf's ratios, floor and bad readings;
+├── src/commonTest/kotlin/web/infrastructure/browser/TextScaleTest.kt # GH-168: textScaleOf's ratios, floor and bad readings;
 │                                       # when rootFontPx leaves the default alone
 ├── src/commonTest/kotlin/web/drag/     # LineDragTest, WrapPositionsTest
-├── src/commonTest/kotlin/web/tutorial/ # TutorialScriptTest, TutorialProgressTest, TutorialTextTest (GH-288), TutorialWaysTest (GH-290); TutorialPreferenceTest is in web/
-├── src/commonTest/kotlin/web/storage/  # BrowserSaveRepositoryTest, BrowserPreferenceRepositoryTest
+├── src/commonTest/kotlin/web/tutorial/ # TutorialScriptTest, TutorialProgressTest, TutorialTextTest (GH-288), TutorialWaysTest (GH-290)
+├── src/commonTest/kotlin/web/application/ # ShareLinkTest, ShareTogglePreferenceTest, TutorialPreferenceTest (GH-369: moved with their classes)
+├── src/commonTest/kotlin/web/infrastructure/storage/  # BrowserSaveRepositoryTest, BrowserPreferenceRepositoryTest
 │                                       # over InMemoryKeyValueStore
 ├── src/jvmTest/kotlin/web/WebManifestTest.kt # GH-357: the manifest's members, relative URLs, colours and icon files
 ├── src/jvmTest/kotlin/web/Palette.kt   # GH-357: palette.css's tokens, light and dark, for tests that pin a copy

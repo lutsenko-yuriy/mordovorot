@@ -11,7 +11,7 @@ import application.viewmodel.UnsolvableSaveChoice
 import web.Arrow
 import web.SaveEntry
 import web.WebDialog
-import web.storage.InMemoryKeyValueStore
+import web.infrastructure.storage.InMemoryKeyValueStore
 
 /** GH-110 scenarios: Save and Load in the browser, kept in the in-memory store. Same setup as
  *  [WebStartupScenarioTest]; a "reload" is a new `WebGame` over the same store. */

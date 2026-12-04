@@ -8,9 +8,17 @@ import domain.mordie.Mordie
 import org.w3c.dom.HTMLElement
 import web.a11y.DomAnnouncer
 import web.a11y.listenForKeys
-import web.storage.BrowserPreferenceRepository
-import web.storage.BrowserSaveRepository
-import web.storage.LocalStorageStore
+import web.infrastructure.browser.DomAppInstall
+import web.infrastructure.browser.DomAppUpdates
+import web.infrastructure.browser.DomClipboard
+import web.infrastructure.browser.applySystemTextSize
+import web.infrastructure.browser.DomPageAddress
+import web.infrastructure.contracts.CheckTrigger
+import web.infrastructure.mordie.DomSearchPort
+import web.infrastructure.mordie.WorkerMordieSearch
+import web.infrastructure.storage.BrowserPreferenceRepository
+import web.infrastructure.storage.BrowserSaveRepository
+import web.infrastructure.storage.LocalStorageStore
 
 /** The page's composition root (GH-110). */
 fun main() {
@@ -41,7 +49,7 @@ fun main() {
         touch = window.matchMedia("(pointer: coarse)").matches,
         pressedWith,
         DomPageAddress,
-        DomClipboard,
+        DomClipboard(Focus.ShareLinkField.key),
         DomAppUpdates(window),
         install,
         installOn,

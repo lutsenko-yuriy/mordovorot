@@ -9,7 +9,7 @@ import kotlinx.coroutines.test.TestScope
 import texts.texts
 import web.Focus
 import web.FooterPart
-import web.InstallDevice
+import web.infrastructure.contracts.InstallDevice
 import web.Layout
 import web.WebDialog
 import web.fallbackFocus

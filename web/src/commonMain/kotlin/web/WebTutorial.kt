@@ -12,6 +12,7 @@ import application.viewmodel.PointerShift
 import application.viewmodel.ShiftKey
 import application.viewmodel.ShiftSource
 import application.viewmodel.TileSelection
+import web.application.TutorialPreference
 import web.drag.Axis
 import web.tutorial.TutorialProgress
 import web.tutorial.TutorialScript

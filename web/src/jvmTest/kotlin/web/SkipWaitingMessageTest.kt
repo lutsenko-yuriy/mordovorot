@@ -12,7 +12,7 @@ class SkipWaitingMessageTest {
 
     @Test
     fun `the page and the worker agree on the skip-waiting message`() {
-        val page = constant("src/jsMain/kotlin/web/DomAppUpdates.kt")
+        val page = constant("src/jsMain/kotlin/web/infrastructure/browser/DomAppUpdates.kt")
         val worker = constant("offline/src/commonMain/kotlin/offline/OfflineCache.kt")
 
         assertEquals("skip-waiting", worker)
