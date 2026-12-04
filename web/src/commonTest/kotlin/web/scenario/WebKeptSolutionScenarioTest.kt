@@ -11,7 +11,7 @@ import domain.mordie.SolutionMove
 import domain.mordie.SolutionSource
 import domain.storage.SavedMordie
 import domain.storage.SavedMove
-import viewmodel.GiveUpButton
+import application.viewmodel.GiveUpButton
 import web.Arrow
 
 /** GH-224 scenarios: saves keep Mordie's best solution so far and whether it is proven shortest,

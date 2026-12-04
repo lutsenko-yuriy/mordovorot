@@ -6,7 +6,7 @@ import kotlinx.dom.clear
 import org.w3c.dom.Element
 import org.w3c.dom.HTMLElement
 import texts.texts
-import viewmodel.RestartButton
+import application.viewmodel.RestartButton
 import web.a11y.DomAnnouncer
 import web.a11y.applyFocus
 import web.a11y.focusKey

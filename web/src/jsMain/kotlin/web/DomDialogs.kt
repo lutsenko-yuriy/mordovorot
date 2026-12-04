@@ -6,8 +6,8 @@ import org.w3c.dom.HTMLInputElement
 import org.w3c.dom.events.KeyboardEvent
 import org.w3c.dom.events.MouseEvent
 import texts.texts
-import viewmodel.KeyboardLayout
-import viewmodel.UnsolvableSaveChoice
+import application.viewmodel.KeyboardLayout
+import application.viewmodel.UnsolvableSaveChoice
 import web.a11y.asCheckbox
 import web.a11y.asDialog
 import web.a11y.asRadio

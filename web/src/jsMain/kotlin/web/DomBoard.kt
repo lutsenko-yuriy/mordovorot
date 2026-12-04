@@ -3,7 +3,7 @@ package web
 import org.w3c.dom.Element
 import org.w3c.dom.HTMLElement
 import org.w3c.dom.pointerevents.PointerEvent
-import viewmodel.TileLabels
+import application.viewmodel.TileLabels
 import web.a11y.Announcements
 import web.a11y.activeCell
 import web.a11y.asCell

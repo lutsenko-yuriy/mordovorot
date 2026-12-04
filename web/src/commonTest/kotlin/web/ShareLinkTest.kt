@@ -7,8 +7,8 @@ import kotlin.test.assertIs
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import infrastructure.storage.BoardLinkFormat
-import viewmodel.SharedProgress
-import viewmodel.TileLabels
+import application.viewmodel.SharedProgress
+import application.viewmodel.TileLabels
 
 class ShareLinkTest {
 

@@ -133,7 +133,7 @@ class WebComputerScenarioTest {
 
         page.game.onTilePressed(2, 1)
 
-        assertEquals(viewmodel.TileSelection(2, 1), page.state.selection)
+        assertEquals(application.viewmodel.TileSelection(2, 1), page.state.selection)
         assertEquals(Focus.Board, page.state.focus)
     }
 }

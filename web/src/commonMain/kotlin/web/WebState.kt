@@ -2,14 +2,14 @@ package web
 
 import texts.Language
 import texts.texts
-import viewmodel.GiveUpButton
-import viewmodel.KeyboardLayout
-import viewmodel.RestartButton
-import viewmodel.SharedProgress
-import viewmodel.SolutionState
-import viewmodel.TileLabelGroup
-import viewmodel.TileLabels
-import viewmodel.TileSelection
+import application.viewmodel.GiveUpButton
+import application.viewmodel.KeyboardLayout
+import application.viewmodel.RestartButton
+import application.viewmodel.SharedProgress
+import application.viewmodel.SolutionState
+import application.viewmodel.TileLabelGroup
+import application.viewmodel.TileLabels
+import application.viewmodel.TileSelection
 import web.a11y.Announcements
 import web.drag.LineOffset
 import web.qr.QrCode
@@ -212,7 +212,7 @@ sealed interface WebDialog {
     data class Install(val device: InstallDevice) : WebDialog
 
     /** The alphabet hint (GH-332): [hint]'s whole alphabet, the letters in use outlined and the rest greyed; OK. */
-    data class AlphabetHint(val hint: viewmodel.AlphabetHint) : WebDialog {
+    data class AlphabetHint(val hint: application.viewmodel.AlphabetHint) : WebDialog {
         /** The alphabet's name, which titles the dialog. */
         val alphabetTitle: String get() = with(texts().dialogs) {
             when (hint.group) {

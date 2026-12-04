@@ -6,7 +6,7 @@ import domain.storage.SavedMordie
 
 /**
  * A [SaveRepository] test double backed by an in-memory map instead of the filesystem.
- * Used to exercise [viewmodel.ViewModelImpl]'s save/load delegation without touching disk.
+ * Used to exercise [application.viewmodel.ViewModelImpl]'s save/load delegation without touching disk.
  */
 class FakeSaveRepository(
     private val saves: MutableMap<String, SavedBoard> = mutableMapOf(),

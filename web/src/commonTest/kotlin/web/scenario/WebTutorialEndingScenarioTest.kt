@@ -8,8 +8,8 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import domain.mordie.SearchProgress
 import domain.mordie.SolutionMove
-import viewmodel.GiveUpButton
-import viewmodel.TileLabels
+import application.viewmodel.GiveUpButton
+import application.viewmodel.TileLabels
 import web.Focus
 import web.fallbackFocus
 import web.WebDialog

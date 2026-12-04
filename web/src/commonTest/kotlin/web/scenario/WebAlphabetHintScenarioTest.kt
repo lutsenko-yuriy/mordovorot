@@ -13,7 +13,7 @@ import domain.mordie.SearchProgress
 import domain.mordie.SolutionMove
 import texts.Language
 import texts.useLanguage
-import viewmodel.TileLabels
+import application.viewmodel.TileLabels
 import web.AlphabetHintButton
 import web.Arrow
 import web.Focus

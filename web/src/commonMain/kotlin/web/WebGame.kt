@@ -6,13 +6,13 @@ import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import texts.texts
-import viewmodel.GameViewModel
-import viewmodel.GiveUpButton
-import viewmodel.PointerShift
-import viewmodel.RestartButton
-import viewmodel.SessionKeyboardLayout
-import viewmodel.TileLabels
-import viewmodel.UnsolvableSaveChoice
+import application.viewmodel.GameViewModel
+import application.viewmodel.GiveUpButton
+import application.viewmodel.PointerShift
+import application.viewmodel.RestartButton
+import application.viewmodel.SessionKeyboardLayout
+import application.viewmodel.TileLabels
+import application.viewmodel.UnsolvableSaveChoice
 import web.a11y.Announcements
 import web.drag.LineOffset
 

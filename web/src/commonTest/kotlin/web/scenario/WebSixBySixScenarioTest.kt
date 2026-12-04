@@ -6,8 +6,8 @@ import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import viewmodel.GiveUpButton
-import viewmodel.TileLabels
+import application.viewmodel.GiveUpButton
+import application.viewmodel.TileLabels
 import web.Arrow
 import web.LabelOption
 import web.WebDialog

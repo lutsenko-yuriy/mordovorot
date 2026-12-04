@@ -5,17 +5,17 @@ import domain.board_model.BoardModel
 import domain.mordie.Mordie
 import domain.mordie.MordieSearchFactory
 import domain.storage.SaveRepository
-import viewmodel.CurrentSaveName
-import viewmodel.GameShiftSources
-import viewmodel.GameViewModelImpl
-import viewmodel.LanguagePreference
-import viewmodel.SessionLanguage
-import viewmodel.SessionTileLabels
-import viewmodel.SolutionScreen
-import viewmodel.TileLabelsPreference
-import viewmodel.UiRequestChannel
-import viewmodel.UnsavedProgress
-import viewmodel.buildGameViewModel
+import application.viewmodel.CurrentSaveName
+import application.viewmodel.GameShiftSources
+import application.viewmodel.GameViewModelImpl
+import application.viewmodel.LanguagePreference
+import application.viewmodel.SessionLanguage
+import application.viewmodel.SessionTileLabels
+import application.viewmodel.SolutionScreen
+import application.viewmodel.TileLabelsPreference
+import application.viewmodel.UiRequestChannel
+import application.viewmodel.UnsavedProgress
+import application.viewmodel.buildGameViewModel
 
 /** Builds a [GameViewModelImpl] for tests (GH-41). */
 internal fun testViewModel(

@@ -1,6 +1,6 @@
 package web
 
-import viewmodel.UiRequest
+import application.viewmodel.UiRequest
 
 /** Answers each [UiRequest] the viewModel raises (GH-110). The `when` is exhaustive. */
 internal class WebRequestRouter(private val game: WebGame) {

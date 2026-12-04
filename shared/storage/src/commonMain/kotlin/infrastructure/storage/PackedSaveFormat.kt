@@ -23,7 +23,7 @@ import kotlin.text.CharacterCodingException
 internal object PackedSaveFormat {
 
     /** What differs between versions of the format (GH-313): the first character and the labels field.
-     *  [labels] is frozen: a save stores the position in it (`viewmodel.TileLabels` can't be imported here).
+     *  [labels] is frozen: a save stores the position in it (`application.viewmodel.TileLabels` can't be imported here).
      *  A new version is added here and to [VERSIONS]; the saves of the older ones keep loading. */
     class Version(val marker: Char, val labelBits: Int, val labels: List<String>) {
         /** The code that is followed by the name, the highest the field holds. */

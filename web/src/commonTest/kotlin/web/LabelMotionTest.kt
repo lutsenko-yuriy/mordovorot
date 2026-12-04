@@ -5,8 +5,8 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import viewmodel.TileLabelGroup
-import viewmodel.TileLabels
+import application.viewmodel.TileLabelGroup
+import application.viewmodel.TileLabels
 
 /** GH-342: which label waves and group slides a [LabelMotion] keeps running, starts and drops, on a clock the test sets. */
 class LabelMotionTest {

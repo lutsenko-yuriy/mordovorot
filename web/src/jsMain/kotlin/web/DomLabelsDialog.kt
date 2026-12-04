@@ -1,7 +1,7 @@
 package web
 
 import org.w3c.dom.Element
-import viewmodel.TileLabelGroup
+import application.viewmodel.TileLabelGroup
 import web.a11y.asDisclosure
 import web.a11y.asRadio
 import web.a11y.asRadioGroup

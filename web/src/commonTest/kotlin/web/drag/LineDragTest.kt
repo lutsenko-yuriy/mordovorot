@@ -3,7 +3,7 @@ package web.drag
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
-import viewmodel.Direction
+import application.viewmodel.Direction
 
 /** A press on the tile at row 1, column 2 of a 4x4 at (100, 100), with tiles 40 px apart. */
 private fun drag() = LineDrag(row = 1, col = 2, x = 100.0, y = 100.0, pitch = 40.0, side = 4)

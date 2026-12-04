@@ -1,7 +1,7 @@
 package web
 
 import infrastructure.analytics.contracts.AnalyticsService
-import viewmodel.GameViewModel
+import application.viewmodel.GameViewModel
 
 /** The New version available notice and Update (GH-262): version checks, the footer they change, and the
  *  confirmation before an update would lose a game. [modal] shows the dialog. */

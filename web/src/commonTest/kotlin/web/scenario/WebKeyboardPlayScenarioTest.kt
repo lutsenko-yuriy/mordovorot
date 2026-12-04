@@ -9,7 +9,7 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import domain.mordie.SearchProgress
 import domain.mordie.SolutionMove
-import viewmodel.GiveUpButton
+import application.viewmodel.GiveUpButton
 import web.Arrow
 import web.Focus
 import web.ToolbarButton

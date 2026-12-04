@@ -1,7 +1,7 @@
 package web.tutorial
 
 import texts.texts
-import viewmodel.TileLabels
+import application.viewmodel.TileLabels
 import web.drag.Axis
 
 /** What Mordie says in the tutorial's bubble (GH-288), after `Mordie:`, worded by `:shared:texts` (GH-274). A phone drags only, so its texts leave the arrows out. */

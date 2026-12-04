@@ -1,6 +1,6 @@
 package domain.mordie
 
-/** What Mordie says under `Moves:` - the words live in `viewmodel.MordieText`. */
+/** What Mordie says under `Moves:` - the words live in `application.viewmodel.MordieText`. */
 sealed interface MordieLine {
     /** Shifts 0-4 of a fresh game. */
     data object Opening : MordieLine

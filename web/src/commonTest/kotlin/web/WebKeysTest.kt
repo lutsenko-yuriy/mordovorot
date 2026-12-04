@@ -3,11 +3,11 @@ package web
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
-import viewmodel.BoardKey
-import viewmodel.Direction
-import viewmodel.KeyboardLayout
-import viewmodel.ShiftKey
-import viewmodel.SolutionKey
+import application.viewmodel.BoardKey
+import application.viewmodel.Direction
+import application.viewmodel.KeyboardLayout
+import application.viewmodel.ShiftKey
+import application.viewmodel.SolutionKey
 
 /** GH-171: which digit presses which toolbar button, and the board's keys (ADR-0003). */
 class WebKeysTest {

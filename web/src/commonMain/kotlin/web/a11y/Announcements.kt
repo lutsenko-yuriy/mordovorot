@@ -1,9 +1,9 @@
 package web.a11y
 
 import texts.texts
-import viewmodel.Direction
-import viewmodel.SolutionStep
-import viewmodel.TileLabels
+import application.viewmodel.Direction
+import application.viewmodel.SolutionStep
+import application.viewmodel.TileLabels
 
 /** What a screen reader hears (GH-166), and the arrows' accessible names. Lines are 0-based here
  *  and counted from 1 in the words. A [newMove] is the move count after a shift that started a

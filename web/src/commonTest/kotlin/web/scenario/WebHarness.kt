@@ -19,7 +19,7 @@ import domain.storage.SavedMordie
 import domain.storage.SavedMove
 import testing.FakeMordieSearchFactory
 import testing.RecordingAnalyticsService
-import viewmodel.KeyboardLayout
+import application.viewmodel.KeyboardLayout
 import web.Focus
 import web.LabelMotion
 import web.Host

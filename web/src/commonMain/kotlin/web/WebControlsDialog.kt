@@ -1,8 +1,8 @@
 package web
 
-import viewmodel.GameViewModel
-import viewmodel.KeyboardLayout
-import viewmodel.SessionKeyboardLayout
+import application.viewmodel.GameViewModel
+import application.viewmodel.KeyboardLayout
+import application.viewmodel.SessionKeyboardLayout
 
 /** The Controls dialog's flow (GH-171): the keyboard layout (GH-287: there is no mode to pick). */
 internal class WebControlsDialog(

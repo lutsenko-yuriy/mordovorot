@@ -101,7 +101,7 @@ shared/                  # GH-41: the platform-independent game as Kotlin Multip
 │                                      # (start: arrangement + saved N + kept solution; progress, with the solution)
 ├── viewmodel/           # :shared:viewmodel - the game flows (api
 │   │                      # dependency on the four modules above + coroutines)
-│   └── viewmodel/
+│   └── application/viewmodel/   # GH-369: package application.viewmodel (usecase/: application.viewmodel.usecase)
 │       ├── GameViewModel.kt      # The shared viewmodel interface (GH-42 WU3) — shift/newGame/save/load plus the read-only query
 │       │                           # surface (listSaves/saveExists/currentSaveName/isSolved/
 │       │                           # boardState/squareSide/moveCount) and restoreOnStartup

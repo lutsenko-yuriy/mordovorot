@@ -13,7 +13,7 @@ import domain.storage.SavedMove
 import texts.Language
 import texts.activeLanguage
 import texts.useLanguage
-import viewmodel.TileLabels
+import application.viewmodel.TileLabels
 import web.Arrow
 import web.PickerControl
 import web.WebDialog

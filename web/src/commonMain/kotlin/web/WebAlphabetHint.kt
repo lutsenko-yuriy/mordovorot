@@ -1,7 +1,7 @@
 package web
 
-import viewmodel.AlphabetHint
-import viewmodel.GameViewModel
+import application.viewmodel.AlphabetHint
+import application.viewmodel.GameViewModel
 
 /** The alphabet hint's flow (GH-332): `[ Hint ]` / 8 opens the board's letter scheme's whole alphabet. */
 internal class WebAlphabetHint(

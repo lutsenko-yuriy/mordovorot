@@ -8,7 +8,7 @@ import kotlin.test.assertIs
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import viewmodel.TileLabels
+import application.viewmodel.TileLabels
 import web.Focus
 import web.ShareLink
 import web.WebDialog

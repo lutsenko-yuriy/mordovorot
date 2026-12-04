@@ -3,9 +3,9 @@ package web
 import kotlin.test.Test
 import texts.texts
 import kotlin.test.assertEquals
-import viewmodel.GiveUpButton
-import viewmodel.SolutionState
-import viewmodel.TileSelection
+import application.viewmodel.GiveUpButton
+import application.viewmodel.SolutionState
+import application.viewmodel.TileSelection
 
 /** GH-164: where focus goes when the control that had it is gone or disabled after a redraw. */
 class PageFocusTest {
@@ -92,14 +92,14 @@ class PageFocusTest {
         WebDialog.DeleteSave("foo"),
         WebDialog.Unsolvable("no"),
         WebDialog.GiveUp,
-        WebDialog.Controls(viewmodel.KeyboardLayout.entries.first(), keyList = emptyList()),
+        WebDialog.Controls(application.viewmodel.KeyboardLayout.entries.first(), keyList = emptyList()),
         WebDialog.LinkRejected("no"),
         WebDialog.OpenShared(side = 3),
         WebDialog.Update,
         WebDialog.ReplaySave,
         WebDialog.RestartSave,
         WebDialog.Install(InstallDevice.MAC),
-        WebDialog.AlphabetHint(viewmodel.AlphabetHint.of(viewmodel.TileLabels.LETTERS, 4)!!),
+        WebDialog.AlphabetHint(application.viewmodel.AlphabetHint.of(application.viewmodel.TileLabels.LETTERS, 4)!!),
     )
 
     @Test

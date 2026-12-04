@@ -12,7 +12,7 @@ import domain.mordie.SearchProgress
 import domain.mordie.SolutionMove
 import domain.storage.SavedMordie
 import domain.storage.SavedMove
-import viewmodel.SharedProgress
+import application.viewmodel.SharedProgress
 import web.Arrow
 import web.Focus
 import web.ShareLink

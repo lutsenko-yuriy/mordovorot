@@ -5,7 +5,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 import kotlinx.coroutines.test.TestScope
-import viewmodel.KeyboardLayout
+import application.viewmodel.KeyboardLayout
 import web.Arrow
 import web.Focus
 import web.KeyHints

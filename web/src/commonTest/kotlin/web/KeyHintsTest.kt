@@ -3,10 +3,10 @@ package web
 import texts.texts
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import viewmodel.BoardKey
-import viewmodel.Direction
-import viewmodel.KeyScheme
-import viewmodel.KeyboardLayout
+import application.viewmodel.BoardKey
+import application.viewmodel.Direction
+import application.viewmodel.KeyScheme
+import application.viewmodel.KeyboardLayout
 
 /** GH-171: the web's Controls key list. No Exit here, and 0 reads the board. */
 class KeyHintsTest {

@@ -1,7 +1,7 @@
 package web
 
 import org.w3c.dom.Element
-import viewmodel.TileSelection
+import application.viewmodel.TileSelection
 import web.a11y.hiddenFromReaders
 
 // GH-171: what a computer draws beside the board, apart from how a screen reader reads it.

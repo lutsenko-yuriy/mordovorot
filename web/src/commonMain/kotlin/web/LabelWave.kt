@@ -1,6 +1,6 @@
 package web
 
-import viewmodel.TileLabelGroup
+import application.viewmodel.TileLabelGroup
 
 /** GH-342, GH-343: the timing of the label wave, and the frame rules that start it and the group slide.
  *  A wave runs through the tiles in reading order: tile i's old label leaves over [MOTION_MS] from `i * step`, and its new

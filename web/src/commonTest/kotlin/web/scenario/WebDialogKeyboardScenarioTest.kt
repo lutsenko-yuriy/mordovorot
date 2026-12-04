@@ -7,8 +7,8 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import domain.mordie.SearchProgress
 import domain.mordie.SolutionMove
-import viewmodel.TileLabels
-import viewmodel.UnsolvableSaveChoice
+import application.viewmodel.TileLabels
+import application.viewmodel.UnsolvableSaveChoice
 import web.Arrow
 import web.Focus
 import web.WebDialog

@@ -6,7 +6,7 @@ import kotlin.math.sqrt
 
 /**
  * A [BoardModel] test double that records every call it receives instead of
- * actually mutating a board. Used to verify [viewmodel.ViewModelImpl]
+ * actually mutating a board. Used to verify [application.viewmodel.ViewModelImpl]
  * delegates correctly without depending on real board logic.
  */
 class FakeBoardModel(
