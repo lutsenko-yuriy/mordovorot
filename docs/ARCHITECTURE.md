@@ -32,17 +32,29 @@ shared/                  # GH-41: the platform-independent game as Kotlin Multip
 │                              # `newGame(side)` is the only thing that ever changes it (GH-44),
 │                              # `resetGame()` reshuffles at the same size, always to a solvable board (GH-74)
 ├── analytics/           # :shared:analytics
-│   └── analytics/
-│       ├── AnalyticsService.kt             # Analytics abstraction — track(event, properties)
+│   ├── infrastructure/analytics/contracts/  # package infrastructure.analytics.contracts (GH-369)
+│   │   └── AnalyticsService.kt             # Analytics abstraction — track(event, properties)
+│   └── infrastructure/analytics/  # package infrastructure.analytics: the decorators (GH-369)
 │       ├── NoopAnalyticsService.kt         # Default implementation; no SDK wired up yet
 │       ├── InputMethodAnalyticsService.kt  # Decorator adding `input_method` to every forwarded
 │       │                                     # event, without touching the viewmodel's call sites (GH-3)
 │       └── PlatformAnalyticsService.kt     # Decorator adding `platform` (always `web` now)
 │                                             # the same way (GH-110)
 ├── storage/             # :shared:storage - the save contract and the save formats; the browser client does the I/O
-│   └── storage/
-│       ├── SaveRepository.kt          # Persistence contract: list/exists/save/load/delete
-│       ├── PreferenceRepository.kt    # Player preferences as plain strings: get/set (GH-139)
+│   ├── domain/storage/  # package domain.storage: the contracts and what they carry (GH-369)
+│   │   ├── SaveRepository.kt          # Persistence contract: list/exists/save/load/delete
+│   │   ├── PreferenceRepository.kt    # Player preferences as plain strings: get/set (GH-139)
+│   │   ├── SaveNames.kt               # Which save names are accepted, on every platform (GH-110)
+│   │   ├── SaveFileFormatException.kt # Thrown on a malformed save (from the app, GH-110)
+│   │   ├── SavedBoard.kt              # Data carrier: square side + tile arrangement (+ optional
+│   │   │                                # SavedMordie, GH-83, and the labels' wire name, GH-139)
+│   │   ├── SavedMordie.kt             # Original arrangement + Mordie's N + found flag (GH-83);
+│   │   │                                # Mordie's solution and the solution-screen flag (GH-126),
+│   │   │                                # whether the answer is proven shortest and R (GH-224),
+│   │   │                                # and how the player's game ended (GH-273)
+│   │   ├── SavedPlayerResult.kt       # Gave up or solved, and the move count (GH-273)
+│   │   └── SavedMove.kt               # One step of that solution; mirrors domain.mordie.SolutionMove (GH-126)
+│   └── infrastructure/storage/  # package infrastructure.storage: the formats and codecs (GH-369)
 │       ├── SaveFileCodec.kt           # The save codec, the one public seam: decode reads the packed and the old text
 │       │                                # format, dispatching on the first character; encode writes the packed one only (GH-237). A first character no
 │       │                                # version claims is a SaveFromNewerVersionException (GH-313)
@@ -51,17 +63,7 @@ shared/                  # GH-41: the platform-independent game as Kotlin Multip
 │       ├── SaveBits.kt                # BitWriter / BitReader, varints and the Lehmer code of a permutation (GH-237)
 │       ├── BoardLinkFormat.kt         # A board in a share link: side in 4 bits + Lehmer code, base64url (GH-243, ADR-0005)
 │       ├── TextSaveFormat.kt          # The old nine-line text format, read-only from GH-237 on and deprecated (GH-241; `@Deprecated`, no removal date) (GH-110)
-│       ├── SaveRules.kt               # The checks both formats share: arrangement, solution, ruled-out length (GH-237)
-│       ├── SaveNames.kt               # Which save names are accepted, on every platform (GH-110)
-│       ├── SaveFileFormatException.kt # Thrown on a malformed save (from the app, GH-110)
-│       ├── SavedBoard.kt              # Data carrier: square side + tile arrangement (+ optional
-│       │                                # SavedMordie, GH-83, and the labels' wire name, GH-139)
-│       ├── SavedMordie.kt             # Original arrangement + Mordie's N + found flag (GH-83);
-│       │                                # Mordie's solution and the solution-screen flag (GH-126),
-│       │                                # whether the answer is proven shortest and R (GH-224),
-│       │                                # and how the player's game ended (GH-273)
-│       ├── SavedPlayerResult.kt       # Gave up or solved, and the move count (GH-273)
-│       └── SavedMove.kt               # One step of that solution; mirrors domain.mordie.SolutionMove (GH-126)
+│       └── SaveRules.kt               # The checks both formats share: arrangement, solution, ruled-out length (GH-237)
 ├── mordie/              # :shared:mordie (depends on kotlinx-coroutines-core)
 │   ├── domain/mordie/       # GH-83: the computer opponent - pure domain, no project imports (GH-369: package domain.mordie)
 │   │   ├── MoveMetricHeuristic.kt   # Admissible lower bound in the GH-62 move metric:

@@ -5,7 +5,7 @@ import domain.board_model.BoardImpl
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
-import storage.SavedBoard
+import domain.storage.SavedBoard
 import testing.FakeSaveRepository
 import testing.FakeViewModelUi
 import testing.RecordingAnalyticsService

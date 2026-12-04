@@ -6,11 +6,11 @@ import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import storage.SaveFileFormatException
-import storage.SavedBoard
-import storage.SavedMordie
-import storage.SavedMove
-import storage.SavedPlayerResult
+import domain.storage.SaveFileFormatException
+import domain.storage.SavedBoard
+import domain.storage.SavedMordie
+import domain.storage.SavedMove
+import domain.storage.SavedPlayerResult
 
 class BrowserSaveRepositoryTest {
 

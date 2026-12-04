@@ -1,6 +1,6 @@
 package viewmodel
 
-import analytics.AnalyticsService
+import infrastructure.analytics.contracts.AnalyticsService
 import domain.board_model.BoardModel
 import domain.board_model.Solvability
 import domain.mordie.Mordie
@@ -9,9 +9,9 @@ import domain.mordie.MordieLine
 import domain.mordie.SearchProgress
 import domain.mordie.SolutionMove
 import domain.mordie.SolutionSource
-import storage.SavedMordie
-import storage.SavedMove
-import storage.SavedPlayerResult
+import domain.storage.SavedMordie
+import domain.storage.SavedMove
+import domain.storage.SavedPlayerResult
 
 /** Mordie's part of [GameViewModelImpl] (GH-83): binds it to each game, tracks its analytics and
  *  words its line and ending. */

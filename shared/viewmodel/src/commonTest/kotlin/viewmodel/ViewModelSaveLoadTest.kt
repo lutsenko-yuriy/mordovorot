@@ -7,8 +7,8 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import kotlinx.coroutines.test.runTest
-import storage.SaveFileFormatException
-import storage.SaveFromNewerVersionException
+import domain.storage.SaveFileFormatException
+import domain.storage.SaveFromNewerVersionException
 import testing.FakeSaveRepository
 import testing.FakeViewModelUi
 import testing.RecordingAnalyticsService

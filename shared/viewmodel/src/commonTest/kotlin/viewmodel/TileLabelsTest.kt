@@ -6,7 +6,7 @@ import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import storage.SaveFileCodec
+import infrastructure.storage.SaveFileCodec
 
 class TileLabelsTest {
 

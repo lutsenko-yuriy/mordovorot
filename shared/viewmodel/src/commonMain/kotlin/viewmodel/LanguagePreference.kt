@@ -1,6 +1,6 @@
 package viewmodel
 
-import storage.PreferenceRepository
+import domain.storage.PreferenceRepository
 import texts.Language
 
 /** The player's chosen [Language] (GH-275), kept like [KeyboardLayoutPreference]: a failed read

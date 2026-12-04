@@ -1,11 +1,11 @@
 package viewmodel.usecase
 
-import analytics.AnalyticsService
+import infrastructure.analytics.contracts.AnalyticsService
 import domain.board_model.BoardModel
 import domain.board_model.Solvability
-import storage.SaveFileFormatException
-import storage.SaveFromNewerVersionException
-import storage.SaveRepository
+import domain.storage.SaveFileFormatException
+import domain.storage.SaveFromNewerVersionException
+import domain.storage.SaveRepository
 import texts.texts
 import viewmodel.AutosaveSlot
 import viewmodel.CurrentSaveName

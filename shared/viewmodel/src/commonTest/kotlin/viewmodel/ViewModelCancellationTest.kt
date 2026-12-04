@@ -6,7 +6,7 @@ import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.yield
 import kotlinx.coroutines.test.runTest
-import storage.SavedBoard
+import domain.storage.SavedBoard
 import testing.FakeBoardModel
 import testing.FakeSaveRepository
 import testing.RecordingAnalyticsService

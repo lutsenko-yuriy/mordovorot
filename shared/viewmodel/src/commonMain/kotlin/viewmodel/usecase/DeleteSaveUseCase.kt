@@ -1,7 +1,7 @@
 package viewmodel.usecase
 
-import analytics.AnalyticsService
-import storage.SaveRepository
+import infrastructure.analytics.contracts.AnalyticsService
+import domain.storage.SaveRepository
 import viewmodel.CurrentSaveName
 import viewmodel.DeleteResult
 import viewmodel.SaveCatalog

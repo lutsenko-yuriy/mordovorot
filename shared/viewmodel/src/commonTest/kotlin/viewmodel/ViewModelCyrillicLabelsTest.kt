@@ -99,8 +99,8 @@ class ViewModelCyrillicLabelsTest {
     @Test
     fun `every scheme survives a save through the codec`() {
         for (scheme in TileLabels.entries) {
-            val text = storage.SaveFileCodec.encode(3, IntArray(9) { it }, 0, null, scheme.wireName)
-            assertEquals(scheme.wireName, storage.SaveFileCodec.decode("t", text).labels, scheme.wireName)
+            val text = infrastructure.storage.SaveFileCodec.encode(3, IntArray(9) { it }, 0, null, scheme.wireName)
+            assertEquals(scheme.wireName, infrastructure.storage.SaveFileCodec.decode("t", text).labels, scheme.wireName)
         }
     }
 }

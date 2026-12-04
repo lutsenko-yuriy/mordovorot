@@ -1,6 +1,6 @@
 package testing
 
-import analytics.AnalyticsService
+import infrastructure.analytics.contracts.AnalyticsService
 
 /**
  * An [AnalyticsService] test double that records every `track` call instead of sending it

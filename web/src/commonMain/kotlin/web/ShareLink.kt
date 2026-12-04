@@ -3,8 +3,8 @@ package web
 import domain.board_model.BoardSize
 import domain.board_model.Solvability
 import kotlin.math.sqrt
-import storage.BoardLinkFormat
-import storage.BoardLinkFormatException
+import infrastructure.storage.BoardLinkFormat
+import infrastructure.storage.BoardLinkFormatException
 import viewmodel.SharedProgress
 import viewmodel.TileLabels
 

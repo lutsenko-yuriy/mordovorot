@@ -1,6 +1,6 @@
 package web.storage
 
-import storage.PreferenceRepository
+import domain.storage.PreferenceRepository
 
 /** The page's preferences (GH-139): one [store] entry per key under `mordovorot.pref.<key>`,
  *  apart from [BrowserSaveRepository]'s `mordovorot.save.*`. */

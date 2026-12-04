@@ -1,10 +1,10 @@
 package testing
 
-import analytics.AnalyticsService
+import infrastructure.analytics.contracts.AnalyticsService
 import domain.board_model.BoardModel
 import domain.mordie.Mordie
 import domain.mordie.MordieSearchFactory
-import storage.SaveRepository
+import domain.storage.SaveRepository
 import viewmodel.CurrentSaveName
 import viewmodel.GameShiftSources
 import viewmodel.GameViewModelImpl

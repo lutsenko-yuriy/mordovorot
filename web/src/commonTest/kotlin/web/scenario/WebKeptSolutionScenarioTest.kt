@@ -9,8 +9,8 @@ import kotlin.test.assertNull
 import domain.mordie.SearchProgress
 import domain.mordie.SolutionMove
 import domain.mordie.SolutionSource
-import storage.SavedMordie
-import storage.SavedMove
+import domain.storage.SavedMordie
+import domain.storage.SavedMove
 import viewmodel.GiveUpButton
 import web.Arrow
 

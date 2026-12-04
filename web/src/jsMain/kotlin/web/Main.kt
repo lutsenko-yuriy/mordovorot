@@ -1,6 +1,6 @@
 package web
 
-import analytics.NoopAnalyticsService
+import infrastructure.analytics.NoopAnalyticsService
 import kotlinx.browser.document
 import kotlinx.browser.window
 import kotlinx.coroutines.MainScope

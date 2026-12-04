@@ -5,7 +5,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
-import storage.SavedMordie
+import domain.storage.SavedMordie
 import texts.texts
 import viewmodel.GiveUpButton
 import web.Arrow

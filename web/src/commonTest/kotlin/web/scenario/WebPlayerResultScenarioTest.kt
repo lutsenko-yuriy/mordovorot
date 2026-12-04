@@ -9,8 +9,8 @@ import kotlin.test.assertTrue
 import domain.mordie.SearchProgress
 import domain.mordie.SolutionMove
 import domain.mordie.SolutionSource
-import storage.SavedMordie
-import storage.SavedMove
+import domain.storage.SavedMordie
+import domain.storage.SavedMove
 import web.Arrow
 
 /** GH-273 scenarios: Mordie's line on the solution screen opens with how the player's game ended.

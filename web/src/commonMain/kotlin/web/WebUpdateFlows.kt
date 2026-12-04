@@ -1,6 +1,6 @@
 package web
 
-import analytics.AnalyticsService
+import infrastructure.analytics.contracts.AnalyticsService
 import viewmodel.GameViewModel
 
 /** The New version available notice and Update (GH-262): version checks, the footer they change, and the

@@ -1,6 +1,6 @@
 package web
 
-import analytics.AnalyticsService
+import infrastructure.analytics.contracts.AnalyticsService
 import kotlinx.coroutines.CompletableDeferred
 
 /** The Install entry in the footer (GH-360): when it shows, its click, the browser's install prompt, the Safari steps dialog and the install

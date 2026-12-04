@@ -38,7 +38,7 @@ class ViewModelSizePromptTest {
     @Test
     fun `saves exist but restore is declined - the size prompt runs after and starts a new game at the chosen size`() = runTest {
         val board = FakeBoardModel()
-        val saves = FakeSaveRepository(mutableMapOf("foo" to storage.SavedBoard(4, IntArray(16) { it })))
+        val saves = FakeSaveRepository(mutableMapOf("foo" to domain.storage.SavedBoard(4, IntArray(16) { it })))
         val analytics = RecordingAnalyticsService()
         val viewModel = testViewModel(board, saves, analytics)
         val ui = FakeViewModelUi(confirmRestoreResponses = mutableListOf(false), chooseBoardSizeResponses = mutableListOf(5))
@@ -56,7 +56,7 @@ class ViewModelSizePromptTest {
     @Test
     fun `restore is accepted - the size prompt never runs, the restored save's size applies`() = runTest {
         val board = FakeBoardModel()
-        val saves = FakeSaveRepository(mutableMapOf("foo" to storage.SavedBoard(4, IntArray(16) { it })))
+        val saves = FakeSaveRepository(mutableMapOf("foo" to domain.storage.SavedBoard(4, IntArray(16) { it })))
         val analytics = RecordingAnalyticsService()
         val viewModel = testViewModel(board, saves, analytics)
         val ui = FakeViewModelUi(confirmRestoreResponses = mutableListOf(true))

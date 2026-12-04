@@ -5,7 +5,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import storage.PreferenceRepository
+import domain.storage.PreferenceRepository
 import web.storage.BrowserPreferenceRepository
 import web.storage.InMemoryKeyValueStore
 

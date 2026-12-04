@@ -6,8 +6,8 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlinx.coroutines.test.runTest
 import domain.mordie.Mordie
-import storage.SavedMordie
-import storage.SavedMove
+import domain.storage.SavedMordie
+import domain.storage.SavedMove
 import testing.FakeMordieSearchFactory
 import testing.FakePreferenceRepository
 import testing.FakeSaveRepository

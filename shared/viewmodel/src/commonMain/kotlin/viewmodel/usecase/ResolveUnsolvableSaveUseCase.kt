@@ -1,10 +1,10 @@
 package viewmodel.usecase
 
-import analytics.AnalyticsService
+import infrastructure.analytics.contracts.AnalyticsService
 import domain.board_model.BoardModel
 import domain.board_model.Solvability
-import storage.SaveRepository
-import storage.SavedBoard
+import domain.storage.SaveRepository
+import domain.storage.SavedBoard
 import texts.texts
 import viewmodel.CurrentSaveName
 import viewmodel.GameShiftSources
