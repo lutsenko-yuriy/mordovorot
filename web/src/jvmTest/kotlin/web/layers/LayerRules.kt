@@ -70,7 +70,7 @@ internal object LayerRules {
         val references = importsOf(text).map { "import" to it } + qualifiedReferences(text).map { "reference to" to it }
         for ((kind, target) in references) {
             val reason = forbidden(layer, target) ?: continue
-            problems += "${source.path}: ${layer.label} package $pkg has an $kind $target: $reason"
+            problems += "${source.path}: ${layer.label} package $pkg has ${if (kind == "import") "an" else "a"} $kind $target: $reason"
         }
         return problems
     }

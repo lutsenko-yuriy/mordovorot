@@ -26,7 +26,7 @@ class LayerBoundaryTest {
         val sources = mainSources()
         val main = sources.filter { Regex("/src/(commonMain|jsMain|jvmMain)/kotlin/").containsMatchIn(it.path) }
         assertTrue(main.size > 150, "found only ${main.size} main sources from ${repo.absoluteFile.normalize()}")
-        for (package_ in listOf("domain/board_model", "domain/storage", "infrastructure/storage", "application/viewmodel", "web/presentation", "web/infrastructure", "web/application", "texts")) {
+        for (package_ in listOf("domain/board_model", "domain/storage", "infrastructure/storage", "application/viewmodel", "web/presentation", "web/infrastructure", "web/application", "texts", "worker", "offline", "domain/mordie", "infrastructure/analytics", "infrastructure/mordie")) {
             assertTrue(main.any { "/kotlin/$package_/" in it.path }, "no main source under $package_")
         }
         assertEquals(emptyList(), LayerRules.violations(sources))

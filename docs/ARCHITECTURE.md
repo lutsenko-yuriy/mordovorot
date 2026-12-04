@@ -35,7 +35,7 @@ tests and the `:shared:testing` support module are outside the layers.
 ### The rules
 
 - **domain** imports domain and `kotlin.*` only.
-- **infrastructure** imports domain and infrastructure only (never application, presentation or `texts`).
+- **infrastructure** imports domain, infrastructure and outside libraries only (never application, presentation or `texts`).
 - **application** imports domain, infrastructure, `texts` and application; never presentation or the root.
 - **presentation** imports presentation, application, `texts` and domain, except `domain.storage` (the
   strict rule of habit-loop: the UI goes through an application service, never to a repository), and
