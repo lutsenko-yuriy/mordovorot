@@ -260,7 +260,7 @@ web/                     # :web - the browser client (GH-110): `jvm()` + `js { b
 │   │                      # GH-267: an optional `&l=<TileLabels.wireName>` part, read as LinkLabels (None, Unreadable or Scheme)
 │   │                      # GH-272: an optional `&p=<letter><moves>` part (SharedProgress), read as LinkProgress (None, Unreadable or Sent)
 │   ├── presentation/qr/              # GH-243 (WU1): a DOM-free QR encoder (byte mode, ECC M, versions 1-10: QrCode, ReedSolomon, QrTables, QrMasks) and its SVG path (QrSvg);
-│   │                      # imports only the standard library, a boundary test checks it (as web.a11y)
+│   │                      # imports only the standard library, a boundary test checks it (as web.presentation.a11y)
 │   ├── infrastructure/contracts/Clipboard.kt     # GH-243 (WU3): copy(text, done), which may be refused; DomClipboard (jsMain) tries the async API, then the old copy command on the selected link field
 │   ├── infrastructure/contracts/PageAddress.kt   # GH-243 (WU2): the address bar's base, fragment and clearFragment (DomPageAddress in jsMain; a fake in the harness)
 │   ├── presentation/WebShareFlows.kt # GH-243 (WU2): opening a link at startup and on hashchange, the Can't open and Open the shared board dialogs, and (GH-267) the Use the sender's labels prompt over the started board, and the labels toggle's flip; (WU3) the Share dialog and Copy link, and a Clipboard seam (DomClipboard in jsMain; a fake in the harness)
@@ -302,7 +302,7 @@ web/                     # :web - the browser client (GH-110): `jvm()` + `js { b
 │   │                    # rootFontPx: the root's size for it, null when the default already is
 │   ├── Host.kt          # hostOf(hostname): PUBLIC_SITE, LOCALHOST or OTHER - only the bucket is sent (GH-111)
 │   ├── presentation/Footer.kt        # footer(version, updateReady, install): the footer line as Text/Link parts, worded as the README's Credits (GH-111); with a new version, the notice and its UpdateLink part (GH-262); with an install entry, the credit flagged and the InstallLink part (GH-360)
-│   ├── presentation/a11y/            # GH-179: web.a11y, screen readers and focus (also in jsMain below). web
+│   ├── presentation/a11y/            # GH-179: web.presentation.a11y, screen readers and focus (also in jsMain below). web
 │   │   │                # depends on it, not it on web: it imports only the standard library, the DOM
 │   │   │                # and a few :shared:viewmodel and :shared:texts types, pinned by A11yBoundaryTest (GH-201). The
 │   │   │                # game's ARIA moving in is GH-201's next step; a Gradle module is future work
@@ -459,7 +459,7 @@ web/                     # :web - the browser client (GH-110): `jvm()` + `js { b
 ├── src/jvmTest/kotlin/web/UpdateNoticeStylesTest.kt # GH-262: the footer's Update looks like a link and keeps a keyboard ring
 ├── src/commonTest/kotlin/web/HostTest.kt # GH-111: hostOf's buckets
 ├── src/commonTest/kotlin/web/LayoutTest.kt, SlidesTest.kt, MessageFeedTest.kt, LabelWaveTest.kt, LabelMotionTest.kt (GH-342)
-├── src/commonTest/kotlin/web/presentation/a11y/      # AnnouncementsTest (GH-179); DialogFocusTest, PageFocusTest are in web/ (GH-201)
+├── src/commonTest/kotlin/web/presentation/a11y/      # AnnouncementsTest (GH-179); DialogFocusTest, PageFocusTest are in web/presentation/ (GH-201)
 ├── src/commonTest/kotlin/web/infrastructure/browser/TextScaleTest.kt # GH-168: textScaleOf's ratios, floor and bad readings;
 │                                       # when rootFontPx leaves the default alone
 ├── src/commonTest/kotlin/web/presentation/drag/     # LineDragTest, WrapPositionsTest
@@ -476,7 +476,7 @@ web/                     # :web - the browser client (GH-110): `jvm()` + `js { b
 │                                       # the `text-scale` meta (GH-168)
 ├── src/jvmTest/kotlin/web/presentation/a11y/AnnouncerStylesTest.kt # GH-166: .visually-hidden clips, never hides from
 │                                       # screen readers (no display: none or visibility: hidden)
-├── src/jvmTest/kotlin/web/presentation/a11y/A11yBoundaryTest.kt # GH-201: nothing in web.a11y imports another package of web
+├── src/jvmTest/kotlin/web/presentation/a11y/A11yBoundaryTest.kt # GH-201: nothing in web.presentation.a11y imports another package of web
 ├── src/jvmTest/kotlin/web/presentation/a11y/KeyboardFocusStylesTest.kt # GH-163: the focus ring waits for the first key
 ├── src/jvmTest/kotlin/web/BuildInfoTest.kt, CreditsTest.kt # GH-111: the stamped version is the
 │                                       # build's; the footer's credit matches the README's
@@ -499,7 +499,7 @@ and `web` use KMP's source sets (`src/commonMain/kotlin`, `src/commonTest/kotlin
 ## Layers
 
 Classic MVVM. `board_model` is an interface + one implementation; the `view` is the browser's
-`web.WebGame` (no interface: it is the only client).
+`web.presentation.WebGame` (no interface: it is the only client).
 `viewmodel` (GH-42) is the shared `GameViewModel` interface + one `GameViewModelImpl`
 (`:shared:viewmodel`, GH-41),
 holding no reference to any `View` — it communicates with whichever `View` is driving it
@@ -608,7 +608,7 @@ calls the synchronous `giveUp()`. `screen_solution` is tracked here rather than 
 since all four ways onto the screen are shared flows.
 
 ### view
-UI only: `web.WebGame` drives the page, renders the board and
+UI only: `web.presentation.WebGame` drives the page, renders the board and
 calls into `GameViewModel`. Should not manipulate `board_model` directly. The terminal client
 (GH-3, GH-18) and the line-based console mode (GH-79) are gone (GH-228).
 

@@ -5,15 +5,15 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-/** GH-201: `web` depends on `web.a11y`, never the other way, and sets ARIA only through it, until a Gradle module enforces it. */
+/** GH-201: `web` depends on `web.presentation.a11y`, never the other way, and sets ARIA only through it, until a Gradle module enforces it. */
 class A11yBoundaryTest {
     private val a11yFiles = listOf("commonMain", "jsMain").flatMap { source ->
         File("src/$source/kotlin/web/presentation/a11y").walkTopDown().filter { it.extension == "kt" }.toList()
     }
 
     @Test
-    fun `web a11y imports no other package of web`() {
-        assertTrue(a11yFiles.isNotEmpty(), "no web.a11y sources found from ${File(".").absolutePath}")
+    fun `web presentation a11y imports no other package of web`() {
+        assertTrue(a11yFiles.isNotEmpty(), "no web.presentation.a11y sources found from ${File(".").absolutePath}")
         val imports = a11yFiles.flatMap { file ->
             file.readLines().filter { it.startsWith("import web.") && !it.startsWith("import web.presentation.a11y.") }.map { "${file.name}: $it" }
         }
@@ -21,7 +21,7 @@ class A11yBoundaryTest {
     }
 
     @Test
-    fun `ARIA is set only in web a11y`() {
+    fun `ARIA is set only in web presentation a11y`() {
         val outside = listOf("commonMain", "jsMain").flatMap { source ->
             File("src/$source/kotlin/web").walkTopDown()
                 .filter { it.extension == "kt" && it !in a11yFiles }
