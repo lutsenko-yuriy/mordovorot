@@ -100,4 +100,36 @@ class WebSpeedrunAnalyticsScenarioTest {
         assertEquals(listOf(mapOf<String, Any>("size" to 5, "trigger" to "speedrun_toggle", "speedrun" to true)), page.ownProps("new_game_size_selected"))
         assertEquals(listOf(mapOf<String, Any>("enabled" to true, "trigger" to "toggle")), page.ownProps("speedrun_mode_changed"))
     }
+
+    // GH-381: the hidden start.
+
+    @Test
+    fun aHiddenRunSendsItsVariant() = webTest {
+        // TODO: 1. Switch to `Hidden`: the dialog, mode and size events are sent.
+        // TODO: 2. Reveal the board: `speedrun_started` is sent.
+        // TODO: 3. Solve it: `board_solved` is sent.
+        // TODO: 4. The `screen_speedrun_stats_dialog` view is sent.
+    }
+
+    @Test
+    fun aVariantSwitchSendsTheDroppedRun() = webTest {
+        // TODO: 1. Reveal a hidden run.
+        // TODO: 2. Switch to `Speedrun`.
+        // TODO: 3. `speedrun_abandoned` is sent.
+        // TODO: 4. `speedrun_mode_changed` is sent.
+    }
+
+    @Test
+    fun cancellingAnExplanationNamesTheVariant() = webTest {
+        // TODO: 1. Pick `Hidden`.
+        // TODO: 2. Press `Cancel`.
+        // TODO: 3. `dialog_cancelled` is sent.
+    }
+
+    @Test
+    fun aRememberedHiddenStartIsReportedAtLaunch() = webTest {
+        // TODO: 1. Switch to `Hidden`.
+        // TODO: 2. Reload.
+        // TODO: 3. `app_launched` is sent with the variant.
+    }
 }
