@@ -46,7 +46,7 @@ fun buildGameViewModel(
     val catalog = SaveCatalog(saves)
     val newGame = NewGameUseCase(board, mordieHooks, analytics, currentSaveName, gameShiftSources, unsavedProgress, solution, tileLabels, gameStart, speedrunUseCase)
     val saveGame = SaveGameUseCase(board, saves, mordieHooks, analytics, ui, currentSaveName, unsavedProgress, tileLabels)
-    val autosave = AutosaveUseCase(board, saves, mordieHooks, analytics, unsavedProgress, tileLabels, solution, speedrunUseCase)
+    val autosave = AutosaveUseCase(board, saves, mordieHooks, analytics, unsavedProgress, tileLabels, solution, speedrunUseCase, currentSaveName)
     val resolveUnsolvable = ResolveUnsolvableSaveUseCase(
         board, saves, mordieHooks, analytics, ui, newGame, currentSaveName, gameShiftSources, unsavedProgress, solution, tileLabels, gameStart,
     )
