@@ -7,9 +7,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import texts.texts
 import application.viewmodel.GameViewModel
-import application.viewmodel.GiveUpButton
 import application.viewmodel.PointerShift
-import application.viewmodel.RestartButton
 import application.viewmodel.SessionKeyboardLayout
 import application.viewmodel.TileLabels
 import application.viewmodel.UnsolvableSaveChoice
@@ -59,6 +57,7 @@ class WebGame internal constructor(
     internal val restart = WebRestartFlows(this, viewModel, analytics, modal)
     internal val tutorial = WebTutorial(this, viewModel, analytics, modal, tutorialSeen, scope, computer, tutorialOn)
     internal val keys = WebKeyPlay(this, viewModel, pressedWith, computer)
+    private val frames = WebFrames(this, viewModel, computer)
     private val requests = WebRequestRouter(this)
     private val dragging = WebDragFlows(this, viewModel)
     internal val moves = WebMoves(scope, renderer)
@@ -240,11 +239,14 @@ class WebGame internal constructor(
 
     /** 0 (GH-171): as the Read board button. */
     internal fun readBoard() {
-        saying = frame(null, null).boardWords
+        saying = frame().boardWords
         render()
     }
 
     internal fun scrollSteps(lines: Int) = renderer.scrollSteps(lines)
+
+    private fun frame(slide: LineOffset? = null, focus: Focus? = null) =
+        frames.of(slide, focus, modal.shown, dragging.offset, opening)
 
     internal fun render(slide: LineOffset? = null, focus: Focus? = null) {
         val shown = frame(slide, focus)
@@ -256,50 +258,5 @@ class WebGame internal constructor(
             // The frame that first shows another board still arrives only: the labels have nothing to leave. Later ones wave as at any time.
             if (firstBoard == null) firstBoard = board else if (board != firstBoard) opening = false
         }
-    }
-
-    private fun frame(slide: LineOffset?, focus: Focus?): WebState {
-        val solved = viewModel.isSolved()
-        val guidance = tutorial.guidance(keys.shownSelection(), controls.layout)
-        return WebState(
-            language = viewModel.language(),
-            side = viewModel.squareSide(),
-            tiles = viewModel.boardState().map { it + 1 },
-            moves = viewModel.moveCount(),
-            mordie = when {
-                tutorial.holdsEnding -> null
-                solved -> viewModel.mordieEnding() ?: SOLVED_TITLE
-                else -> viewModel.mordieLine()
-            },
-            solved = solved,
-            status = status,
-            dialog = modal.shown,
-            drag = dragging.offset,
-            giveUp = if (guidance == null) viewModel.giveUpButton() else GiveUpButton.HIDDEN,
-            restart = if (guidance == null) viewModel.restartButton() else RestartButton.HIDDEN,
-            solution = viewModel.solution(),
-            slide = slide,
-            // The Labels dialog's marked scheme, or a share link's labels, previewed until OK or Yes keeps them or Cancel or No drops them.
-            labels = (modal.shown as? WebDialog.Labels)?.selected ?: (modal.shown as? WebDialog.SharedLabels)?.labels ?: viewModel.tileLabels(),
-            focus = focus,
-            announcement = saying,
-            computer = computer,
-            selection = keys.shownSelection(),
-            selectionShown = keys.outlined(),
-            hints = when {
-                !computer -> null
-                viewModel.solution() != null -> KeyHints.SOLUTION
-                else -> KeyHints.board(controls.layout)
-            },
-            footer = install.footer,
-            guidance = guidance,
-            tutorialButton = tutorial.offered,
-            alphabetHint = alphabetHint.button(),
-            opening = opening,
-        )
-    }
-
-    private companion object {
-        val SOLVED_TITLE: String get() = texts().page.solved
     }
 }
