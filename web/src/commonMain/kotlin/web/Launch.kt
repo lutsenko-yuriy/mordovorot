@@ -20,6 +20,7 @@ import application.viewmodel.SessionTileLabels
 import application.viewmodel.TileLabelsPreference
 import application.viewmodel.SolutionScreen
 import application.viewmodel.Speedrun
+import application.viewmodel.SpeedrunVariant
 import application.viewmodel.UiRequestChannel
 import application.viewmodel.UnsavedProgress
 import application.viewmodel.buildGameViewModel
@@ -73,7 +74,8 @@ fun startWebGame(
     val tileLabels = SessionTileLabels(TileLabelsPreference(preferences))
     val language = SessionLanguage(LanguagePreference(preferences), browserLanguages, enabled = languages)
     val speedrunPreference = SpeedrunPreference(preferences)
-    val mode = Speedrun(on = speedrun && speedrunPreference.on(), countsCursorSteps = !touch)
+    val remembered = speedrunPreference.variant().takeIf { speedrun }
+    val mode = Speedrun(on = remembered != null, countsCursorSteps = !touch, variant = remembered ?: SpeedrunVariant.STANDARD)
     trackAppLaunched(platform, layout, appVersion, host, tileLabels.effectivePreference.wireName, language.current.code, if (install.standalone) "standalone" else "browser", mode.on)
     val pressed = InputMethodAnalyticsService(platform) { pressedWith.inputMethod }
     val viewModel = buildGameViewModel(

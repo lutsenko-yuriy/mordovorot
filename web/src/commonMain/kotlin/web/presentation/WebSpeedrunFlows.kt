@@ -77,7 +77,7 @@ internal class WebSpeedrunFlows(
         }
         // The name the game has now, a save just made included.
         keep(kept, viewModel.currentSaveName())
-        preference.rememberOn(true)
+        preference.rememberVariant(SpeedrunVariant.STANDARD)
         viewModel.switchSpeedrun(SpeedrunVariant.STANDARD, "mode_picker")
         newGame(size, "speedrun_toggle")
         game.gliding = Glide.SPEEDRUN_ON
@@ -122,7 +122,7 @@ internal class WebSpeedrunFlows(
 
     private fun leave(trigger: String) {
         viewModel.switchSpeedrun(null, trigger)
-        preference.rememberOn(false)
+        preference.rememberVariant(null)
     }
 
     private fun keep(name: String?, saveName: String?) {
