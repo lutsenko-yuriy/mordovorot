@@ -1,0 +1,188 @@
+/* GH-380: Speedrun mode: the switch in the page's top left corner, outside .app like the language picker, the time beside Moves, the bigger
+   board and the stats. */
+
+.speedrun-corner {
+    position: absolute;
+    top: 6px;
+    left: 8px;
+    z-index: 1;
+    font-size: 0.8rem;
+    line-height: 1;
+}
+
+.speedrun-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.7em 0.8em;
+    font-size: inherit;
+    background: var(--frame);
+    color: var(--ink);
+}
+
+.speedrun-toggle:hover:not(:disabled) {
+    background: var(--frame);
+}
+
+.speedrun-toggle:focus-visible {
+    outline: 3px solid var(--warning);
+    outline-offset: 2px;
+}
+
+.speedrun-toggle .switch {
+    position: relative;
+    flex: none;
+    width: 2.1em;
+    height: 1.15em;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 2px var(--muted);
+}
+
+.speedrun-toggle .knob {
+    position: absolute;
+    top: 0.2em;
+    left: 0.2em;
+    width: 0.75em;
+    height: 0.75em;
+    border-radius: 50%;
+    background: var(--muted);
+    transition: transform 0.15s;
+}
+
+.speedrun-toggle[aria-checked="true"] .switch {
+    background: var(--button);
+    box-shadow: none;
+}
+
+.speedrun-toggle[aria-checked="true"] .knob {
+    background: var(--button-ink);
+    transform: translateX(0.95em);
+}
+
+.speedrun-toggle .stopwatch {
+    display: none;
+    width: 1.15em;
+    height: 1.15em;
+}
+
+.speedrun-toggle .stopwatch svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Too narrow for the text size (320px at 200%) to hold the word beside `EN ▾`: em here is the browser's own text size. */
+@media (max-width: 11.5em) {
+    .speedrun-toggle .name {
+        display: none;
+    }
+
+    .speedrun-toggle .stopwatch {
+        display: block;
+    }
+}
+
+/* Where the switch would cover Moves or the board, a row above the game is kept for it. Large windows have the room anyway. */
+@media (orientation: portrait) and (max-width: 40em), (orientation: portrait) and (max-height: 60em),
+    (orientation: landscape) and (max-width: 70em), (orientation: landscape) and (max-height: 45em) {
+    body.speedrun-offered .app {
+        --pad-top: calc(2.05rem + 10px);
+        padding-top: var(--pad-top);
+    }
+}
+
+/* A speedrun: no Mordie, a slimmer panel and larger tiles in the room that frees. */
+.app.speedrun {
+    --tile-max: 120px;
+}
+
+.app.speedrun .mordie {
+    display: none;
+}
+
+@media (orientation: landscape) {
+    .app.speedrun {
+        --panel-max: 22rem;
+    }
+}
+
+/* A computer's wide window stacks it as a tall one does: Moves, the board with its key hints, the buttons. The board's row takes the height the
+   rest leaves, and the tiles fit it, down to 16px, past which the page scrolls. Browsers without size queries keep the side panel. */
+@supports (container-type: size) {
+    @media (orientation: landscape) {
+        .app.speedrun.computer {
+            grid-template-areas: "moves" "board" "toolbar" "status";
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-rows: auto minmax(calc(var(--board-min) + var(--hints)), 1fr) auto auto;
+            justify-items: center;
+            align-content: stretch;
+            row-gap: 10px;
+        }
+
+        .app.speedrun.computer .panel {
+            display: contents;
+        }
+
+        .app.speedrun.computer .toolbar {
+            justify-content: center;
+        }
+
+        .app.speedrun.computer .stage {
+            container-type: size;
+            justify-self: stretch;
+            align-self: stretch;
+            display: grid;
+            place-items: center;
+            align-content: center;
+            --tile: clamp(16px, min(100cqw, 100cqh - var(--hints)) / (var(--side) * 1.1 + var(--band)), var(--tile-max));
+            --gap: calc(var(--tile) * 0.1);
+            --pitch: calc(var(--tile) + var(--gap));
+            --arrow: calc(var(--tile) * 0.7);
+        }
+    }
+}
+
+.moves .timer {
+    display: inline-block;
+    margin-left: 0.6em;
+    font-variant-numeric: tabular-nums;
+}
+
+.dialog .stats {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.dialog .stat {
+    display: flex;
+    justify-content: space-between;
+    gap: 1em;
+}
+
+.dialog .stat-name {
+    color: var(--muted);
+}
+
+.dialog .stat-value {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Very short wide phones: the panel has no height to spare and nothing of the switch's above it, so it keeps its place. 35.5em is 568px at the
+   standard text size; larger text widens the switch into the panel's column, so there it stays below. */
+@media (orientation: landscape) and (max-height: 340px) and (min-width: 35.5em) {
+    body.speedrun-offered .app .panel {
+        margin-top: calc(var(--pad-y) - var(--pad-top, var(--pad-y)));
+    }
+}
+
+/* Stacked, Moves is centred, clear of the switch and the picker, so it shares their row and the board gets the height. Not where the text is
+   so large for the width that it would run into them. */
+@supports (container-type: size) {
+    @media (orientation: landscape) and (min-width: 30em) {
+        body .app.speedrun.computer {
+            padding-block: 8px 12px;
+        }
+    }
+}

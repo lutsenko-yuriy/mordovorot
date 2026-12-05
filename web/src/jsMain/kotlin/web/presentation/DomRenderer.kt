@@ -6,7 +6,6 @@ import kotlinx.dom.clear
 import org.w3c.dom.Element
 import org.w3c.dom.HTMLElement
 import texts.texts
-import application.viewmodel.RestartButton
 import web.presentation.a11y.DomAnnouncer
 import web.presentation.a11y.applyFocus
 import web.presentation.a11y.focusKey
@@ -17,7 +16,13 @@ import web.presentation.drag.LineOffset
 
 /** Draws each [WebState] into [root] and turns its clicks into [game] intents, the board's and drags to [DomBoard] (GH-110).
  *  Plain DOM, rebuilt every frame, but for a computer's board where [WebState.keepsBoardFrom] says so (GH-171), with the look in the sheets `index.html` links. */
-class DomRenderer(private val root: HTMLElement, private val announcer: DomAnnouncer?, pickerHost: HTMLElement? = null) : WebRenderer {
+class DomRenderer(
+    private val root: HTMLElement,
+    private val announcer: DomAnnouncer?,
+    pickerHost: HTMLElement? = null,
+    speedrunHost: HTMLElement? = null,
+    clock: () -> Long,
+) : WebRenderer {
 
     /** Set once the game is built; only the page's events read it, and none can come before then. */
     lateinit var game: WebGame
@@ -34,6 +39,11 @@ class DomRenderer(private val root: HTMLElement, private val announcer: DomAnnou
 
     /** The language picker (GH-275), kept across frames like the footer. */
     private val picker = pickerHost?.let { DomLanguagePicker(it) { language, control, byPointer -> game.language.onLanguage(language, control, byPointer) } }
+
+    /** The Speedrun switch (GH-380), kept across frames as the picker is. */
+    private val speedrunToggle = speedrunHost?.let { DomSpeedrunToggle(it) { byPointer -> game.speedrun.onToggle(byPointer) } }
+
+    private val timer = DomSpeedrunTimer(clock)
 
     /** The line easing into place, redrawn every animation frame until it gets there. */
     private var slide: Slide? = null
@@ -82,6 +92,8 @@ class DomRenderer(private val root: HTMLElement, private val announcer: DomAnnou
             document.title = texts().page.title
             picker?.show(state.language, texts().page.language)
         }
+        // After a change of language, so its word is the new one.
+        speedrunToggle?.show(state.speedrunToggle, texts().page.speedrunToggle)
         if (feed.moving(now)) schedule()
         if (before != null && state.keepsBoardFrom(before)) {
             redrawAroundBoard(state, now)
@@ -104,11 +116,12 @@ class DomRenderer(private val root: HTMLElement, private val announcer: DomAnnou
         root.classList.toggle("dragging", state.drag != null)
         root.classList.toggle("solution", state.solution != null)
         root.classList.toggle("computer", state.computer)
+        root.classList.toggle("speedrun", state.speedrun != null)
         root.append(
             // The box the tall layout sizes the tiles from (GH-147).
             element("div", "stage").apply {
                 if (state.boardWords != null) append(readBoardButton({ shown?.boardWords }, dialog != null, announcer, Focus.ReadBoard))
-                append(board.draw(state, justSolved = state.solved && before?.solved == false, state.drag ?: slideOffset()))
+                append(board.draw(state, justSolved = state.justSolved(before), state.drag ?: slideOffset()))
                 state.hints?.let { append(keyHints(it)) }
             },
             *listOfNotNull(state.solution?.let { stepList(it) }).toTypedArray(),
@@ -141,31 +154,14 @@ class DomRenderer(private val root: HTMLElement, private val announcer: DomAnnou
     private fun panel(state: WebState) = element("div", "panel").apply {
         val dialogOpen = state.dialog != null
         append(
-            text("moves", if (state.movesShown) texts().page.movesCounter(state.moves) else "").also { moves = it },
+            text("moves", if (state.movesShown) texts().page.movesCounter(state.moves) else "").apply {
+                timer.draw(state.speedrun)?.let { append(" ", it) }
+            }.also { moves = it },
             element("div", "mordie").apply { append(element("div", "line")) }.also { mordie = it },
             *listOfNotNull(state.solution?.let { replayButtons(it, { game }, dialogOpen) }, giveUpRow(state, { game }, dialogOpen)).toTypedArray(),
-            state.guidance?.let { guidancePanel(it, state) { game }.also { panel -> toolbar = panel } } ?: element("div", "toolbar").also { toolbar = it }.apply {
-                append(
-                    toolbarButton(texts().page.toolbarNew, ToolbarButton.NEW, Focus.NewButton, state) { game.onNew() },
-                    *listOfNotNull(restartButton(state)).toTypedArray(),
-                    toolbarButton(texts().page.toolbarSave, ToolbarButton.SAVE, Focus.SaveButton, state) { game.onSave() },
-                    toolbarButton(texts().page.toolbarLoad, ToolbarButton.LOAD, Focus.LoadButton, state) { game.onLoad() },
-                    toolbarButton(texts().page.toolbarLabels, ToolbarButton.LABELS, Focus.LabelsButton, state) { game.labels.open() },
-                    toolbarButton(texts().page.toolbarShare, ToolbarButton.SHARE, Focus.ShareButton, state) { game.share.open() },
-                )
-                // A row of its own under the five (GH-171).
-                if (state.computer) append(element("div", "controls-row").apply {
-                    append(toolbarButton(texts().page.toolbarControls, ToolbarButton.CONTROLS, Focus.ControlsButton, state) { game.controls.open() })
-                })
-            },
+            state.guidance?.let { guidancePanel(it, state) { game }.also { panel -> toolbar = panel } } ?: toolbarRow(state) { game }.also { toolbar = it },
             text("status", state.status ?: ""),
         )
-    }
-
-    /** `[ Restart R ]` after `[ New ]` (GH-349), dimmed until a shift and disabled while a dialog is open; none when hidden. */
-    private fun restartButton(state: WebState) = state.restart.takeIf { it != RestartButton.HIDDEN }?.let { shownAs ->
-        button(texts().page.toolbarRestart) { game.restart.onRestart("button") }.focusKey(Focus.RestartButton).withKey(state.restartKey)
-            .also { it.disabled = state.dialog != null || shownAs == RestartButton.DIMMED }
     }
 
     /** The focused control's key before a redraw. While a dialog shows, focus on no keyed control means it
@@ -188,9 +184,6 @@ class DomRenderer(private val root: HTMLElement, private val announcer: DomAnnou
         val step = steps.querySelector(".step") as? HTMLElement ?: return
         steps.scrollTop += lines * step.offsetHeight
     }
-
-    private fun toolbarButton(label: String, key: ToolbarButton, focus: Focus, state: WebState, onClick: () -> Unit) =
-        button(label, onClick = onClick).focusKey(focus).withDigit(state.digitOf(key)).also { it.disabled = state.dialog != null }
 
     /** Scrolls [steps] just enough to show [step]. Unlike `scrollIntoView`, never the page, so
      *  the buttons under the pointer stay put. */

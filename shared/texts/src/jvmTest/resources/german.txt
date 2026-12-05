@@ -354,6 +354,7 @@ page.replayNext = Weiter ▶
 page.replayPrev = ◀ Zurück
 page.replayRestart = ↻ Neustart
 page.solved = Glückwunsch ✓
+page.speedrunToggle = Speedrun
 page.stepColumn = Spalte
 page.stepRow = Zeile
 page.title = Mordovorot

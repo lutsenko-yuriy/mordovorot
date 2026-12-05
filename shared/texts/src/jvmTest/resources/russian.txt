@@ -354,6 +354,7 @@ page.replayNext = Далее ▶
 page.replayPrev = ◀ Назад
 page.replayRestart = ↻ Заново
 page.solved = Поздравляю ✓
+page.speedrunToggle = Спидран
 page.stepColumn = Столбец
 page.stepRow = Строка
 page.title = Мордоворот

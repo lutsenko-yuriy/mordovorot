@@ -800,11 +800,13 @@ Puts the current game back to its starting arrangement, with the same size and t
 - **Analytics:** `screen_restart_save_dialog`, `game_restarted`, `dialog_cancelled` (`restart_save`), `screen_save_dialog.opened_from = restart`, `board_solved.restart_count` (`docs/ANALYTICS_EVENTS.md`).
 
 ### Feature 16 — Speedrun mode (GH-380)
-A timed way to play in the browser. The page keeps it switched off until its toggle is drawn; these are the rules.
+A timed way to play in the browser, with a bigger board and nothing to distract.
 
-- **The toggle** shows once the tutorial is done or skipped, and not while it runs, a replay included. The choice is remembered between visits.
+- **The toggle** is a `Speedrun` switch (`Спидран` in Russian) in the page's top left corner, first in tab order. It shows once the tutorial is done or skipped, and not while it runs, a replay included. The choice is remembered between visits. Where it would cover Moves or the board (phones and small windows), a row above the game is kept for it, so the board is a little smaller on short screens; large windows don't change. Where the screen is too narrow for the text size, it shows a stopwatch and the switch without the word, which stays its name. It is out of reach under a dialog.
+- **Focus** after a click switches the mode off goes to the board on a computer; after a key press it stays on the toggle. Cancel and Escape in the explanation return to it. After Start speedrun's size the board has it on a computer.
 - **Switching on** opens `Speedrun mode`, an explanation with `[ Cancel ] [ Start speedrun ]`, every time. Start speedrun keeps the normal game, then opens the size picker; a size switches the mode on. A Cancel anywhere leaves the mode off and the game as it was.
 - **Keeping the game:** the current save or the autosave slot is used where one already holds the game as it is, otherwise the autosave slot is written. An untouched, solved or given-up board is not kept. If the write fails, `Save your game first?` offers `[ Cancel ] [ Don't save ] [ Save ]`; a cancelled or failed save is Cancel.
+- **The screen:** `Moves` with the time beside it (`mm:ss`, running from the first input), the board, and the three buttons. The board is drawn larger where Mordie and the dropped buttons free room (tiles up to 120px instead of 84px). On a computer's wide window it is stacked: Moves and the time on the switch's row, the board with its key hints, then the buttons, which on a short window leaves the board smaller than the normal game's.
 - **In the mode** Mordie sits out, nothing is saved or autosaved, and the page never asks before leaving.
 - **Switching off** asks nothing and drops an unfinished run. The kept game comes back with its moves and its save name, a reload in between included, saying `Back to your game.` With none kept, a fresh game of the same size starts. A kept save that is gone or can't be read says `Couldn't bring your game back.` and starts a fresh game too.
 - **A launch in the mode** opens the size picker, with no restore offer.

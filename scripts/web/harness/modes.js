@@ -7,7 +7,12 @@
 const modeFragment = mode => ({ "shared-labels": "#b=TBEQERBJAA&l=pairs", "shared-progress": "#b=TBEQERBJAA&p=n12" })[mode] ?? "";
 
 /** Gets the page to the screen [mode] names: the solution screen, a dialog, or neither. */
-async function setUpMode(win, mode, step) {
+async function setUpMode(win, mode, step, board) {
+    // GH-380: a speedrun on a board of the case's size; speedrun-solved solves it too, so its stats are open (3x3 only).
+    if (mode.startsWith("speedrun")) {
+        await startSpeedrun(win, board);
+        if (mode === "speedrun-solved") await solve3x3(win);
+    }
     if (mode === "tutorial") {
         // GH-288: plays the shifts the steps before [step] ask: row 1 left, column 2 up, row 3 right twice, column 4 down.
         const asked = ["arrow-left-0", "arrow-up-1", "arrow-right-2", "arrow-right-2", "arrow-down-3"];
@@ -45,6 +50,50 @@ async function setUpMode(win, mode, step) {
         await settled(win);
         clickText(win.document, "Share");
         await waitFor(() => win.document.querySelector(".dialog"), 2000);
+        await settled(win);
+    }
+}
+
+/** GH-380: flips the Speedrun switch on, starts the speedrun and picks a [board]x[board] one. */
+async function startSpeedrun(win, board) {
+    const press = async key => {
+        (await waitFor(() => win.document.querySelector(`[data-focus="${key}"]`), 2000))?.click();
+        await settled(win);
+    };
+    await press("speedrun");
+    await press("dialog-ok");
+    await press(`size-${board}`);
+}
+
+/** GH-380: shifts a 3x3 board of numbers to solved by the shortest way, found breadth first. */
+async function solve3x3(win) {
+    const cells = Array(9);
+    for (const tile of win.document.querySelectorAll(".tiles .tile")) {
+        // Where it sits and, from where it belongs, which tile it is, whatever its label says.
+        const at = name => Number(tile.style.getPropertyValue(name));
+        const x = at("--x"), y = at("--y");
+        if (x >= 0 && x < 3 && y >= 0 && y < 3) cells[y * 3 + x] = at("--row") * 3 + at("--col") + 1;
+    }
+    // Where each cell's tile comes from, by the arrow's focus key.
+    const moves = [];
+    for (let line = 0; line < 3; line++) {
+        for (const [dir, step] of [["left", 1], ["right", 2], ["up", 1], ["down", 2]]) {
+            const from = [...Array(9).keys()], column = dir === "up" || dir === "down";
+            for (let i = 0; i < 3; i++) from[column ? i * 3 + line : line * 3 + i] = column ? ((i + step) % 3) * 3 + line : line * 3 + (i + step) % 3;
+            moves.push([`arrow-${dir}-${line}`, from]);
+        }
+    }
+    const start = cells.join(""), came = new Map([[start, null]]), queue = [start];
+    for (let head = 0; head < queue.length && !came.has("123456789"); head++) {
+        for (const [key, from] of moves) {
+            const next = from.map(i => queue[head][i]).join("");
+            if (!came.has(next)) came.set(next, [queue[head], key]), queue.push(next);
+        }
+    }
+    const path = [];
+    for (let at = "123456789"; came.get(at); at = came.get(at)[0]) path.unshift(came.get(at)[1]);
+    for (const key of path) {
+        win.document.querySelector(`[data-focus="${key}"]`)?.click();
         await settled(win);
     }
 }

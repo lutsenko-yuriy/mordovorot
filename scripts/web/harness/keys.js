@@ -35,6 +35,12 @@ function play(win, step) {
         return "-";
     }
     if (step.startsWith("wait:")) return "-"; // runKeys waits
+    // GH-380: a click with a mouse's `detail`, which the Speedrun switch tells from a key's.
+    if (step.startsWith("mouse:")) {
+        const b = [...doc.querySelectorAll("button")].find(b => heardText(b) === step.slice(6));
+        b?.dispatchEvent(new win.MouseEvent("click", { bubbles: true, detail: 1 }));
+        return "-";
+    }
     // GH-360: fire:appinstalled is the browser saying the game was installed, whoever did it.
     if (step === "fire:appinstalled") {
         win.dispatchEvent(new win.Event("appinstalled"));

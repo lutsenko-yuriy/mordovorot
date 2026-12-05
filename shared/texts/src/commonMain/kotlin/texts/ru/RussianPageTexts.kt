@@ -20,6 +20,7 @@ object RussianPageTexts : PageTexts {
     override val tutorialControls = "Управление"
     override val tutorialLabels = "Метки"
     override val tutorialSkip = "Пропустить"
+    override val speedrunToggle = "Спидран"
     override val replayPrev = "◀ Назад"
     override val replayNext = "Далее ▶"
     override val replayRestart = "↻ Заново"

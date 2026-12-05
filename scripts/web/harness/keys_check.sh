@@ -122,6 +122,19 @@ queries=(
   "report=keys&install=prompt&keys=click:Labels,Tab,Escape"
   # GH-360: Enter on the entry fires the prompt; focus is on the board after, and Tab goes on from there.
   "report=keys&install=prompt&keys=focus:install,Enter,Tab"
+  # GH-380: the Speedrun switch stands before the game. Its explanation opens on Start speedrun, and Escape returns to the switch.
+  "report=keys&keys=click:Speedrun,Escape"
+  # GH-380: from the keyboard, Start speedrun and a size leave focus on the board, where a select key works.
+  "report=keys&keys=focus:speedrun,Enter,Enter,focus:size-3,Enter,d,S-Tab"
+  # GH-380: a mouse click that switches the mode off gives the board focus, so its keys work; Space on the switch keeps focus there, to be pressed again.
+  "report=keys&boards=3&mode=speedrun&keys=mouse:Speedrun,d"
+  "report=keys&boards=3&mode=speedrun&keys=focus:speedrun,Space,Space,Escape"
+  # GH-380: in the mode 1 and 4 and R work, the other digits do nothing, and Tab passes only New, Labels and what stands after them.
+  "report=keys&boards=3&mode=speedrun&keys=2,3,5,6,7,8,9,1,Escape,4,Escape,r,focus:new,Tab,Tab"
+  # GH-380: the stats open on New; Tab stays inside; Escape and Close leave focus on Restart, which R presses too; New opens the size picker.
+  "report=keys&boards=3&mode=speedrun-solved&keys=Tab,Tab,Escape"
+  "report=keys&boards=3&mode=speedrun-solved&keys=click:Close,r"
+  "report=keys&boards=3&mode=speedrun-solved&keys=focus:dialog-ok,Enter,Escape"
 )
 
 log="$(cd "$project" && ./gradlew -q :web:jsBrowserDistribution 2>&1)" || {
@@ -135,6 +148,7 @@ log="$(cd "$project" && ./gradlew -q :web:jsBrowserDistribution 2>&1)" || {
 # on grid lines (GH-167): the numbers and phonetic letters said and counted, and which of the first
 # row's cells are in place.
 actual="$("$here/measure.sh" "${queries[@]}" | perl -pe '
+  s/Solved in \K\d+ moves?/N moves/ if /^\S+ speedrun/;
   s/said "[^"]*\bNow \K\d+/N/;
   s/(said "[^"]*\bNow )[a-z-]+(?=")/${1}W/;
   s/said "\KRow 1: [^"]*(?=")/BOARD/ unless /\| grid (?:table|grid) /;

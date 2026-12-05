@@ -436,6 +436,10 @@ web/                     # :web - the browser client (GH-110): `jvm()` + `js { b
 │                                       # every keydown and pointerdown, in the capture phase
 ├── src/jsMain/kotlin/web/presentation/DomSolution.kt # The step list, Prev/Next/Restart and the Give Up row (GH-126), with its `[ Tutorial ]` button (GH-289); GH-332: `[ Hint ]` between them, `[ Tutorial 9 ]`
 ├── src/jsMain/kotlin/web/presentation/DomSpeedrunDialogs.kt # GH-380: the speedrun explanation, save question and stats
+├── src/jsMain/kotlin/web/presentation/DomSpeedrunToggle.kt # GH-380: the `Speedrun` switch in the top left corner, outside #app and first in <body>;
+│                                       # marks `body.speedrun-offered` while it shows
+├── src/jsMain/kotlin/web/presentation/DomSpeedrunTimer.kt # GH-380: the time beside Moves, rewritten on a 250 ms interval while the clock runs
+├── src/jsMain/kotlin/web/presentation/DomToolbar.kt # The toolbar's buttons, those WebState.offers (GH-380), split from DomRenderer
 ├── src/jsMain/kotlin/web/presentation/DomAlphabetHint.kt # GH-332: the alphabet hint dialog's grid of letters (the board's in an outline, the rest greyed)
 ├── src/jsMain/kotlin/web/presentation/DomGuidance.kt # GH-288: the tutorial's bubble and buttons (they stand where the toolbar does, and are the
 │                                       # element Mordie's arriving line rises from) and the asked line's highlight, placed by DomBoard
@@ -450,7 +454,7 @@ web/                     # :web - the browser client (GH-110): `jvm()` + `js { b
 ├── src/jsMain/kotlin/web/presentation/a11y/DomAnnouncer.kt # GH-166: says WebState.announcement through #announcer,
 │                                       # emptied then refilled after 100 ms so a repeat is re-read
 ├── src/jsMain/kotlin/web/infrastructure/storage/LocalStorageStore.kt # KeyValueStore over window.localStorage
-├── src/jsMain/resources/index.html     # The page: `<title>Mordovorot</title>`, links the seven
+├── src/jsMain/resources/index.html     # The page: `<title>Mordovorot</title>`, links the
 │                                       # sheets below in this order (the cascade relies on it), loads web.js;
 │                                       # #announcer, the polite live region, next to #app so no redraw
 │                                       # or `inert` touches it (GH-166); the `text-scale` meta, for
@@ -487,6 +491,8 @@ web/                     # :web - the browser client (GH-110): `jvm()` + `js { b
 ├── src/jsMain/resources/labels.css     # GH-323: the Tile labels dialog's preview strip, group headers and scheme rows (moved out of dialogs.css)
 ├── src/jsMain/resources/toggle.css     # GH-267: the Share dialog's `Include my tile labels` switch
 ├── src/jsMain/resources/language.css   # GH-275: the picker's corner spot; toggles on wide windows, the dropdown under the phone breakpoint
+├── src/jsMain/resources/speedrun.css   # GH-380: the switch, the row kept above the game for it where it would cover it, the bigger
+│                                       # board and slimmer panel under `.app.speedrun`, the time and the stats
 ├── src/jsMain/resources/solution.css   # GH-153: `.app.solution` and the step list (GH-126); its
 │                                       # tall `.steps` overrides the base `.steps` by coming later
 ├── src/commonTest/kotlin/web/scenario/ # GH-110 end to end: WebGame over startWebGame's wiring
@@ -654,19 +660,20 @@ animate it. `SolutionScreen` is one per session, like `CurrentSaveName`. The giv
 calls the synchronous `giveUp()`. `screen_solution` is tracked here rather than in the views,
 since all four ways onto the screen are shared flows.
 
-**Speedrun mode (GH-380, planned; each work unit fills in its part).** The run lives in the
+**Speedrun mode (GH-380).** The run lives in the
 viewmodel: `Speedrun` is the session's mode and its `SpeedrunRun` (started by the first input,
 frozen at the solve, with shifts and cursor steps), `SpeedrunUseCase` owns switching, the run
 and the return to the normal game, and the clock is an injected `() -> Long` (system time in the
-web client). In the mode Mordie doesn't search and nothing is autosaved. The web client adds the
-switching flows, the toggle, the timer line and the dialogs.
+web client). In the mode Mordie doesn't search and nothing is autosaved.
 The viewmodel part is in: a view reads `speedrun()` (a `SpeedrunState`, `null` off the mode),
 switches with `switchSpeedrun`, reports `cursorStep()` and `tileSelected()`, and comes back with
 `returnFromSpeedrun`; `SpeedrunTime` words the clock. Before switching on it asks
 `keepReturnPoint()` (a `ReturnPoint`) what will bring the normal game back.
-Switching and the run are in on the web too, kept off by `Main.kt` until the toggle is drawn:
-`WebSpeedrunFlows`; `WebFrames` leaves out Mordie, the Give Up row and the tutorial, and
-`WebState.offers` says which toolbar buttons the mode keeps (`ToolbarButton.inSpeedrun`).
+On the web `WebSpeedrunFlows` switches the mode and shows the stats; `WebFrames` leaves out Mordie, the
+Give Up row and the tutorial, and `WebState.offers` says which toolbar buttons the mode keeps
+(`ToolbarButton.inSpeedrun`). On the page the switch stands outside `#app` (`DomSpeedrunToggle`), the
+time rewrites only itself (`DomSpeedrunTimer`), and the app's `speedrun` class sizes the board
+(`speedrun.css`, which also stacks a computer's wide window around the board), so a speedrun coming or going rebuilds a computer's board (`WebState.keepsBoardFrom`).
 
 ### view (presentation layer: `web.presentation`)
 UI only: `web.presentation.WebGame` drives the page, renders the board and

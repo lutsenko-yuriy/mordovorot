@@ -3,6 +3,7 @@ package web.presentation
 import kotlin.test.Test
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
+import application.viewmodel.SpeedrunState
 import application.viewmodel.TileSelection
 import web.presentation.drag.Axis
 
@@ -24,6 +25,30 @@ class WebStateSelectionTest {
         assertFalse(guided.keepsBoardFrom(shown))
         assertFalse(shown.keepsBoardFrom(guided))
         assertTrue(guided.copy(guidance = Guidance(2, "Up", controls = true, highlight = TutorialHighlight(Axis.COLUMN, 1, Arrow.UP))).keepsBoardFrom(guided))
+    }
+
+    /** GH-380: the app's `speedrun` class, which sizes the board and drops Mordie's line, is set when the board is rebuilt. */
+    @Test
+    fun `a speedrun coming or going rebuilds the board, its clock starting keeps it`() {
+        val run = shown.copy(speedrun = SpeedrunState(startedAt = null, solvedMs = null, moves = 0, shifts = 0, cursorSteps = 0))
+
+        assertFalse(run.keepsBoardFrom(shown))
+        assertFalse(shown.keepsBoardFrom(run))
+        assertTrue(run.copy(speedrun = run.speedrun?.copy(startedAt = 5, shifts = 1)).keepsBoardFrom(run))
+    }
+
+    /** GH-380: the stats open on the frame after the solving one, which rebuilds the board before the solve has played. */
+    @Test
+    fun `the solving frame plays the solve, and so does the one that opens a speedrun's stats`() {
+        val won = shown.copy(solved = true)
+        val stats = won.copy(dialog = WebDialog.SpeedrunStats("00:05", moves = 1, shifts = 1, cursorSteps = 0))
+
+        assertTrue(won.justSolved(shown))
+        assertFalse(won.justSolved(won))
+        assertFalse(won.justSolved(null))
+        assertTrue(stats.justSolved(won))
+        assertFalse(stats.justSolved(stats))
+        assertFalse(won.justSolved(stats))
     }
 
     @Test

@@ -2,6 +2,7 @@ package web
 
 import java.io.File
 import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 /** GH-147, GH-148: tall or wide, the whole game fits the window and nothing scrolls; the tiles shrink instead.
@@ -104,7 +105,7 @@ class PhoneFitStylesTest {
     fun `wide, the tiles take the room beside the panel and above the footer`() {
         val app = rule(wide, ".app")
 
-        assertTrue("--tile: clamp(16px, min(100vw - var(--beside), var(--vh) - var(--footer) - var(--hints) - 2 * var(--pad-y))" in app, app)
+        assertTrue("--tile: clamp(16px, min(100vw - var(--beside), var(--vh) - var(--footer) - var(--hints) - var(--pad-y) - var(--pad-top, var(--pad-y)))" in app, app)
     }
 
     @Test
@@ -162,5 +163,42 @@ class PhoneFitStylesTest {
         assertTrue("padding: 0.55em 0.65em;" in rule(block("@media $phones", buttons), ".give-up button"), buttons)
         val narrowest = rule(block("@media $tight", buttons), ".give-up button")
         assertTrue("padding: 0.55em 0.35em;" in narrowest && "font-size: 0.95em;" in narrowest, narrowest)
+    }
+
+    /** GH-380: the row kept above the game for the Speedrun switch comes off the board's room when wide. */
+    @Test
+    fun `the Speedrun switch's row is kept as the app's top padding`() {
+        val speedrun = File("src/jsMain/resources/speedrun.css").readText()
+
+        assertTrue("padding: var(--pad-top, var(--pad-y)) var(--pad-x) var(--pad-y);" in rule(wide, ".app"), rule(wide, ".app"))
+        val row = rule(speedrun, "body.speedrun-offered .app")
+        assertTrue("padding-top: var(--pad-top);" in row, row)
+    }
+
+    /** GH-380: a speedrun on a wide computer stacks Moves, the board and the buttons, the tiles sized from the room left to the board's row. */
+    @Test
+    fun `a computer's wide speedrun stacks the panel around the board`() {
+        val speedrun = File("src/jsMain/resources/speedrun.css").readText()
+        val stacked = block("@supports (container-type: size)", speedrun)
+
+        assertTrue("@media (orientation: landscape) {" in stacked, stacked)
+        assertTrue("grid-template-areas: \"moves\" \"board\" \"toolbar\" \"status\";" in rule(stacked, ".app.speedrun.computer"), stacked)
+        assertTrue("display: contents;" in rule(stacked, ".app.speedrun.computer .panel"), stacked)
+        assertTrue("justify-content: center;" in rule(stacked, ".app.speedrun.computer .toolbar"), stacked)
+        val stage = rule(stacked, ".app.speedrun.computer .stage")
+        assertTrue("container-type: size;" in stage && "100cqh - var(--hints)" in stage && "var(--tile-max)" in stage, stage)
+        for (name in listOf("--gap", "--pitch", "--arrow")) assertTrue("$name:" in stage, "$name in $stage")
+        // Centred, Moves shares the switch's row rather than leaving it empty.
+        assertTrue("padding-block: 8px 12px;" in rule(stacked, "body .app.speedrun.computer"), stacked)
+    }
+
+    /** GH-380: only a very short phone's panel rises into the switch's row, and only where the width keeps it clear of the switch: counted
+     *  in text units, larger text would make an ordinary computer window short and put Moves under the switch. */
+    @Test
+    fun `the side panel rises beside the Speedrun switch on very short wide phones only`() {
+        val speedrun = File("src/jsMain/resources/speedrun.css").readText()
+        val rising = Regex("""(?m)^@media ([^{]+) \{\n    body\.speedrun-offered [^{]*\.panel \{""").findAll(speedrun).map { it.groupValues[1] }.toList()
+
+        assertEquals(listOf("(orientation: landscape) and (max-height: 340px) and (min-width: 35.5em)"), rising)
     }
 }
