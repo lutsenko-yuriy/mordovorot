@@ -1,5 +1,6 @@
 package web.scenario
 
+import web.presentation.GameMode
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -14,7 +15,7 @@ class WebSpeedrunAnalyticsScenarioTest {
     fun aRunSendsItsEvents() = webTest {
         val page = WebHarness(backgroundScope).startOn()
 
-        page.game.speedrun.onToggle()
+        page.pickMode(GameMode.SPEEDRUN)
         assertEquals(listOf(mapOf<String, Any>("board_size" to 4, "move_count" to 0)), page.ownProps("screen_speedrun_dialog"))
         page.game.speedrun.onStartAnswered(true)
         page.game.onSizeChosen(4)
@@ -73,25 +74,25 @@ class WebSpeedrunAnalyticsScenarioTest {
         page.threeMoves()
         page.store.setException = IllegalStateException("quota")
 
-        page.game.speedrun.onToggle()
+        page.pickMode(GameMode.SPEEDRUN)
         assertEquals(listOf(mapOf<String, Any>("board_size" to 4, "move_count" to 3)), page.ownProps("screen_speedrun_dialog"))
         page.game.speedrun.onStartAnswered(false)
         assertEquals("speedrun", page.props("dialog_cancelled").last()["dialog"])
 
-        page.game.speedrun.onToggle()
+        page.pickMode(GameMode.SPEEDRUN)
         page.game.speedrun.onStartAnswered(true)
         assertEquals("speedrun", page.props("autosave_written").single()["trigger"])
         assertEquals(listOf(mapOf<String, Any>("move_count" to 3)), page.ownProps("screen_speedrun_save_dialog"))
         page.game.speedrun.onSaveAnswered(ReplaySaveChoice.CANCEL)
         assertEquals("speedrun_save", page.props("dialog_cancelled").last()["dialog"])
 
-        page.game.speedrun.onToggle()
+        page.pickMode(GameMode.SPEEDRUN)
         page.game.speedrun.onStartAnswered(true)
         page.game.speedrun.onSaveAnswered(ReplaySaveChoice.SAVE)
         assertEquals("speedrun", page.props("screen_save_dialog").single()["opened_from"])
         page.game.onSaveAnswered(null)
 
-        page.game.speedrun.onToggle()
+        page.pickMode(GameMode.SPEEDRUN)
         page.game.speedrun.onStartAnswered(true)
         page.game.speedrun.onSaveAnswered(ReplaySaveChoice.DONT_SAVE)
         assertEquals(listOf("save", "dont_save"), page.props("speedrun_save_decision").map { it["decision"] })

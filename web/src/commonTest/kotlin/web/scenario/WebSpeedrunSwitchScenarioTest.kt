@@ -1,5 +1,7 @@
 package web.scenario
 
+import application.viewmodel.SpeedrunVariant
+import web.presentation.GameMode
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
@@ -28,14 +30,14 @@ class WebSpeedrunSwitchScenarioTest {
     /** [mid], the storage then refusing the autosave and the save question open. */
     private fun TestScope.refused() = mid().also {
         it.store.setException = IllegalStateException("quota")
-        it.game.speedrun.onToggle()
+        it.pickMode(GameMode.SPEEDRUN)
         it.game.speedrun.onStartAnswered(true)
     }
 
     private fun WebHarness.assertModeOff(tiles: List<Int>, moves: Int) {
         assertNull(state.dialog)
         assertNull(state.speedrun)
-        assertEquals(false, state.speedrunToggle)
+        assertEquals(GameMode.NORMAL, state.modePicker)
         assertEquals(tiles, state.tiles)
         assertEquals(moves, state.moves)
     }
@@ -43,14 +45,14 @@ class WebSpeedrunSwitchScenarioTest {
     @Test
     fun theToggleAppearsOnlyAfterTheTutorial() = webTest {
         val page = tutorialPage(backgroundScope)
-        assertNull(page.state.speedrunToggle)
+        assertNull(page.state.modePicker)
 
         page.game.tutorial.onSkip()
         page.game.onSizeChosen(null)
-        assertEquals(false, page.state.speedrunToggle)
+        assertEquals(GameMode.NORMAL, page.state.modePicker)
 
         page.game.tutorial.onReplay("button")
-        assertNull(page.state.speedrunToggle)
+        assertNull(page.state.modePicker)
     }
 
     @Test
@@ -60,11 +62,11 @@ class WebSpeedrunSwitchScenarioTest {
 
         val off = WebHarness(backgroundScope, store = page.store, speedrunOn = false).start()
 
-        assertNull(off.state.speedrunToggle)
+        assertNull(off.state.modePicker)
         assertNull(off.state.speedrun)
         assertIs<WebDialog.Load>(off.state.dialog)
         assertEquals(false, off.props("app_launched").single()["speedrun"])
-        off.game.speedrun.onToggle()
+        off.pickMode(GameMode.SPEEDRUN)
         assertIs<WebDialog.Load>(off.state.dialog)
     }
 
@@ -73,27 +75,27 @@ class WebSpeedrunSwitchScenarioTest {
         val page = mid()
         val tiles = page.state.tiles
 
-        page.game.speedrun.onToggle()
-        assertEquals(WebDialog.Speedrun, page.state.dialog)
+        page.pickMode(GameMode.SPEEDRUN)
+        assertEquals(WebDialog.Speedrun(SpeedrunVariant.STANDARD), page.state.dialog)
         page.game.speedrun.onStartAnswered(false)
 
         page.assertModeOff(tiles, 3)
-        assertEquals(Focus.SpeedrunToggle, page.state.focus)
-        page.game.speedrun.onToggle()
-        assertEquals(WebDialog.Speedrun, page.state.dialog)
+        assertEquals(modeButton(GameMode.SPEEDRUN), page.state.focus)
+        page.pickMode(GameMode.SPEEDRUN)
+        assertEquals(WebDialog.Speedrun(SpeedrunVariant.STANDARD), page.state.dialog)
     }
 
     @Test
     fun startSavesTheGameAndOpensTheSizePicker() = webTest {
         val page = mid()
 
-        page.game.speedrun.onToggle()
+        page.pickMode(GameMode.SPEEDRUN)
         page.game.speedrun.onStartAnswered(true)
 
         assertEquals(3, page.saves.load(slot)?.moveCount)
         assertIs<WebDialog.Size>(page.state.dialog)
         page.game.onSizeChosen(5)
-        assertEquals(true, page.state.speedrunToggle)
+        assertEquals(GameMode.SPEEDRUN, page.state.modePicker)
         assertEquals(5, page.state.side)
         val run = assertNotNull(page.state.speedrun)
         assertNull(run.startedAt)
@@ -108,12 +110,12 @@ class WebSpeedrunSwitchScenarioTest {
         val page = mid()
         val tiles = page.state.tiles
 
-        page.game.speedrun.onToggle()
+        page.pickMode(GameMode.SPEEDRUN)
         page.game.speedrun.onStartAnswered(true)
         page.game.onSizeChosen(null)
 
         page.assertModeOff(tiles, 3)
-        assertEquals(Focus.SpeedrunToggle, page.state.focus)
+        assertEquals(modeButton(GameMode.SPEEDRUN), page.state.focus)
     }
 
     @Test
@@ -124,16 +126,16 @@ class WebSpeedrunSwitchScenarioTest {
         page.game.onPageLeft()
         page.switchSpeedrunOn()
 
-        page.game.speedrun.onToggle(byPointer = true)
+        page.pickMode(GameMode.NORMAL, byPointer = true)
 
         page.assertModeOff(tiles, 3)
         assertEquals(texts().status.backToYourGame, page.state.status)
         assertNotNull(page.state.mordie)
         assertEquals(Focus.Board, page.state.focus)
         page.switchSpeedrunOn()
-        page.game.speedrun.onToggle()
+        page.pickMode(GameMode.NORMAL)
         page.assertModeOff(tiles, 3)
-        assertEquals(Focus.SpeedrunToggle, page.state.focus)
+        assertEquals(modeButton(GameMode.NORMAL), page.state.focus)
     }
 
     @Test
@@ -141,7 +143,7 @@ class WebSpeedrunSwitchScenarioTest {
         val page = fresh()
         page.switchSpeedrunOn(5)
 
-        page.game.speedrun.onToggle()
+        page.pickMode(GameMode.NORMAL)
 
         assertNull(page.state.dialog)
         assertNull(page.state.speedrun)
@@ -158,7 +160,7 @@ class WebSpeedrunSwitchScenarioTest {
         page.switchSpeedrunOn(5)
         page.saves.delete(slot)
 
-        page.game.speedrun.onToggle()
+        page.pickMode(GameMode.NORMAL)
 
         assertNull(page.state.speedrun)
         assertEquals(texts().status.gameNotReturned, page.state.status)
@@ -176,7 +178,7 @@ class WebSpeedrunSwitchScenarioTest {
         page.game.speedrun.onSaveAnswered(ReplaySaveChoice.CANCEL)
 
         page.assertModeOff(tiles, 3)
-        assertEquals(Focus.SpeedrunToggle, page.state.focus)
+        assertEquals(modeButton(GameMode.SPEEDRUN), page.state.focus)
     }
 
     @Test
@@ -187,7 +189,7 @@ class WebSpeedrunSwitchScenarioTest {
         assertIs<WebDialog.Size>(page.state.dialog)
         page.game.onSizeChosen(5)
         assertNotNull(page.state.speedrun)
-        page.game.speedrun.onToggle()
+        page.pickMode(GameMode.NORMAL)
 
         assertNull(page.state.speedrun)
         assertEquals(5, page.state.side)
@@ -204,7 +206,7 @@ class WebSpeedrunSwitchScenarioTest {
         assertIs<WebDialog.Save>(page.state.dialog)
         page.game.onSaveAnswered("mine")
         page.game.onSizeChosen(5)
-        page.game.speedrun.onToggle()
+        page.pickMode(GameMode.NORMAL)
 
         page.assertModeOff(tiles, 3)
         assertEquals(texts().status.backToYourGame, page.state.status)
@@ -220,7 +222,7 @@ class WebSpeedrunSwitchScenarioTest {
             page.game.onSaveAnswered(name)
 
             page.assertModeOff(tiles, 3)
-            assertEquals(Focus.SpeedrunToggle, page.state.focus)
+            assertEquals(modeButton(GameMode.SPEEDRUN), page.state.focus)
         }
     }
 
@@ -233,7 +235,7 @@ class WebSpeedrunSwitchScenarioTest {
 
         assertIs<WebDialog.Size>(again.state.dialog)
         assertNotNull(again.state.speedrun)
-        assertEquals(true, again.state.speedrunToggle)
+        assertEquals(GameMode.SPEEDRUN, again.state.modePicker)
         assertTrue(again.mordieSearches.started.isEmpty())
         assertEquals(true, again.props("app_launched").single()["speedrun"])
         assertEquals(listOf(mapOf<String, Any>("opened_from" to "startup", "speedrun" to true)), again.ownProps("screen_size_dialog"))
@@ -251,7 +253,7 @@ class WebSpeedrunSwitchScenarioTest {
 
         val again = reload(page)
         again.game.onSizeChosen(null)
-        again.game.speedrun.onToggle()
+        again.pickMode(GameMode.NORMAL)
 
         again.assertModeOff(tiles, 3)
         assertEquals(texts().status.backToYourGame, again.state.status)
@@ -268,7 +270,7 @@ class WebSpeedrunSwitchScenarioTest {
 
         val again = reload(page)
         again.game.onSizeChosen(null)
-        again.game.speedrun.onToggle()
+        again.pickMode(GameMode.NORMAL)
         again.game.onSave()
 
         assertEquals("mine", assertIs<WebDialog.Save>(again.state.dialog).name)

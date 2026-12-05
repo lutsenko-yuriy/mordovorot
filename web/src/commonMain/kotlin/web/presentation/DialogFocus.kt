@@ -35,8 +35,9 @@ sealed class Focus(override val key: String) : FocusTarget {
     data object AlphabetHintButton : Focus("alphabet-hint")
     /** The Give Up row's `[ Tutorial ]` (GH-289). */
     data object TutorialReplay : Focus("tutorial-replay")
-    /** The `Speedrun` toggle (GH-380), outside `#app`. */
-    data object SpeedrunToggle : Focus("speedrun")
+    /** The mode picker (GH-381), outside `#app`: its dropdown, or the button of [mode] among its toggles. */
+    data class ModePicker(val control: PickerControl, val mode: GameMode) :
+        Focus(if (control == PickerControl.DROPDOWN) "mode-select" else "mode-${mode.name.lowercase()}")
     data object Repair : Focus("repair")
     data object LinkRejectedOk : Focus("link-rejected-ok")
     data object OpenSharedCancel : Focus("open-shared-cancel")
@@ -113,7 +114,7 @@ fun defaultFocus(dialog: WebDialog): Focus = when (dialog) {
     is WebDialog.Share -> Focus.CopyLink
     WebDialog.Update -> Focus.UpdateCancel
     WebDialog.ReplaySave, WebDialog.RestartSave -> Focus.DialogCancel
-    WebDialog.Speedrun -> Focus.DialogOk
+    is WebDialog.Speedrun -> Focus.DialogOk
     WebDialog.SpeedrunSave -> Focus.ReplaySaveSave
     is WebDialog.SpeedrunStats -> Focus.DialogOk
     is WebDialog.AlphabetHint -> Focus.DialogOk
@@ -148,7 +149,7 @@ val WebDialog.title: String get() = with(texts().dialogs) {
         is WebDialog.Share -> shareTitle
         WebDialog.Update -> updateTitle
         WebDialog.ReplaySave, WebDialog.RestartSave, WebDialog.SpeedrunSave -> replaySaveTitle
-        WebDialog.Speedrun -> speedrunTitle
+        is WebDialog.Speedrun -> speedrunTitle
         is WebDialog.SpeedrunStats -> speedrunStatsTitle
         is WebDialog.AlphabetHint -> alphabetTitle
         is WebDialog.Install -> installTitle

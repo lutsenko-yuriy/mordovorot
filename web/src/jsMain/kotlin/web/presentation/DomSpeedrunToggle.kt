@@ -14,7 +14,7 @@ internal class DomSpeedrunToggle(private val host: HTMLElement, onToggle: (byPoi
     private val word = element("span", "name")
 
     // A key's click has `detail` 0, a mouse's doesn't.
-    private val toggle = clickButton("", "speedrun-toggle") { onToggle(it.detail != 0) }.focusKey(Focus.SpeedrunToggle).apply {
+    private val toggle = clickButton("", "speedrun-toggle") { onToggle(it.detail != 0) }.focusKey(Focus.ModePicker(PickerControl.DROPDOWN, GameMode.SPEEDRUN)).apply {
         // The stopwatch stands for the word where the screen is too narrow for it (speedrun.css).
         append(
             hiddenFromReaders(element("span", "stopwatch").apply { innerHTML = STOPWATCH }),

@@ -2,6 +2,7 @@ package web.presentation
 
 import texts.Language
 import texts.texts
+import application.viewmodel.SpeedrunVariant
 import application.viewmodel.GiveUpButton
 import application.viewmodel.KeyboardLayout
 import application.viewmodel.RestartButton
@@ -66,8 +67,8 @@ data class WebState(
     val opening: Boolean = false,
     /** The speedrun under way (GH-380); `null` off the mode. */
     val speedrun: SpeedrunState? = null,
-    /** Whether the `Speedrun` toggle is on (GH-380); `null` hides it. */
-    val speedrunToggle: Boolean? = null,
+    /** The mode the mode picker shows (GH-381); `null` hides it. */
+    val modePicker: GameMode? = null,
     /** The change this frame glides into (GH-380), one-time like [focus]. */
     val glide: Glide? = null,
 ) {
@@ -222,8 +223,8 @@ sealed interface WebDialog {
         val message: String get() = texts().dialogs.restartSaveMessage
     }
 
-    /** The explanation of Speedrun mode (GH-380), every time the toggle is flipped on: Cancel or Start speedrun, where focus starts. */
-    data object Speedrun : WebDialog {
+    /** The explanation of a speedrun in [variant] (GH-380, GH-381), every time the mode picker asks for it: Cancel or Start speedrun, where focus starts. */
+    data class Speedrun(val variant: SpeedrunVariant) : WebDialog {
         val message: String get() = texts().dialogs.speedrunMessage
     }
 

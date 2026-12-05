@@ -26,13 +26,15 @@ internal class WebSpeedrunFlows(
 
     val on: Boolean get() = viewModel.speedrun() != null
 
-    /** Whether the toggle is on; `null` hides it: the kill switch is off, or the tutorial is yet to end. */
-    fun toggle(): Boolean? = on.takeIf { enabled && game.tutorial.done && !game.tutorial.running }
+    /** The mode the picker shows; `null` hides it: the kill switch is off, or the tutorial is yet to end. */
+    fun picker(): GameMode? = GameMode.of(viewModel.speedrun()?.variant).takeIf { enabled && game.tutorial.done && !game.tutorial.running }
 
-    /** A flip of the toggle, by a click if [byPointer]. */
-    fun onToggle(byPointer: Boolean = false) {
-        if (!game.idle || toggle() == null) return
-        game.runFlow(Focus.SpeedrunToggle) { if (on) switchOff(byPointer) else switchOn() }
+    /** A pick of [mode] on [control], by a click if [byPointer]. */
+    fun onMode(mode: GameMode, control: PickerControl = PickerControl.TOGGLES, byPointer: Boolean = false) {
+        val current = picker() ?: return
+        if (!game.idle || mode == current) return
+        val used = Focus.ModePicker(control, mode)
+        game.runFlow(used) { if (on) switchOff(used, byPointer) else switchOn(used) }
     }
 
     /** The explanation's answer: `true` is Start speedrun. */
@@ -57,9 +59,9 @@ internal class WebSpeedrunFlows(
         if (on) leave("shared_link")
     }
 
-    private suspend fun switchOn() {
+    private suspend fun switchOn(used: Focus) {
         analytics.track("screen_speedrun_dialog", mapOf("board_size" to viewModel.squareSide(), "move_count" to viewModel.moveCount()))
-        if (!modal.ask<Boolean>(WebDialog.Speedrun, leadsOn = { it })) return game.cancelled("speedrun")
+        if (!modal.ask<Boolean>(WebDialog.Speedrun(SpeedrunVariant.STANDARD), leadsOn = { it })) return game.cancelled("speedrun")
         val kept = when (val point = viewModel.keepReturnPoint()) {
             is ReturnPoint.Saved -> point.name
             ReturnPoint.None -> null
@@ -72,7 +74,7 @@ internal class WebSpeedrunFlows(
         val size = game.dialogs.chooseSize("speedrun_toggle", speedrun = true)
         if (size == null) {
             // A save just made moved it to the board.
-            game.closing = Focus.SpeedrunToggle
+            game.closing = used
             return
         }
         // The name the game has now, a save just made included.
@@ -108,7 +110,7 @@ internal class WebSpeedrunFlows(
         return choice
     }
 
-    private suspend fun switchOff(byPointer: Boolean) {
+    private suspend fun switchOff(used: Focus, byPointer: Boolean) {
         // Before leaving: the return's message draws the first frame out of the mode.
         game.gliding = Glide.SPEEDRUN_OFF
         leave("mode_picker")
@@ -117,7 +119,7 @@ internal class WebSpeedrunFlows(
         keep(null, null)
         if (kept == null || !viewModel.returnFromSpeedrun(kept, saveName)) newGame(viewModel.squareSide(), "speedrun_off")
         // A click goes on to the board on a computer, as the language picker's does; a key press stays, to be pressed again.
-        game.closing = game.onBoard.takeIf { byPointer } ?: Focus.SpeedrunToggle
+        game.closing = game.onBoard.takeIf { byPointer } ?: used
     }
 
     private fun leave(trigger: String) {

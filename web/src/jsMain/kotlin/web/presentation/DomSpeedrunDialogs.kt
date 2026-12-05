@@ -5,8 +5,8 @@ import texts.texts
 import web.presentation.a11y.focusKey
 
 /** The explanation of Speedrun mode (GH-380). */
-internal fun Element.speedrunExplanation(game: WebGame) = append(
-    text("message", WebDialog.Speedrun.message),
+internal fun Element.speedrunExplanation(dialog: WebDialog.Speedrun, game: WebGame) = append(
+    text("message", dialog.message),
     actions(
         button(texts().dialogs.cancel, "secondary") { game.speedrun.onStartAnswered(false) }.focusKey(Focus.DialogCancel),
         button(texts().dialogs.speedrunStart) { game.speedrun.onStartAnswered(true) }.focusKey(Focus.DialogOk),
