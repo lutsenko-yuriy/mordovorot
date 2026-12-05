@@ -21,7 +21,7 @@ class DomRenderer(
     private val announcer: DomAnnouncer?,
     pickerHost: HTMLElement? = null,
     speedrunHost: HTMLElement? = null,
-    clock: () -> Long = { 0 },
+    clock: () -> Long,
 ) : WebRenderer {
 
     /** Set once the game is built; only the page's events read it, and none can come before then. */
