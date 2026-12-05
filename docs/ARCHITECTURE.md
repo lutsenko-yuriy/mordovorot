@@ -649,6 +649,13 @@ animate it. `SolutionScreen` is one per session, like `CurrentSaveName`. The giv
 calls the synchronous `giveUp()`. `screen_solution` is tracked here rather than in the views,
 since all four ways onto the screen are shared flows.
 
+**Speedrun mode (GH-380, planned; each work unit fills in its part).** The run lives in the
+viewmodel: `Speedrun` is the session's mode and its `SpeedrunRun` (started by the first input,
+frozen at the solve, with shifts and cursor steps), `SpeedrunUseCase` owns switching, the run
+and the return to the normal game, and the clock is an injected `() -> Long` (system time in the
+web client). In the mode Mordie doesn't search and nothing is autosaved. The web client adds the
+switching flows, the toggle, the timer line and the dialogs.
+
 ### view (presentation layer: `web.presentation`)
 UI only: `web.presentation.WebGame` drives the page, renders the board and
 calls into `GameViewModel`. Should not manipulate `board_model` directly. The terminal client

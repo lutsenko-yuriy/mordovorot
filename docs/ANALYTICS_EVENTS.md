@@ -903,3 +903,63 @@ Every event above but `app_launched` also carries `input_method` and `platform`,
 Not tracked: Close and Escape in the Safari dialog (nothing is cancelled; `screen_install_dialog` covers the opening), the steps being followed in Safari (the page can't see them; `app_launched.display_mode` shows it later), browsers with no entry, and repeat sightings of the entry across visits.
 
 PII: none; only fixed words and one boolean are sent. `method` and `device` are buckets set in our code, so the user agent string never goes out.
+
+## GH-380 (Speedrun mode: standard speedrun)
+
+Planned in `/analyze`; the web client uses `NoopAnalyticsService` until an SDK is wired up (GH-256).
+
+| Screen name | When tracked |
+|---|---|
+| `screen_speedrun_dialog` | The `Speedrun` toggle is flipped on and the explanation dialog opens. Properties `board_size`: number; `move_count`: number - moves in the normal game. *(GH-380)* |
+| `screen_speedrun_stats_dialog` | A speedrun is solved; it takes the place of `screen_congratulations` there. Property `board_size`: number. *(GH-380)* |
+| `screen_speedrun_save_dialog` | The autosave failed on switching the mode on, so `Save your game first?` opens. Property `move_count`: number. *(GH-380)* |
+
+### `speedrun_mode_changed`
+
+Fired when the mode really switches. Cancel in the explanation dialog fires none. *(GH-380)*
+
+| Property | Type | Description |
+|---|---|---|
+| `enabled` | `boolean` | The mode's new state. |
+| `trigger` | `string` | `toggle` or `shared_link` (a share link switched it off). |
+
+### `speedrun_started`
+
+Fired when the first input starts the clock. *(GH-380)*
+
+| Property | Type | Description |
+|---|---|---|
+| `board_size` | `number` | The board side (3-9). |
+| `restart_count` | `number` | How many times this board was restarted before this run. |
+
+### `speedrun_abandoned`
+
+Fired when a started, unsolved run is dropped. A run not yet started fires none. *(GH-380)*
+
+| Property | Type | Description |
+|---|---|---|
+| `trigger` | `string` | `new`, `restart`, `toggle_off` or `shared_link`. |
+| `board_size` | `number` | The board side (3-9). |
+| `duration_seconds` | `number` | Whole seconds on the clock. |
+| `move_count` | `number` | Moves made in the run. |
+| `shift_count` | `number` | Shifts made in the run. |
+
+### `speedrun_save_decision`
+
+Fired when the player picks Save or Don't save after the failed autosave. Cancel fires `dialog_cancelled` instead. *(GH-380)*
+
+| Property | Type | Description |
+|---|---|---|
+| `decision` | `string` | `save` or `dont_save`. `save` is the choice, not the outcome. |
+
+Changes to existing entries:
+- `board_solved` gains `speedrun` (`boolean`). When true it also carries `duration_seconds`, `shift_count` and `cursor_steps` (`number`s; `cursor_steps` is absent on phones), and no Mordie properties. There is no separate "speedrun finished" event.
+- `app_launched` gains `speedrun` (`boolean`, always sent): the remembered mode.
+- `new_game_size_selected` and `screen_size_dialog` gain `speedrun` (`boolean`). `screen_size_dialog.opened_from` takes new values: `speedrun_toggle` (opened by `Start speedrun`) and `speedrun_stats` (opened by the stats dialog's New). `new_game_size_selected.trigger` takes new values: `speedrun_toggle` (the size picked after `Start speedrun`) and `speedrun_off` (the fresh game started on switching the mode off with no normal game to return to; no picker).
+- `dialog_cancelled.dialog` takes new values: `speedrun` (Cancel in the explanation dialog), `speedrun_save` (Cancel in the save question) and `speedrun_stats` (Close or Escape in the stats dialog).
+- `autosave_written.trigger` takes `speedrun`.
+- `screen_save_dialog.opened_from` takes `speedrun`: opened from the speedrun save question's Save.
+
+Not tracked: each shift and cursor step (the finished run's totals cover it), a page left mid-run (it can't be sent reliably; a `speedrun_started` with neither a solve nor an abandon shows it), a speedrun Restart as `game_restarted` (`speedrun_abandoned` and `speedrun_started.restart_count` cover it), the normal game coming back on switching off (not a load the player chose, so no `load_command_used`), and the keyboard layout and keys used (GH-170, GH-180; `cursor_steps` is only a total).
+
+PII: none; only counts, durations and fixed words are sent.
