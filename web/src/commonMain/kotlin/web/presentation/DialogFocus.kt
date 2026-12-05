@@ -1,6 +1,7 @@
 package web.presentation
 
 import texts.texts
+import application.viewmodel.SpeedrunVariant
 import application.viewmodel.KeyboardLayout
 import application.viewmodel.TileLabelGroup
 import application.viewmodel.TileLabels
@@ -149,7 +150,7 @@ val WebDialog.title: String get() = with(texts().dialogs) {
         is WebDialog.Share -> shareTitle
         WebDialog.Update -> updateTitle
         WebDialog.ReplaySave, WebDialog.RestartSave, WebDialog.SpeedrunSave -> replaySaveTitle
-        is WebDialog.Speedrun -> speedrunTitle
+        is WebDialog.Speedrun -> if (variant == SpeedrunVariant.HIDDEN) speedrunHiddenTitle else speedrunTitle
         is WebDialog.SpeedrunStats -> speedrunStatsTitle
         is WebDialog.AlphabetHint -> alphabetTitle
         is WebDialog.Install -> installTitle

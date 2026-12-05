@@ -17,8 +17,8 @@ internal fun WebHarness.pickMode(mode: GameMode, byPointer: Boolean = false) = g
 internal fun modeButton(mode: GameMode) = Focus.ModePicker(PickerControl.TOGGLES, mode)
 
 /** The speedrun switched on at [size] x [size] from the mode picker: the explanation, Start speedrun and the size picker (GH-380). */
-internal fun WebHarness.switchSpeedrunOn(size: Int = 5) {
-    pickMode(GameMode.SPEEDRUN)
+internal fun WebHarness.switchSpeedrunOn(size: Int = 5, mode: GameMode = GameMode.SPEEDRUN) {
+    pickMode(mode)
     game.speedrun.onStartAnswered(true)
     game.onSizeChosen(size)
 }

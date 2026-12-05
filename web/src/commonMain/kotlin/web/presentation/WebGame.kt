@@ -233,8 +233,8 @@ class WebGame internal constructor(
     }
 
     /** `dialog_cancelled` for the dialog just closed, with how it was cancelled. */
-    internal fun cancelled(dialog: String) =
-        analytics.track("dialog_cancelled", mapOf("dialog" to dialog, "via" to modal.closedVia.wire))
+    internal fun cancelled(dialog: String, extra: Map<String, Any> = emptyMap()) =
+        analytics.track("dialog_cancelled", mapOf("dialog" to dialog, "via" to modal.closedVia.wire) + extra)
 
     /** Runs a toolbar action, unless another action or a dialog is under way, then renders with
      *  focus back on its [opener]. */

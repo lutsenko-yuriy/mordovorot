@@ -26,6 +26,12 @@ interface PageTexts {
     val tutorialSkip: String
     /** The `Speedrun` switch in the page's top left corner (GH-380). */
     val speedrunToggle: String
+
+    /** The mode picker in the page's top left corner (GH-381): its name and its three modes. */
+    val modePicker: String
+    val modeNormal: String
+    val modeSpeedrun: String
+    val modeHidden: String
     val replayPrev: String
     val replayNext: String
     val replayRestart: String

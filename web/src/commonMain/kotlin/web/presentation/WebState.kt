@@ -225,7 +225,7 @@ sealed interface WebDialog {
 
     /** The explanation of a speedrun in [variant] (GH-380, GH-381), every time the mode picker asks for it: Cancel or Start speedrun, where focus starts. */
     data class Speedrun(val variant: SpeedrunVariant) : WebDialog {
-        val message: String get() = texts().dialogs.speedrunMessage
+        val message: String get() = with(texts().dialogs) { if (variant == SpeedrunVariant.HIDDEN) speedrunHiddenMessage else speedrunMessage }
     }
 
     /** The question before a speedrun replaces a game the autosave could not keep (GH-380): Cancel, Don't save or Save, where focus starts. */

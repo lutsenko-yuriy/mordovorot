@@ -3,6 +3,7 @@ package web.presentation
 import infrastructure.analytics.contracts.AnalyticsService
 import domain.board_model.BoardSize
 import texts.texts
+import application.viewmodel.SpeedrunVariant
 import application.viewmodel.DeleteResult
 import application.viewmodel.GameViewModel
 import application.viewmodel.SaveInfo
@@ -41,9 +42,11 @@ internal class WebDialogFlows(
     /** The viewModel asked for a new game's size in this flow. */
     val newGameAsked get() = sizeAsked
 
-    /** [openedFrom] is `toolbar`, `speedrun_toggle`, `speedrun_stats` or a `ChooseBoardSize.origin`, as `screen_size_dialog.opened_from`; [speedrun] says the size is for one. */
-    suspend fun chooseSize(openedFrom: String, speedrun: Boolean = viewModel.speedrun() != null): Int? {
-        analytics.track("screen_size_dialog", mapOf("opened_from" to openedFrom, "speedrun" to speedrun))
+    /** [openedFrom] is `toolbar`, `mode_picker`, `speedrun_stats` or a `ChooseBoardSize.origin`, as `screen_size_dialog.opened_from`; [speedrun] is
+     *  the variant the size is for, `null` for the normal game. */
+    suspend fun chooseSize(openedFrom: String, speedrun: SpeedrunVariant? = viewModel.speedrun()?.variant): Int? {
+        val variant = speedrun?.let { mapOf("speedrun_variant" to it.wire) }.orEmpty()
+        analytics.track("screen_size_dialog", mapOf("opened_from" to openedFrom, "speedrun" to (speedrun != null)) + variant)
         val size = modal.ask<Int?>(WebDialog.Size((BoardSize.MIN..BoardSize.MAX).toList(), viewModel.squareSide(), BoardSize.VERY_LARGE.toList()))
         if (size == null) cancelled("size")
         return size

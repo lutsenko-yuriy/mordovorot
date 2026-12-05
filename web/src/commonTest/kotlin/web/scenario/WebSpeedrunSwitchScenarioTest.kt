@@ -238,7 +238,7 @@ class WebSpeedrunSwitchScenarioTest {
         assertEquals(GameMode.SPEEDRUN, again.state.modePicker)
         assertTrue(again.mordieSearches.started.isEmpty())
         assertEquals(true, again.props("app_launched").single()["speedrun"])
-        assertEquals(listOf(mapOf<String, Any>("opened_from" to "startup", "speedrun" to true)), again.ownProps("screen_size_dialog"))
+        assertEquals(listOf(mapOf<String, Any>("opened_from" to "startup", "speedrun" to true, "speedrun_variant" to "standard")), again.ownProps("screen_size_dialog"))
         again.game.onSizeChosen(3)
         assertEquals(3, again.state.side)
         assertNotNull(again.state.speedrun)

@@ -8,9 +8,10 @@ import application.viewmodel.SpeedrunTime
 import web.application.SpeedrunPreference
 import web.presentation.a11y.Announcements
 
-/** [WebGame]'s Speedrun mode (GH-380): switching it, and a solved run's stats. On: the explanation, then the normal game is kept (asking about a save when it
- *  can't be autosaved), then the size picker; a Cancel anywhere leaves the mode off. Off: no question, the kept game comes back, or a
- *  fresh one of the same size. [enabled] is the `speedrun` kill switch. */
+/** [WebGame]'s Speedrun mode (GH-380, GH-381): switching it, and a solved run's stats. To either variant: its explanation, then, from Normal,
+ *  the game is kept (asking about a save when it can't be autosaved), then the size picker; a Cancel anywhere leaves the mode as it was.
+ *  Between variants an unfinished run is dropped without asking. To Normal: no question, the kept game comes back, or a fresh one of the
+ *  same size. [enabled] is the `speedrun` kill switch. */
 internal class WebSpeedrunFlows(
     private val game: WebGame,
     private val viewModel: GameViewModel,
@@ -34,7 +35,17 @@ internal class WebSpeedrunFlows(
         val current = picker() ?: return
         if (!game.idle || mode == current) return
         val used = Focus.ModePicker(control, mode)
-        game.runFlow(used) { if (on) switchOff(used, byPointer) else switchOn(used) }
+        game.runFlow(used) {
+            val variant = mode.variant
+            if (variant == null) switchOff(used, byPointer) else switchTo(variant, used)
+        }
+    }
+
+    /** Uncovers a hidden run's board, which starts its clock (GH-381). */
+    fun onReveal() {
+        if (!game.idle) return
+        viewModel.revealSpeedrun()
+        game.render()
     }
 
     /** The explanation's answer: `true` is Start speedrun. */
@@ -59,36 +70,45 @@ internal class WebSpeedrunFlows(
         if (on) leave("shared_link")
     }
 
-    private suspend fun switchOn(used: Focus) {
-        analytics.track("screen_speedrun_dialog", mapOf("board_size" to viewModel.squareSide(), "move_count" to viewModel.moveCount()))
-        if (!modal.ask<Boolean>(WebDialog.Speedrun(SpeedrunVariant.STANDARD), leadsOn = { it })) return game.cancelled("speedrun")
-        val kept = when (val point = viewModel.keepReturnPoint()) {
-            is ReturnPoint.Saved -> point.name
-            ReturnPoint.None -> null
-            ReturnPoint.Failed -> when (askToSave()) {
-                ReplaySaveChoice.CANCEL -> return
-                ReplaySaveChoice.SAVE -> if (game.saveFlow("speedrun")) viewModel.currentSaveName() else return
-                ReplaySaveChoice.DONT_SAVE -> null
+    private suspend fun switchTo(variant: SpeedrunVariant, used: Focus) {
+        val fromNormal = !on
+        val side = viewModel.squareSide()
+        val named = mapOf("speedrun_variant" to variant.wire)
+        // The moves a speedrun would put away are the normal game's (GH-381).
+        val moves = if (fromNormal) mapOf("move_count" to viewModel.moveCount()) else emptyMap()
+        analytics.track("screen_speedrun_dialog", mapOf("board_size" to side) + moves + named)
+        if (!modal.ask<Boolean>(WebDialog.Speedrun(variant), leadsOn = { it })) return game.cancelled("speedrun", named)
+        // Only the normal game is kept: from a speedrun the one kept stays.
+        var kept: String? = null
+        if (fromNormal) {
+            kept = when (val point = viewModel.keepReturnPoint()) {
+                is ReturnPoint.Saved -> point.name
+                ReturnPoint.None -> null
+                ReturnPoint.Failed -> when (askToSave()) {
+                    ReplaySaveChoice.CANCEL -> return
+                    ReplaySaveChoice.SAVE -> if (game.saveFlow("speedrun")) viewModel.currentSaveName() else return
+                    ReplaySaveChoice.DONT_SAVE -> null
+                }
             }
         }
-        val size = game.dialogs.chooseSize("speedrun_toggle", speedrun = true)
+        val size = game.dialogs.chooseSize("mode_picker", variant)
         if (size == null) {
             // A save just made moved it to the board.
             game.closing = used
             return
         }
         // The name the game has now, a save just made included.
-        keep(kept, viewModel.currentSaveName())
-        preference.rememberVariant(SpeedrunVariant.STANDARD)
-        viewModel.switchSpeedrun(SpeedrunVariant.STANDARD, "mode_picker")
-        newGame(size, "speedrun_toggle")
-        game.gliding = Glide.SPEEDRUN_ON
+        if (fromNormal) keep(kept, viewModel.currentSaveName())
+        preference.rememberVariant(variant)
+        viewModel.switchSpeedrun(variant, "mode_picker")
+        newGame(size, "mode_picker")
+        if (fromNormal) game.gliding = Glide.SPEEDRUN_ON else game.glideFrom(side)
         game.closing = game.onBoard ?: Focus.PageStart
     }
 
     private suspend fun showStats() {
         val run = viewModel.speedrun() ?: return
-        analytics.track("screen_speedrun_stats_dialog", mapOf("board_size" to viewModel.squareSide()))
+        analytics.track("screen_speedrun_stats_dialog", mapOf("board_size" to viewModel.squareSide(), "speedrun_variant" to run.variant.wire))
         val stats = WebDialog.SpeedrunStats(SpeedrunTime.format(run.solvedMs ?: 0), run.moves, run.shifts, run.cursorSteps)
         if (!modal.ask<Boolean>(stats, leadsOn = { it })) return game.cancelled("speedrun_stats")
         // Cancel in the picker leaves the solved board, as Close does.
