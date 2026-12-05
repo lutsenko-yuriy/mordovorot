@@ -188,14 +188,19 @@ interface GameViewModel {
      *  no more shifts. */
     fun speedrun(): SpeedrunState?
 
+    /** Before the mode is switched on: what brings the normal game back afterwards, writing the autosave slot
+     *  (`autosave_written`, trigger `speedrun`) when nothing holds the game yet. */
+    fun keepReturnPoint(): ReturnPoint
+
     /** Switches the mode, tracking `speedrun_mode_changed` ([trigger] `toggle` or `shared_link`); does nothing when it
      *  is already [on]. Switching off drops a started run. The board stays: the caller starts or returns to a game,
      *  after switching, as Mordie joins or sits out a game as it begins. */
     fun switchSpeedrun(on: Boolean, trigger: String)
 
     /** Back to the normal game saved as [name] after switching the mode off: a load with no `load_command_used`, which
-     *  says `Back to your game.` Returns whether it was restored. */
-    suspend fun returnFromSpeedrun(name: String): Boolean
+     *  says `Back to your game.` [saveName] is the current save name it had as it was left (the view keeps it, a
+     *  reload included), which it takes back from an autosave slot. Returns whether it was restored. */
+    suspend fun returnFromSpeedrun(name: String, saveName: String?): Boolean
 
     /** A key moved the selection: starts a speedrun's clock and counts the step. */
     fun cursorStep()

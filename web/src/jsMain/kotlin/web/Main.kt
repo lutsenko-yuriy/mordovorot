@@ -2,6 +2,7 @@ package web
 
 import infrastructure.analytics.NoopAnalyticsService
 import kotlinx.browser.document
+import kotlin.js.Date
 import kotlinx.browser.window
 import kotlinx.coroutines.MainScope
 import domain.mordie.Mordie
@@ -64,6 +65,9 @@ fun main() {
         tutorial = true,
         browserLanguages = browserLanguages(),
         languages = true,
+        // GH-380: off until the page draws the toggle.
+        speedrun = false,
+        clock = { Date.now().toLong() },
     )
     renderer.game = game
     listenForKeys(root)

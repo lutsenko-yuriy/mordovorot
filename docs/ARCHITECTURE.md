@@ -289,6 +289,9 @@ web/                     # :web - the browser client (GH-110): `jvm()` + `js { b
 │   ├── presentation/WebControlsDialog.kt # The Controls dialog's flow over WebGame's modal and the session's mode (GH-171)
 │   ├── presentation/WebAlphabetHint.kt # GH-332: the alphabet hint's flow (`[ Hint 8 ]`, `WebDialog.AlphabetHint`), shaped like WebControlsDialog; its spoken letters
 │   ├── application/ShareTogglePreference.kt # GH-267, GH-272: a Share dialog toggle (`Include my tile labels` under `share_labels`, `Include my progress` under `share_progress`), on or off, read once per session
+│   ├── presentation/WebSpeedrunFlows.kt # GH-380: the toggle's flows: the explanation, `keepReturnPoint` and its save question, the size picker, switching off and the return, a launch in the mode, a share link leaving it
+│   ├── application/SpeedrunPreference.kt # GH-380: the remembered mode (`speedrun` = `on`/`off`), the save to come back to (`speedrun_return`) and the save name it had (`speedrun_return_name`)
+│   ├── presentation/WebFrames.kt     # `WebFrames`: what `WebGame` shows now, as a WebState (GH-380, split out of WebGame)
 │   ├── presentation/WebRestartFlows.kt # GH-349: `[ Restart ]` and R: a won board restarts at once, else the `RestartSave` question (Cancel / Don't save / Save through `saveFlow("restart")`), then `viewModel.restartGame`
 │   ├── presentation/WebTutorial.kt   # GH-288: the first-launch tutorial's flow: starts it (switch on, not seen, no saves), checks every shift against the step's (WebShifts.line, WebDragFlows.onEnd), blocks others, the 3 s pause at step 5, Skip, step 6; `guidance()` is the frame's panel (Guidance.kt); GH-289: `offered`, `onReplay` (the `ReplaySave` question, then `begin("replay")`) and `onReplayAnswered` replay it from the Give Up row's `[ Tutorial 9 ]`
 │   ├── presentation/Guidance.kt      # GH-288: the panel's step, text, Controls and the asked line (Guidance, TutorialHighlight)
@@ -432,6 +435,7 @@ web/                     # :web - the browser client (GH-110): `jvm()` + `js { b
 ├── src/jsMain/kotlin/web/presentation/DomPlayKeys.kt # GH-171: keys outside dialogs -> WebGame.onKey, and PressedWith from
 │                                       # every keydown and pointerdown, in the capture phase
 ├── src/jsMain/kotlin/web/presentation/DomSolution.kt # The step list, Prev/Next/Restart and the Give Up row (GH-126), with its `[ Tutorial ]` button (GH-289); GH-332: `[ Hint ]` between them, `[ Tutorial 9 ]`
+├── src/jsMain/kotlin/web/presentation/DomSpeedrunDialogs.kt # GH-380: the speedrun explanation and save question
 ├── src/jsMain/kotlin/web/presentation/DomAlphabetHint.kt # GH-332: the alphabet hint dialog's grid of letters (the board's in an outline, the rest greyed)
 ├── src/jsMain/kotlin/web/presentation/DomGuidance.kt # GH-288: the tutorial's bubble and buttons (they stand where the toolbar does, and are the
 │                                       # element Mordie's arriving line rises from) and the asked line's highlight, placed by DomBoard
@@ -504,7 +508,7 @@ web/                     # :web - the browser client (GH-110): `jvm()` + `js { b
 │                                       # when rootFontPx leaves the default alone
 ├── src/commonTest/kotlin/web/presentation/drag/     # LineDragTest, WrapPositionsTest
 ├── src/commonTest/kotlin/web/presentation/tutorial/ # TutorialScriptTest, TutorialProgressTest, TutorialTextTest (GH-288), TutorialWaysTest (GH-290)
-├── src/commonTest/kotlin/web/application/ # ShareLinkTest, ShareTogglePreferenceTest, TutorialPreferenceTest (GH-369: moved with their classes)
+├── src/commonTest/kotlin/web/application/ # ShareLinkTest, ShareTogglePreferenceTest, TutorialPreferenceTest, SpeedrunPreferenceTest (GH-380) (GH-369: moved with their classes)
 ├── src/commonTest/kotlin/web/infrastructure/storage/  # BrowserSaveRepositoryTest, BrowserPreferenceRepositoryTest
 │                                       # over InMemoryKeyValueStore
 ├── src/jvmTest/kotlin/web/layers/      # GH-369: LayerRules (which layer may import which), LayerRulesTest (a failing fixture per rule),
@@ -658,7 +662,9 @@ web client). In the mode Mordie doesn't search and nothing is autosaved. The web
 switching flows, the toggle, the timer line and the dialogs.
 The viewmodel part is in: a view reads `speedrun()` (a `SpeedrunState`, `null` off the mode),
 switches with `switchSpeedrun`, reports `cursorStep()` and `tileSelected()`, and comes back with
-`returnFromSpeedrun`; `SpeedrunTime` words the clock.
+`returnFromSpeedrun`; `SpeedrunTime` words the clock. Before switching on it asks
+`keepReturnPoint()` (a `ReturnPoint`) what will bring the normal game back.
+Switching is in on the web too, kept off by `Main.kt` until the toggle is drawn: `WebSpeedrunFlows`.
 
 ### view (presentation layer: `web.presentation`)
 UI only: `web.presentation.WebGame` drives the page, renders the board and

@@ -26,6 +26,10 @@ object EnglishDialogTexts : DialogTexts {
     override val installStepsMac = "In Safari's menu bar, choose File, then Add to Dock."
     override val installSaves = "The installed game starts with no saves. To take a game across, send its link to yourself with the game's Share."
     override val replaySaveTitle = "Save your game first?"
+    override val speedrunTitle = "Speedrun mode"
+    override val speedrunMessage = "Solve a bigger board against the clock. The clock starts with your first move and never pauses. A speedrun is not saved. Your current game comes back when you switch the mode off."
+    override val speedrunStart = "Start speedrun"
+    override val speedrunSaveMessage = "Your game couldn't be saved automatically, and the speedrun replaces it."
 
     override val veryLargeTitle = "Very large"
     override val veryLargeWarning = "Harder to solve, and the tiles may be too small to use comfortably."

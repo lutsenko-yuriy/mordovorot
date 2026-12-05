@@ -2,7 +2,6 @@ package application.viewmodel.usecase
 
 import infrastructure.analytics.contracts.AnalyticsService
 import domain.board_model.BoardModel
-import application.viewmodel.CurrentSaveName
 import application.viewmodel.GameStart
 import application.viewmodel.Speedrun
 import application.viewmodel.SpeedrunRun
@@ -16,14 +15,10 @@ internal class SpeedrunUseCase(
     private val board: BoardModel,
     private val analytics: AnalyticsService,
     private val gameStart: GameStart,
-    private val currentSaveName: CurrentSaveName,
     private val clock: () -> Long,
 ) {
 
     val on: Boolean get() = speedrun.on
-
-    /** The current save name of the game the mode was switched on from. */
-    val saveNameLeft: String? get() = speedrun.saveNameLeft
 
     /** Whether the run is over, so the board takes no more shifts. */
     val solved: Boolean get() = on && speedrun.run.solved
@@ -42,7 +37,6 @@ internal class SpeedrunUseCase(
 
     fun switch(enabled: Boolean, trigger: String) {
         if (enabled == on) return
-        if (enabled) speedrun.saveNameLeft = currentSaveName.name
         if (!enabled) trackAbandoned(abandonment(if (trigger == "toggle") "toggle_off" else trigger))
         speedrun.on = enabled
         reset()

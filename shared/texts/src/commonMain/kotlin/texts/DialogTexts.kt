@@ -32,6 +32,12 @@ interface DialogTexts {
     val installSaves: String
     val replaySaveTitle: String
 
+    /** Speedrun mode (GH-380): the explanation and its button, and the save question's message under [replaySaveTitle]. */
+    val speedrunTitle: String
+    val speedrunMessage: String
+    val speedrunStart: String
+    val speedrunSaveMessage: String
+
     val veryLargeTitle: String
     val veryLargeWarning: String
 

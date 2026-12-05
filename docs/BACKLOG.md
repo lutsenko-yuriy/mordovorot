@@ -8,7 +8,7 @@ The `## In Progress` section at the top is the one exception — it is maintaine
 
 ## In Progress
 
-- GH-380: Speedrun mode: a standard speedrun with a timer and final stats (WU1/4 merged; WU2-WU4 pending)
+- GH-380: Speedrun mode: a standard speedrun with a timer and final stats (WU2/4 merged; WU3-WU4 pending)
 
 ---
 

@@ -13,6 +13,12 @@ A record of all versioned releases. For planned work and known issues, see @docs
 - ...
 -->
 
+## [0.61.14] — 2026-12-05 (PR #385 merged)
+
+### Added
+
+- [wip] [app] (PR #385) GH-380: WU2 of 4, switching speedrun mode on and off in the web client. It stays off until WU4 draws the toggle, so players see no change yet. `WebGame.frame()` moved to `WebFrame.kt`.
+
 ## [0.61.13] — 2026-12-05 (PR #384 merged)
 
 ### Added

@@ -50,10 +50,10 @@ internal class LoadGameUseCase(
     /** The normal game coming back after a speedrun (GH-380): not a load the player chose, so no `load_command_used`,
      *  its line says `Back to your game.`, any failure says the game couldn't be brought back, and an unsolvable save
      *  is not offered a repair. Back from an autosave slot,
-     *  the current save name is [saveNameLeft], not the slot's. */
-    suspend fun returnTo(name: String, saveNameLeft: String?): LoadResult {
+     *  the current save name is [saveName], not the slot's. */
+    suspend fun returnTo(name: String, saveName: String?): LoadResult {
         val result = load(name, trigger = "command", returning = true)
-        if (result == LoadResult.LOADED && AutosaveSlot.isAutosave(name)) currentSaveName.name = saveNameLeft
+        if (result == LoadResult.LOADED && AutosaveSlot.isAutosave(name)) currentSaveName.name = saveName
         return result
     }
 

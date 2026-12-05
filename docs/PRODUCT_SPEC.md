@@ -798,3 +798,16 @@ Puts the current game back to its starting arrangement, with the same size and t
 - **Mordie** keeps his search and any solution. His line goes back to the game's opening line until his next check (5 shifts), then his found line returns, with no new found event. After a won board his race resumes and `[ Give Up ]` is live again once he has an answer.
 - **Focus** after a restart: the board on a computer, `[ New ]` on touch.
 - **Analytics:** `screen_restart_save_dialog`, `game_restarted`, `dialog_cancelled` (`restart_save`), `screen_save_dialog.opened_from = restart`, `board_solved.restart_count` (`docs/ANALYTICS_EVENTS.md`).
+
+### Feature 16 — Speedrun mode (GH-380)
+A timed way to play in the browser. The page keeps it switched off until its toggle is drawn; these are the rules for switching it.
+
+- **The toggle** shows once the tutorial is done or skipped, and not while it runs, a replay included. The choice is remembered between visits.
+- **Switching on** opens `Speedrun mode`, an explanation with `[ Cancel ] [ Start speedrun ]`, every time. Start speedrun keeps the normal game, then opens the size picker; a size switches the mode on. A Cancel anywhere leaves the mode off and the game as it was.
+- **Keeping the game:** the current save or the autosave slot is used where one already holds the game as it is, otherwise the autosave slot is written. An untouched, solved or given-up board is not kept. If the write fails, `Save your game first?` offers `[ Cancel ] [ Don't save ] [ Save ]`; a cancelled or failed save is Cancel.
+- **In the mode** Mordie sits out, nothing is saved or autosaved, and the page never asks before leaving.
+- **Switching off** asks nothing and drops an unfinished run. The kept game comes back with its moves and its save name, a reload in between included, saying `Back to your game.` With none kept, a fresh game of the same size starts. A kept save that is gone or can't be read says `Couldn't bring your game back.` and starts a fresh game too.
+- **A launch in the mode** opens the size picker, with no restore offer.
+- **A share link** that opens a board switches the mode off first and opens as a normal game; a link that can't be opened leaves the mode on.
+- **Analytics:** the GH-380 section of `docs/ANALYTICS_EVENTS.md`.
+
