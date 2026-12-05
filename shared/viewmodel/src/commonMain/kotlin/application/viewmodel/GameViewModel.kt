@@ -198,8 +198,9 @@ interface GameViewModel {
     fun switchSpeedrun(on: Boolean, trigger: String)
 
     /** Back to the normal game saved as [name] after switching the mode off: a load with no `load_command_used`, which
-     *  says `Back to your game.` Returns whether it was restored. */
-    suspend fun returnFromSpeedrun(name: String): Boolean
+     *  says `Back to your game.` [saveName] is the current save name it had as it was left (the view keeps it, a
+     *  reload included), which it takes back from an autosave slot. Returns whether it was restored. */
+    suspend fun returnFromSpeedrun(name: String, saveName: String?): Boolean
 
     /** A key moved the selection: starts a speedrun's clock and counts the step. */
     fun cursorStep()

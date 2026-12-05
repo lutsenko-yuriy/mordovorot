@@ -256,4 +256,22 @@ class WebSpeedrunSwitchScenarioTest {
         again.assertModeOff(tiles, 3)
         assertEquals(texts().status.backToYourGame, again.state.status)
     }
+
+    @Test
+    fun theSaveNameSurvivesAReload() = webTest {
+        val page = fresh().seed("mine", ONE_SHIFT_FROM_SOLVED, moves = 2)
+        page.game.onLoad()
+        page.game.onLoadChosen("mine")
+        // The moves since the load leave through the autosave slot.
+        page.threeMoves()
+        page.switchSpeedrunOn()
+
+        val again = reload(page)
+        again.game.onSizeChosen(null)
+        again.game.speedrun.onToggle()
+        again.game.onSave()
+
+        assertEquals("mine", assertIs<WebDialog.Save>(again.state.dialog).name)
+        assertEquals(5, again.state.moves)
+    }
 }

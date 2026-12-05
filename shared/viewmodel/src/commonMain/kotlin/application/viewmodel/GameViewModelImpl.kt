@@ -183,7 +183,7 @@ class GameViewModelImpl internal constructor(
 
     override fun switchSpeedrun(on: Boolean, trigger: String) = speedrunUseCase.switch(on, trigger)
 
-    override suspend fun returnFromSpeedrun(name: String): Boolean = loadGameUseCase.returnTo(name, speedrunUseCase.saveNameLeft) == LoadResult.LOADED
+    override suspend fun returnFromSpeedrun(name: String, saveName: String?): Boolean = loadGameUseCase.returnTo(name, saveName) == LoadResult.LOADED
 
     override fun cursorStep() = speedrunUseCase.cursorStep()
 

@@ -6,9 +6,6 @@ class Speedrun(on: Boolean = false, internal val countsCursorSteps: Boolean = tr
     var on: Boolean = on
         internal set
     internal var run = SpeedrunRun()
-
-    /** The current save name when the mode was switched on, for the return. */
-    internal var saveNameLeft: String? = null
 }
 
 /** One speedrun (GH-380): the clock waits for the first input, never pauses, and a solve freezes it. */

@@ -25,32 +25,36 @@ class SpeedrunPreferenceTest {
 
         assertFalse(preference.on())
         assertNull(preference.returnName())
+        assertNull(preference.returnSaveName())
     }
 
     @Test
     fun `keeps the mode and the return save`() {
         SpeedrunPreference(store).apply {
             rememberOn(true)
-            rememberReturnName("mine")
+            rememberReturn("Autosave_numbers_4x4", "mine")
         }
 
         assertEquals("on", store.get("speedrun"))
-        assertEquals("mine", store.get("speedrun_return"))
+        assertEquals("Autosave_numbers_4x4", store.get("speedrun_return"))
+        assertEquals("mine", store.get("speedrun_return_name"))
         assertTrue(SpeedrunPreference(store).on())
-        assertEquals("mine", SpeedrunPreference(store).returnName())
+        assertEquals("Autosave_numbers_4x4", SpeedrunPreference(store).returnName())
+        assertEquals("mine", SpeedrunPreference(store).returnSaveName())
     }
 
     @Test
     fun `forgets both`() {
         val preference = SpeedrunPreference(store)
         preference.rememberOn(true)
-        preference.rememberReturnName("mine")
+        preference.rememberReturn("Autosave_numbers_4x4", "mine")
 
         preference.rememberOn(false)
-        preference.rememberReturnName(null)
+        preference.rememberReturn(null, null)
 
         assertFalse(preference.on())
         assertNull(preference.returnName())
+        assertNull(preference.returnSaveName())
     }
 
     @Test
@@ -58,9 +62,10 @@ class SpeedrunPreferenceTest {
         val preference = SpeedrunPreference(Broken)
 
         preference.rememberOn(true)
-        preference.rememberReturnName("mine")
+        preference.rememberReturn("Autosave_numbers_4x4", "mine")
 
         assertFalse(preference.on())
         assertNull(preference.returnName())
+        assertNull(preference.returnSaveName())
     }
 }

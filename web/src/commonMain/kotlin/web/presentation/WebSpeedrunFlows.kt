@@ -18,8 +18,9 @@ internal class WebSpeedrunFlows(
     private val enabled: Boolean,
 ) {
 
-    /** The save the normal game comes back from, `null` for none; held here too, as the store may be refusing writes. */
+    /** The save the normal game comes back from, `null` for none, and the save name it had; held here too, as the store may be refusing writes. */
     private var returnName = preference.returnName()
+    private var returnSaveName = preference.returnSaveName()
 
     val on: Boolean get() = viewModel.speedrun() != null
 
@@ -66,7 +67,8 @@ internal class WebSpeedrunFlows(
             game.closing = Focus.SpeedrunToggle
             return
         }
-        keep(kept)
+        // The name the game has now, a save just made included.
+        keep(kept, viewModel.currentSaveName())
         preference.rememberOn(true)
         viewModel.switchSpeedrun(true, "toggle")
         newGame(size, "speedrun_toggle")
@@ -87,8 +89,9 @@ internal class WebSpeedrunFlows(
     private suspend fun switchOff(byPointer: Boolean) {
         leave("toggle")
         val kept = returnName
-        keep(null)
-        if (kept == null || !viewModel.returnFromSpeedrun(kept)) newGame(viewModel.squareSide(), "speedrun_off")
+        val saveName = returnSaveName
+        keep(null, null)
+        if (kept == null || !viewModel.returnFromSpeedrun(kept, saveName)) newGame(viewModel.squareSide(), "speedrun_off")
         // A click goes on to the board on a computer, as the language picker's does; a key press stays, to be pressed again.
         game.closing = game.onBoard.takeIf { byPointer } ?: Focus.SpeedrunToggle
     }
@@ -98,9 +101,10 @@ internal class WebSpeedrunFlows(
         preference.rememberOn(false)
     }
 
-    private fun keep(name: String?) {
+    private fun keep(name: String?, saveName: String?) {
         returnName = name
-        preference.rememberReturnName(name)
+        returnSaveName = saveName
+        preference.rememberReturn(name, saveName)
     }
 
     private fun newGame(size: Int, trigger: String) {

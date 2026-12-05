@@ -44,7 +44,7 @@ class ViewModelSpeedrunReturnTest {
         playASpeedrun()
         var returned = false
 
-        ui.drive(viewModel) { returned = viewModel.returnFromSpeedrun("mine") }
+        ui.drive(viewModel) { returned = viewModel.returnFromSpeedrun("mine", "mine") }
 
         assertTrue(returned)
         assertContentEquals(left, viewModel.boardState())
@@ -63,7 +63,7 @@ class ViewModelSpeedrunReturnTest {
         assertEquals(AutosaveResult.SAVED, viewModel.autosave("speedrun"))
         playASpeedrun()
 
-        ui.drive(viewModel) { viewModel.returnFromSpeedrun("Autosave_numbers_3x3") }
+        ui.drive(viewModel) { viewModel.returnFromSpeedrun("Autosave_numbers_3x3", "mine") }
 
         assertEquals("mine", viewModel.currentSaveName())
     }
@@ -74,7 +74,7 @@ class ViewModelSpeedrunReturnTest {
         viewModel.autosave("speedrun")
         playASpeedrun()
 
-        ui.drive(viewModel) { viewModel.returnFromSpeedrun("Autosave_numbers_4x4") }
+        ui.drive(viewModel) { viewModel.returnFromSpeedrun("Autosave_numbers_4x4", null) }
 
         assertEquals(4, viewModel.squareSide())
         assertNull(viewModel.currentSaveName())
@@ -85,7 +85,7 @@ class ViewModelSpeedrunReturnTest {
         playASpeedrun()
         var returned = true
 
-        ui.drive(viewModel) { returned = viewModel.returnFromSpeedrun("gone") }
+        ui.drive(viewModel) { returned = viewModel.returnFromSpeedrun("gone", null) }
 
         assertFalse(returned)
         assertEquals(5, viewModel.squareSide())
@@ -99,7 +99,7 @@ class ViewModelSpeedrunReturnTest {
         saves.loadException = IllegalStateException("damaged")
         var returned = true
 
-        ui.drive(viewModel) { returned = viewModel.returnFromSpeedrun("mine") }
+        ui.drive(viewModel) { returned = viewModel.returnFromSpeedrun("mine", "mine") }
 
         assertFalse(returned)
         assertEquals(listOf("Couldn't bring your game back."), ui.shownMessages)
@@ -111,7 +111,7 @@ class ViewModelSpeedrunReturnTest {
         playASpeedrun()
         var returned = true
 
-        ui.drive(viewModel) { returned = viewModel.returnFromSpeedrun("broken") }
+        ui.drive(viewModel) { returned = viewModel.returnFromSpeedrun("broken", null) }
 
         assertFalse(returned)
         assertEquals(5, viewModel.squareSide())
