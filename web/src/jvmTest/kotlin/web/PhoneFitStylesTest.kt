@@ -2,6 +2,7 @@ package web
 
 import java.io.File
 import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 /** GH-147, GH-148: tall or wide, the whole game fits the window and nothing scrolls; the tiles shrink instead.
@@ -189,5 +190,15 @@ class PhoneFitStylesTest {
         for (name in listOf("--gap", "--pitch", "--arrow")) assertTrue("$name:" in stage, "$name in $stage")
         // Centred, Moves shares the switch's row rather than leaving it empty.
         assertTrue("padding-block: 8px 12px;" in rule(stacked, "body .app.speedrun.computer"), stacked)
+    }
+
+    /** GH-380: only a very short phone's panel rises into the switch's row, and only where the width keeps it clear of the switch: counted
+     *  in text units, larger text would make an ordinary computer window short and put Moves under the switch. */
+    @Test
+    fun `the side panel rises beside the Speedrun switch on very short wide phones only`() {
+        val speedrun = File("src/jsMain/resources/speedrun.css").readText()
+        val rising = Regex("""(?m)^@media ([^{]+) \{\n    body\.speedrun-offered [^{]*\.panel \{""").findAll(speedrun).map { it.groupValues[1] }.toList()
+
+        assertEquals(listOf("(orientation: landscape) and (max-height: 340px) and (min-width: 35.5em)"), rising)
     }
 }
