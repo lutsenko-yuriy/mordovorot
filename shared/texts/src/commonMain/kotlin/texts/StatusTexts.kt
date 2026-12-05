@@ -7,6 +7,12 @@ interface StatusTexts {
     fun saveNameRejected(name: String): String
     fun loaded(name: String): String
     fun loadFailed(name: String): String
+
+    /** The normal game is back after a speedrun (GH-380). */
+    val backToYourGame: String
+
+    /** The save to come back to is gone or can't be read (GH-380). */
+    val gameNotReturned: String
     fun saveDamaged(name: String): String
 
     /** A save with a first character no version here knows (GH-313): a newer build wrote it. */

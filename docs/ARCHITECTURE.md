@@ -250,7 +250,8 @@ shared/                  # GH-41: the platform-independent game as Kotlin Multip
 │                                     # GH-349), TileLabelsUseCase (the labels dialog's
 │                                     # screen view and OK, GH-139), ControlsDialogUseCase (the
 │                                     # Controls dialog's screen view, GH-170); both take `screen`
-│                                     # from ScreenName.kt's one rule
+│                                     # from ScreenName.kt's one rule, SpeedrunUseCase (GH-380: switching
+│                                     # the mode, the run's clock and counts, its analytics)
 ├── texts/               # GH-274 (WU1): :shared:texts - every text the player sees, under stable keys (an
 │                          # interface per area: mordie, tutorial, dialogs, status, page, keys, reader), English
 │                          # first in `texts.en`; a text with a number or a name is a function of it, so
@@ -655,6 +656,9 @@ frozen at the solve, with shifts and cursor steps), `SpeedrunUseCase` owns switc
 and the return to the normal game, and the clock is an injected `() -> Long` (system time in the
 web client). In the mode Mordie doesn't search and nothing is autosaved. The web client adds the
 switching flows, the toggle, the timer line and the dialogs.
+The viewmodel part is in: a view reads `speedrun()` (a `SpeedrunState`, `null` off the mode),
+switches with `switchSpeedrun`, reports `cursorStep()` and `tileSelected()`, and comes back with
+`returnFromSpeedrun`; `SpeedrunTime` words the clock.
 
 ### view (presentation layer: `web.presentation`)
 UI only: `web.presentation.WebGame` drives the page, renders the board and

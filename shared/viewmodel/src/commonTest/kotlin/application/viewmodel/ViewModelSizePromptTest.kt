@@ -30,7 +30,7 @@ class ViewModelSizePromptTest {
         assertEquals(listOf(4), ui.chooseBoardSizeCalls)
         assertEquals(listOf("newGame(3)"), board.calls)
         assertEquals(
-            listOf(Event("new_game_size_selected", mapOf("size" to 3, "trigger" to "startup_prompt"))),
+            listOf(Event("new_game_size_selected", mapOf("size" to 3, "trigger" to "startup_prompt", "speedrun" to false))),
             analytics.events,
         )
     }
@@ -48,7 +48,7 @@ class ViewModelSizePromptTest {
         assertEquals(listOf(4), ui.chooseBoardSizeCalls)
         assertEquals(listOf("newGame(5)"), board.calls)
         assertEquals(
-            Event("new_game_size_selected", mapOf("size" to 5, "trigger" to "startup_prompt")),
+            Event("new_game_size_selected", mapOf("size" to 5, "trigger" to "startup_prompt", "speedrun" to false)),
             analytics.events.last(),
         )
     }

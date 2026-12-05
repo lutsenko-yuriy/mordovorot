@@ -15,6 +15,7 @@ import application.viewmodel.usecase.NewGameUseCase
 import application.viewmodel.usecase.RestartGameUseCase
 import application.viewmodel.usecase.SaveGameUseCase
 import application.viewmodel.usecase.SolutionUseCase
+import application.viewmodel.usecase.SpeedrunUseCase
 import application.viewmodel.usecase.StartupRestoreUseCase
 import application.viewmodel.usecase.TileLabelsUseCase
 
@@ -46,6 +47,7 @@ class GameViewModelImpl internal constructor(
     private val tileLabels: SessionTileLabels,
     private val language: SessionLanguage,
     private val languageUseCase: LanguageUseCase,
+    private val speedrunUseCase: SpeedrunUseCase,
 ) : GameViewModel {
 
     override val uiRequests: ReceiveChannel<UiRequest<*>> = ui.requests
@@ -70,22 +72,25 @@ class GameViewModelImpl internal constructor(
      *  `shift_keys` (GH-101) and `shift_input` (GH-110) follow the solving shift's [source].
      *  [action] runs `|steps|` times (GH-110), each one counted by Mordie, and solved is checked
      *  once at the end, so a drag passing through the solved board doesn't count. The solution
-     *  screen (GH-126) takes no shifts; the views don't offer any there. */
+     *  screen (GH-126) takes no shifts; the views don't offer any there, nor does a solved speedrun (GH-380), whose
+     *  clock the first shift starts and which a save never holds. */
     private fun shift(source: ShiftSource?, steps: Int = 1, action: () -> Unit) {
-        if (steps == 0 || solutionUseCase.onScreen) return
+        if (steps == 0 || solutionUseCase.onScreen || speedrunUseCase.solved) return
         val wasSolved = board.isCorrect()
+        speedrunUseCase.shifting(abs(steps))
         repeat(abs(steps)) {
             action()
             mordieHooks.onShift()
         }
         source?.let(gameShiftSources::record)
-        unsavedProgress.unsaved = true
+        if (!speedrunUseCase.on) unsavedProgress.unsaved = true
         if (!wasSolved && board.isCorrect()) {
             val mordieProps = mordieHooks.onSolved()
             analytics.track(
                 "board_solved",
                 mapOf("move_count" to board.moveCount, "board_size" to board.squareSide, "tile_labels" to tileLabels.current.wireName, "tutorial" to mordieHooks.tutorialGame, "restart_count" to gameStart.restarts) +
                     mordieProps +
+                    speedrunUseCase.solve() +
                     gameShiftSources.propertiesFor(source),
             )
         }
@@ -171,4 +176,14 @@ class GameViewModelImpl internal constructor(
     override fun language(): Language = language.current
 
     override fun changeLanguage(language: Language, control: String) = languageUseCase.change(language, control)
+
+    override fun speedrun(): SpeedrunState? = speedrunUseCase.state()
+
+    override fun switchSpeedrun(on: Boolean, trigger: String) = speedrunUseCase.switch(on, trigger)
+
+    override suspend fun returnFromSpeedrun(name: String): Boolean = loadGameUseCase.returnTo(name, speedrunUseCase.saveNameLeft) == LoadResult.LOADED
+
+    override fun cursorStep() = speedrunUseCase.cursorStep()
+
+    override fun tileSelected() = speedrunUseCase.input()
 }

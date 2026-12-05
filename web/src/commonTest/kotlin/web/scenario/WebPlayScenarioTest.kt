@@ -71,7 +71,7 @@ class WebPlayScenarioTest {
         assertEquals(0, page.state.moves)
         assertNull(page.state.dialog)
         assertTrue(Solvability.isSolvable(page.state.tiles.map { it - 1 }.toIntArray()))
-        assertEquals(listOf(mapOf<String, Any?>("size" to 3, "trigger" to "toolbar")), page.ownProps("new_game_size_selected"))
+        assertEquals(listOf(mapOf<String, Any?>("size" to 3, "trigger" to "toolbar", "speedrun" to false)), page.ownProps("new_game_size_selected"))
     }
 
     @Test

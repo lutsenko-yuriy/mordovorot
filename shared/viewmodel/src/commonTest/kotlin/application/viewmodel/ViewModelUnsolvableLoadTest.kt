@@ -135,7 +135,7 @@ class ViewModelUnsolvableLoadTest {
             listOf(
                 Event("load_command_used", mapOf("trigger" to "command", "result" to "unsolvable")),
                 Event("unsolvable_save_resolved", mapOf("choice" to "new_game", "trigger" to "command", "board_size" to 3)),
-                Event("new_game_size_selected", mapOf("size" to 5, "trigger" to "unsolvable_save")),
+                Event("new_game_size_selected", mapOf("size" to 5, "trigger" to "unsolvable_save", "speedrun" to false)),
             ),
             analytics.events,
         )
@@ -206,7 +206,7 @@ class ViewModelUnsolvableLoadTest {
                 Event("load_command_used", mapOf("trigger" to "startup_prompt", "result" to "unsolvable")),
                 Event("unsolvable_save_resolved", mapOf("choice" to "new_game", "trigger" to "startup_prompt", "board_size" to 3)),
                 Event("startup_restore_decision", mapOf("decision" to "new_game", "save_file_count" to 1)),
-                Event("new_game_size_selected", mapOf("size" to 5, "trigger" to "startup_prompt")),
+                Event("new_game_size_selected", mapOf("size" to 5, "trigger" to "startup_prompt", "speedrun" to false)),
             ),
             analytics.events,
         )

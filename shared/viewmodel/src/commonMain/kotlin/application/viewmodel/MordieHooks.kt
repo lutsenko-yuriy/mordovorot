@@ -20,16 +20,17 @@ internal class MordieHooks(
     private val board: BoardModel,
     private val analytics: AnalyticsService,
     private val solutionScreen: SolutionScreen,
+    private val speedrun: Speedrun,
 ) {
 
     /** Whether this game is the first-launch tutorial's (GH-288); not saved, so a load says false. */
     var tutorialGame = false
         private set
 
-    /** A fresh game; [sender]'s progress (GH-272, a share link's) opens Mordie's line. */
+    /** A fresh game; [sender]'s progress (GH-272, a share link's) opens Mordie's line. He sits a speedrun out (GH-380). */
     fun onNewGame(sender: SharedProgress? = null, tutorial: Boolean = false) {
         tutorialGame = tutorial
-        mordie.startFresh(board.boardArray, sender?.let(::friendLine))
+        if (speedrun.on) mordie.clear() else mordie.startFresh(board.boardArray, sender?.let(::friendLine))
     }
 
     private fun friendLine(progress: SharedProgress): MordieLine.Friend = when (progress) {
