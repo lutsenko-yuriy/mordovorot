@@ -655,6 +655,9 @@ frozen at the solve, with shifts and cursor steps), `SpeedrunUseCase` owns switc
 and the return to the normal game, and the clock is an injected `() -> Long` (system time in the
 web client). In the mode Mordie doesn't search and nothing is autosaved. The web client adds the
 switching flows, the toggle, the timer line and the dialogs.
+The viewmodel part is in: a view reads `speedrun()` (a `SpeedrunState`, `null` off the mode),
+switches with `switchSpeedrun`, reports `cursorStep()` and `tileSelected()`, and comes back with
+`returnFromSpeedrun`; `SpeedrunTime` words the clock.
 
 ### view (presentation layer: `web.presentation`)
 UI only: `web.presentation.WebGame` drives the page, renders the board and
