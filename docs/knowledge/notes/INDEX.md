@@ -126,6 +126,7 @@ Generated from `bookmarks:` frontmatter in `docs/knowledge/notes/*.md`. Run `pyt
 - [GH-366: Harness: a keys case that reaches the Update dialog after GH-338](GH-366.md)
 - [GH-369: Restructure the code into DDD-style layers (domain, application, infrastructure, presentation)](GH-369.md)
 - [GH-376: Dev server returns 404 for mordie-worker.js under :web:serve -t](GH-376.md)
+- [GH-380: Speedrun mode: a standard speedrun with a timer and final stats](GH-380.md)
 - [GH-41: Kotlin Multiplatform shared modules: Core, Analytics, Mordie, Storage, ViewModel](GH-41.md)
 - [GH-6: Save and load game state to/from local files](GH-6.md)
 - [GH-62: Move counter](GH-62.md)
