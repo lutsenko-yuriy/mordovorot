@@ -42,4 +42,4 @@ PR state, checks). If it is stuck, stop it, finish the step yourself and tell th
 
 Run the plan's verification checklist. Automate the [human] items wherever a script can drive
 the real app, and list what is left for the user. Then stop: the first question to the user is
-the PR approval and `/debrief` (`FEATURE.md` step 12), followed by `/ship`.
+the PR approval and `/debrief` (`FEATURE.md` step 12), followed by `/merge-pr`.

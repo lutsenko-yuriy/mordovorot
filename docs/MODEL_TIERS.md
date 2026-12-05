@@ -50,7 +50,7 @@ This project describes what each skill needs from a model using two axes: **Effo
 | `research` | FOCUSED | ARCHITECTURAL | Thesis/antithesis/synthesis literature research |
 | `draft-scenarios` | FOCUSED | TACTICAL | Write red integration test stubs from a ticket spec |
 | `implement` | FOCUSED | TACTICAL | Implement a scoped work unit correctly and completely |
-| `ship` | RAPID | TACTICAL | Structured housekeeping: close issues, update docs, bump version, merge |
+| `merge-pr` | RAPID | TACTICAL | Structured housekeeping: close issues, update docs, bump version, merge |
 | `summarize` | RAPID | MECHANICAL | Structured PM data fetch and format |
 
 ---

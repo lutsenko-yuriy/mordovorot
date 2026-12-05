@@ -4,5 +4,5 @@
 | THOROUGH | TACTICAL | `audit` |
 | FOCUSED | ARCHITECTURAL | `review`, `analyze`, `experiment`, `skill-creator`, `onboard` |
 | FOCUSED | TACTICAL | `implement` |
-| RAPID | TACTICAL | `ship` |
+| RAPID | TACTICAL | `merge-pr` |
 | RAPID | MECHANICAL | `summarize`, `style` |
