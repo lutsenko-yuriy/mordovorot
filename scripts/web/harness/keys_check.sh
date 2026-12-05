@@ -135,6 +135,9 @@ queries=(
   "report=keys&boards=3&mode=speedrun-solved&keys=Tab,Tab,Escape"
   "report=keys&boards=3&mode=speedrun-solved&keys=click:Close,r"
   "report=keys&boards=3&mode=speedrun-solved&keys=focus:dialog-ok,Enter,Escape"
+  # GH-380: a New of another size glides, and the board still has focus after it, for a select key, in the game and in a speedrun.
+  "report=keys&keys=focus:new,Enter,focus:size-5,Enter,d,S-Tab"
+  "report=keys&boards=3&mode=speedrun&keys=focus:new,Enter,focus:size-4,Enter,d"
 )
 
 log="$(cd "$project" && ./gradlew -q :web:jsBrowserDistribution 2>&1)" || {

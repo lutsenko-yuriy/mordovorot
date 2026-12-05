@@ -161,8 +161,12 @@ class DomRenderer(
     private fun panel(state: WebState) = element("div", "panel").apply {
         val dialogOpen = state.dialog != null
         append(
-            text("moves", if (state.movesShown) texts().page.movesCounter(state.moves) else "").apply {
-                timer.draw(state.speedrun)?.let { append(" ", it) }
+            // The counter and the time in a box of their own width, which a glide moves (GH-380).
+            element("div", "moves").apply {
+                append(element("span", "count").apply {
+                    textContent = if (state.movesShown) texts().page.movesCounter(state.moves) else ""
+                    timer.draw(state.speedrun)?.let { append(" ", it) }
+                })
             }.also { moves = it },
             element("div", "mordie").apply { append(element("div", "line")) }.also { mordie = it },
             *listOfNotNull(state.solution?.let { replayButtons(it, { game }, dialogOpen) }, giveUpRow(state, { game }, dialogOpen)).toTypedArray(),

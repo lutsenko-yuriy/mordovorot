@@ -2,7 +2,7 @@
    their place, the board, Moves and the buttons that stay travel to their new places, and the rest of the page fades. Names are given only
    while a glide plays. */
 
-:root {
+html.gliding {
     --glide-half: 0.3s;
 }
 
@@ -14,7 +14,8 @@ html.gliding .app .tiles .tile {
     view-transition-name: var(--cell, none);
 }
 
-html.gliding .app .moves {
+html.gliding .app .moves .count {
+    display: inline-block;
     view-transition-name: glide-moves;
 }
 
@@ -33,11 +34,12 @@ html.gliding .app .toolbar button {
     animation-delay: inherit;
 }
 
-/* The time joins Moves and widens it: its text keeps its size rather than stretching. */
+/* The time joins Moves and widens it: the text keeps its size and left edge rather than stretching. */
 ::view-transition-old(glide-moves),
 ::view-transition-new(glide-moves) {
     height: 100%;
     object-fit: none;
+    object-position: left center;
 }
 
 /* Taking turns, so the buttons' way never crosses the board's: into a speedrun the buttons and what fades go first, out of it last. */

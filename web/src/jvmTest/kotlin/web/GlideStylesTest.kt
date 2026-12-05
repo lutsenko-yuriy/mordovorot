@@ -15,7 +15,7 @@ class GlideStylesTest {
     fun `the board, its cells, Moves and the kept buttons are named while a glide plays`() {
         assertTrue("view-transition-name: glide-board;" in rule("html.gliding .app .board"))
         assertTrue("view-transition-name: var(--cell, none);" in rule("html.gliding .app .tiles .tile"))
-        assertTrue("view-transition-name: glide-moves;" in rule("html.gliding .app .moves"))
+        assertTrue("view-transition-name: glide-moves;" in rule("html.gliding .app .moves .count"))
         assertTrue("view-transition-name: var(--glide, none);" in rule("html.gliding .app .toolbar button"))
         assertTrue(!Regex("""(?m)^\s*(?!html\.gliding)[^{}\n]+\{[^}]*view-transition-name""").containsMatchIn(glide), "no name outside a glide")
     }
@@ -25,6 +25,12 @@ class GlideStylesTest {
         for (way in listOf("right", "below", "corner")) {
             assertTrue("@keyframes glide-in-$way " in glide && "@keyframes glide-out-$way " in glide, way)
         }
+    }
+
+    @Test
+    fun `the buttons' bent way takes half the glide`() {
+        assertTrue("--glide-half: 0.3s;" in rule("html.gliding"))
+        assertTrue("HALF_MS = 300" in File("src/jsMain/kotlin/web/presentation/DomGlide.kt").readText())
     }
 
     /** The buttons' way must not cross the board's, so on a computer they take turns. */
