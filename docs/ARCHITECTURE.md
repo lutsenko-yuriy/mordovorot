@@ -676,7 +676,7 @@ On the web `WebSpeedrunFlows` switches the mode and shows the stats; `WebFrames`
 Give Up row and the tutorial, and `WebState.offers` says which toolbar buttons the mode keeps
 (`ToolbarButton.inSpeedrun`). On the page the switch stands outside `#app` (`DomSpeedrunToggle`), the
 time rewrites only itself (`DomSpeedrunTimer`), and the app's `speedrun` class sizes the board
-(`speedrun.css`, which also stacks a computer's wide window around the board), so a speedrun coming or going rebuilds a computer's board (`WebState.keepsBoardFrom`). `WebState.glide`, one-time like `focus`, marks the frame after a switch of mode or a New of another size; `DomGlide` draws that frame inside `document.startViewTransition`, so it lands a frame later, and frames arriving meanwhile replace it.
+(`speedrun.css`, which also stacks a computer's wide window around the board), so a speedrun coming or going rebuilds a computer's board (`WebState.keepsBoardFrom`). `WebState.glide`, one-time like `focus`, marks the frame after a switch of mode or a New of another size; `DomGlide` draws that frame inside `document.startViewTransition`, so it lands a frame later, and frames arriving meanwhile replace it; one arriving after it has drawn rebuilds the named elements, which ends the animation early.
 
 ### view (presentation layer: `web.presentation`)
 UI only: `web.presentation.WebGame` drives the page, renders the board and
