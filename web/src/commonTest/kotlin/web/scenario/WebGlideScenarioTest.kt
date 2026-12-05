@@ -35,7 +35,11 @@ class WebGlideScenarioTest {
         val page = fresh().also { it.threeMoves() }
         page.switchSpeedrunOn(5)
 
+        val from = page.frames.size
+
         assertEquals(listOf(Glide.SPEEDRUN_OFF to 4), page.glides { game.speedrun.onToggle() })
+        // On the first frame out of the mode: the return's message draws one before the flow ends.
+        assertEquals(Glide.SPEEDRUN_OFF, page.frames.drop(from).first { it.speedrun == null }.glide)
     }
 
     @Test

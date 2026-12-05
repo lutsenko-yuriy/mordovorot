@@ -108,12 +108,13 @@ internal class WebSpeedrunFlows(
     }
 
     private suspend fun switchOff(byPointer: Boolean) {
+        // Before leaving: the return's message draws the first frame out of the mode.
+        game.gliding = Glide.SPEEDRUN_OFF
         leave("toggle")
         val kept = returnName
         val saveName = returnSaveName
         keep(null, null)
         if (kept == null || !viewModel.returnFromSpeedrun(kept, saveName)) newGame(viewModel.squareSide(), "speedrun_off")
-        game.gliding = Glide.SPEEDRUN_OFF
         // A click goes on to the board on a computer, as the language picker's does; a key press stays, to be pressed again.
         game.closing = game.onBoard.takeIf { byPointer } ?: Focus.SpeedrunToggle
     }

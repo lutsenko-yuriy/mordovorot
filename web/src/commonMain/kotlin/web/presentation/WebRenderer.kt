@@ -1,6 +1,7 @@
 package web.presentation
 
-/** Draws each [WebState] the game publishes - the DOM on the page, a recorder in tests. */
+/** Draws each [WebState] the game publishes - the DOM on the page, a recorder in tests. The page may draw one a moment after [render]
+ *  returns: a frame with a [WebState.glide] waits for the browser to picture the old page (GH-380). */
 fun interface WebRenderer {
     fun render(state: WebState)
 
