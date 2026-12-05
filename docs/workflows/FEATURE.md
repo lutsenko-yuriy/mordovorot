@@ -122,6 +122,9 @@ behaviour beyond a literal value, it is not trivial — use the full workflow in
        every project's build directory (GH-124), so a copy step can work in `jsBrowserDistribution` and
        find nothing under `serve`. GH-218: the worker returned 404 there, and Mordie stayed at 0 moves,
        until the user tried it.
+       Use `scripts/web/serve_check.sh`, which does this on a clean copy, and add each new shipped
+       file to its list: a `serve` run over earlier build outputs can pass while a clean checkout
+       fails (GH-376).
        When the PR/MR changes the web client's keyboard or screen-reader behaviour (focus, keys,
        ARIA, `inert`), check in headless Chrome everything it can show (where focus lands, what a
        key does, accessible names, what is `inert`) with the harness's `report=keys` and report
