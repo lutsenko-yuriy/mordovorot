@@ -963,3 +963,28 @@ Changes to existing entries:
 Not tracked: each shift and cursor step (the finished run's totals cover it), a page left mid-run (it can't be sent reliably; a `speedrun_started` with neither a solve nor an abandon shows it), a speedrun Restart as `game_restarted` (`speedrun_abandoned` and `speedrun_started.restart_count` cover it), the normal game coming back on switching off (not a load the player chose, so no `load_command_used`), and the keyboard layout and keys used (GH-170, GH-180; `cursor_steps` is only a total).
 
 PII: none; only counts, durations and fixed words are sent.
+
+## GH-381 (Speedrun mode: hidden start variant)
+
+Planned in `/analyze`; the web client uses `NoopAnalyticsService` until an SDK is wired up (GH-256). No new events or screen views: the hidden start is a variant of Speedrun mode, so the GH-380 entries say which variant it was.
+
+New property `speedrun_variant` (`string`): `standard` or `hidden`. The `speedrun` boolean stays `true` for both.
+
+| Entry | When `speedrun_variant` is sent | What it names |
+|---|---|---|
+| `app_launched` | When `speedrun` is true | The remembered variant. |
+| `screen_speedrun_dialog`; `dialog_cancelled` with `dialog` `speedrun` | Always | The variant being switched to. |
+| `speedrun_mode_changed` | When `enabled` is true | The new variant. |
+| `screen_size_dialog`, `new_game_size_selected` | When `speedrun` is true | The variant the size is for. |
+| `speedrun_started`, `speedrun_abandoned`; `board_solved` when `speedrun` is true | Always | The run's variant. |
+| `screen_speedrun_stats_dialog` | Always | The solved run's variant. |
+
+Changes to existing entries:
+- `speedrun_mode_changed` also fires on a switch between the variants, with `enabled` `true`.
+- `speedrun_abandoned.trigger` takes `variant_switch`: the run was dropped by switching to the other variant. `toggle_off` still means switching to `Normal`; `restart` can't happen in a hidden run.
+- The `Speedrun` toggle is replaced by the mode picker: `speedrun_mode_changed.trigger` `toggle`, and `screen_size_dialog.opened_from` and `new_game_size_selected.trigger` `speedrun_toggle`, are retired for `mode_picker`.
+- `screen_speedrun_dialog.move_count` is sent only when switching from `Normal`.
+
+Not tracked: the time a board stays covered before it is revealed (the clock hasn't started), leaving a covered board that was never revealed (no run started), and opening the phone's dropdown (the switch is tracked). `input_method` on `speedrun_started` already tells how the cover was revealed.
+
+PII: none; only fixed words are added.
