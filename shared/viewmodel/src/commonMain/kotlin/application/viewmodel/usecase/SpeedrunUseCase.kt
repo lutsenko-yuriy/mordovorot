@@ -27,6 +27,11 @@ internal class SpeedrunUseCase(
     /** Whether the run is over, so the board takes no more shifts. */
     val solved: Boolean get() = on && speedrun.run.solved
 
+    val hidden: Boolean get() = on && speedrun.variant == SpeedrunVariant.HIDDEN
+
+    /** Whether the board is a hidden run's, not yet revealed (GH-381): it takes no input. */
+    val covered: Boolean get() = hidden && speedrun.run.startedAt == null && !speedrun.run.solved
+
     fun state(): SpeedrunState? {
         if (!on) return null
         val run = speedrun.run
@@ -37,6 +42,7 @@ internal class SpeedrunUseCase(
             shifts = run.shifts,
             cursorSteps = run.cursorSteps.takeIf { speedrun.countsCursorSteps },
             variant = speedrun.variant,
+            covered = covered,
         )
     }
 
@@ -60,7 +66,16 @@ internal class SpeedrunUseCase(
 
     /** An input: the first one starts the clock. */
     fun input() {
-        if (!on || board.isCorrect()) return
+        if (!on || covered || board.isCorrect()) return
+        start()
+    }
+
+    /** Uncovers a hidden run's board, which starts its clock and counts nothing (GH-381). */
+    fun reveal() {
+        if (covered) start()
+    }
+
+    private fun start() {
         if (speedrun.run.start(clock())) {
             analytics.track("speedrun_started", mapOf("board_size" to board.squareSide, "restart_count" to gameStart.restarts) + variantProperty())
         }

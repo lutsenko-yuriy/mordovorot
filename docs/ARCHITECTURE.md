@@ -678,9 +678,10 @@ Give Up row and the tutorial, and `WebState.offers` says which toolbar buttons t
 time rewrites only itself (`DomSpeedrunTimer`), and the app's `speedrun` class sizes the board
 (`speedrun.css`, which also stacks a computer's wide window around the board), so a speedrun coming or going rebuilds a computer's board (`WebState.keepsBoardFrom`). `WebState.glide`, one-time like `focus`, marks the frame after a switch of mode or a New of another size; `DomGlide` draws that frame inside `document.startViewTransition`, so it lands a frame later, and frames arriving meanwhile replace it; one arriving after it has drawn rebuilds the named elements, which ends the animation early.
 
-**Hidden start (GH-381, planned).** A variant of Speedrun mode: `SpeedrunVariant` on `Speedrun`,
-and `SpeedrunState.covered` until `revealSpeedrun()` starts the clock; while covered the
-viewmodel takes no shift or cursor step, and a hidden run has no Restart. On the web `GameMode`
+**Hidden start (GH-381).** A variant of Speedrun mode: `SpeedrunVariant` on `Speedrun`, switched
+with `switchSpeedrun(variant, …)` (`null` is Normal), and `SpeedrunState.covered` until
+`revealSpeedrun()` starts the clock; while covered the viewmodel takes no shift, cursor step or
+tile press, and a hidden run has no Restart. The web part is planned: `GameMode`
 (`NORMAL`, `SPEEDRUN`, `HIDDEN`) is what the mode picker shows and asks for; `DomModePicker`
 replaces `DomSpeedrunToggle`, `DomCover` stands in the board's place with no tiles under it, and
 the Mordie feed's drawing moves from `DomRenderer` to `DomMordie`.

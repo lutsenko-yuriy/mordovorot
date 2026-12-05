@@ -185,7 +185,7 @@ interface GameViewModel {
 
     /** The speedrun to draw (GH-380); `null` off the mode. In it Mordie sits out, [autosave] is
      *  [AutosaveResult.SKIPPED], nothing is unsaved, [restartGame] tracks no `game_restarted`, and a solved run takes
-     *  no more shifts. */
+     *  no more shifts. A hidden run (GH-381) has no Restart. */
     fun speedrun(): SpeedrunState?
 
     /** Before the mode is switched on: what brings the normal game back afterwards, writing the autosave slot
@@ -201,6 +201,10 @@ interface GameViewModel {
      *  says `Back to your game.` [saveName] is the current save name it had as it was left (the view keeps it, a
      *  reload included), which it takes back from an autosave slot. Returns whether it was restored. */
     suspend fun returnFromSpeedrun(name: String, saveName: String?): Boolean
+
+    /** Uncovers a hidden speedrun's board (GH-381), starting its clock; counts no move or cursor step. Until then the
+     *  board takes no shift, [cursorStep] or [tileSelected]. Does nothing on a board that isn't covered. */
+    fun revealSpeedrun()
 
     /** A key moved the selection: starts a speedrun's clock and counts the step. */
     fun cursorStep()
