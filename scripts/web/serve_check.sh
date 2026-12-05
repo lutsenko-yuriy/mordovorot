@@ -63,7 +63,7 @@ until [[ "$(status index.html)" == "200" ]]; do
 done
 
 failed=0
-for file in index.html web.js mordie-worker.js speedrun.css; do
+for file in index.html web.js mordie-worker.js speedrun.css glide.css; do
   code="$(status "$file")"
   echo "$file $code"
   [[ "$code" == "200" ]] || failed=1

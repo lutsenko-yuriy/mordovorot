@@ -426,6 +426,7 @@ web/                     # :web - the browser client (GH-110): `jvm()` + `js { b
 ├── src/jsMain/kotlin/web/presentation/DomQr.kt      # GH-243: the Share dialog's QR code as an inline SVG from QrSvg, hidden from readers
 ├── src/jsMain/kotlin/web/presentation/DomDialogs.kt  # The modal dialogs, and Escape -> WebGame.onEscape (GH-163, listenForEscape);
 │                                       # DomElements.kt: element/text/button helpers, and KeyboardEvent.composing
+├── src/commonMain/kotlin/web/presentation/Glide.kt # GH-380: which change a frame glides into, and the cells only one of the two boards has
 ├── src/commonMain/kotlin/web/presentation/LabelMotion.kt # GH-342: the running label wave and group slide on a clock; hands DomBoard and the labels dialog each cell's old text and CSS `animation-delay` (negative once under way, so the per-frame rebuild resumes it); no animation frames, the browser plays the keyframes
 ├── src/jsMain/kotlin/web/presentation/DomLabelsDialog.kt # GH-323: the Tile labels dialog's DOM: the preview strip, the group headers (`aria-expanded`) and the open group's two radio options side by side; a row that doesn't fit the board is focusable, and its limit covers it (GH-343)
 ├── src/jsMain/kotlin/web/presentation/a11y/DomKeyboard.kt # GH-163: Tab wraps inside the open dialog, the page
@@ -438,6 +439,7 @@ web/                     # :web - the browser client (GH-110): `jvm()` + `js { b
 ├── src/jsMain/kotlin/web/presentation/DomSpeedrunDialogs.kt # GH-380: the speedrun explanation, save question and stats
 ├── src/jsMain/kotlin/web/presentation/DomSpeedrunToggle.kt # GH-380: the `Speedrun` switch in the top left corner, outside #app and first in <body>;
 │                                       # marks `body.speedrun-offered` while it shows
+├── src/jsMain/kotlin/web/presentation/DomGlide.kt # GH-380: draws a frame that carries a Glide through View Transitions: staged and bent on a computer, with the edge cells' rules
 ├── src/jsMain/kotlin/web/presentation/DomSpeedrunTimer.kt # GH-380: the time beside Moves, rewritten on a 250 ms interval while the clock runs
 ├── src/jsMain/kotlin/web/presentation/DomToolbar.kt # The toolbar's buttons, those WebState.offers (GH-380), split from DomRenderer
 ├── src/jsMain/kotlin/web/presentation/DomAlphabetHint.kt # GH-332: the alphabet hint dialog's grid of letters (the board's in an outline, the rest greyed)
@@ -491,6 +493,7 @@ web/                     # :web - the browser client (GH-110): `jvm()` + `js { b
 ├── src/jsMain/resources/labels.css     # GH-323: the Tile labels dialog's preview strip, group headers and scheme rows (moved out of dialogs.css)
 ├── src/jsMain/resources/toggle.css     # GH-267: the Share dialog's `Include my tile labels` switch
 ├── src/jsMain/resources/language.css   # GH-275: the picker's corner spot; toggles on wide windows, the dropdown under the phone breakpoint
+├── src/jsMain/resources/glide.css      # GH-380: the names, timing and keyframes of a glide between two boards
 ├── src/jsMain/resources/speedrun.css   # GH-380: the switch, the row kept above the game for it where it would cover it, the bigger
 │                                       # board and slimmer panel under `.app.speedrun`, the time and the stats
 ├── src/jsMain/resources/solution.css   # GH-153: `.app.solution` and the step list (GH-126); its
@@ -673,7 +676,7 @@ On the web `WebSpeedrunFlows` switches the mode and shows the stats; `WebFrames`
 Give Up row and the tutorial, and `WebState.offers` says which toolbar buttons the mode keeps
 (`ToolbarButton.inSpeedrun`). On the page the switch stands outside `#app` (`DomSpeedrunToggle`), the
 time rewrites only itself (`DomSpeedrunTimer`), and the app's `speedrun` class sizes the board
-(`speedrun.css`, which also stacks a computer's wide window around the board), so a speedrun coming or going rebuilds a computer's board (`WebState.keepsBoardFrom`).
+(`speedrun.css`, which also stacks a computer's wide window around the board), so a speedrun coming or going rebuilds a computer's board (`WebState.keepsBoardFrom`). `WebState.glide`, one-time like `focus`, marks the frame after a switch of mode or a New of another size; `DomGlide` draws that frame inside `document.startViewTransition`, so it lands a frame later, and frames arriving meanwhile replace it; one arriving after it has drawn rebuilds the named elements, which ends the animation early.
 
 ### view (presentation layer: `web.presentation`)
 UI only: `web.presentation.WebGame` drives the page, renders the board and

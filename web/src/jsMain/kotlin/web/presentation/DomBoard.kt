@@ -136,7 +136,7 @@ internal class DomBoard(private val root: HTMLElement, private val motion: Label
             val label = texts[i]
             val x = if (offset?.axis == Axis.ROW && offset.line == row) wrapped!![col] else col.toDouble()
             val y = if (offset?.axis == Axis.COLUMN && offset.line == col) wrapped!![row] else row.toDouble()
-            place(cells[i], value, side, x, y)
+            place(cells[i], value, side, x, y, cellName(row, col))
             labelCell(cells[i], label, playing, playing && home[i], motion.tile(i))
             if (x > side - 1) copies += copy(rows[row], value, label, side, x - side, y)
             if (y > side - 1) copies += copy(rows[row], value, label, side, x, y - side)
@@ -146,11 +146,11 @@ internal class DomBoard(private val root: HTMLElement, private val motion: Label
     private fun copy(row: Element, value: Int, label: String, side: Int, x: Double, y: Double): Element =
         asCopy(place(text("tile", label), value, side, x, y)).also(row::append)
 
-    /** Tile [value] at column [x], row [y], in tiles; its colour comes from where it belongs. */
-    private fun place(tile: Element, value: Int, side: Int, x: Double, y: Double) = tile.apply {
+    /** Tile [value] at column [x], row [y], in tiles; its colour comes from where it belongs. A board's [cell] is named for a glide (GH-380). */
+    private fun place(tile: Element, value: Int, side: Int, x: Double, y: Double, cell: String? = null) = tile.apply {
         setAttribute(
             "style",
-            "--x: $x; --y: $y; --row: ${(value - 1) / side}; --col: ${(value - 1) % side};",
+            "--x: $x; --y: $y; --row: ${(value - 1) / side}; --col: ${(value - 1) % side};" + (cell?.let { " --cell: $it;" } ?: ""),
         )
     }
 

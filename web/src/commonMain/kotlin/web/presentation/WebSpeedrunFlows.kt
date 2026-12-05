@@ -79,6 +79,7 @@ internal class WebSpeedrunFlows(
         preference.rememberOn(true)
         viewModel.switchSpeedrun(true, "toggle")
         newGame(size, "speedrun_toggle")
+        game.gliding = Glide.SPEEDRUN_ON
         game.closing = game.onBoard ?: Focus.PageStart
     }
 
@@ -89,7 +90,9 @@ internal class WebSpeedrunFlows(
         if (!modal.ask<Boolean>(stats, leadsOn = { it })) return game.cancelled("speedrun_stats")
         // Cancel in the picker leaves the solved board, as Close does.
         val size = game.dialogs.chooseSize("speedrun_stats") ?: return
+        val from = viewModel.squareSide()
         newGame(size, "toolbar")
+        game.glideFrom(from)
         game.closing = game.onBoard ?: Focus.PageStart
     }
 
@@ -105,6 +108,8 @@ internal class WebSpeedrunFlows(
     }
 
     private suspend fun switchOff(byPointer: Boolean) {
+        // Before leaving: the return's message draws the first frame out of the mode.
+        game.gliding = Glide.SPEEDRUN_OFF
         leave("toggle")
         val kept = returnName
         val saveName = returnSaveName
