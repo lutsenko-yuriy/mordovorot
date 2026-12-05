@@ -13,6 +13,12 @@ A record of all versioned releases. For planned work and known issues, see @docs
 - ...
 -->
 
+## [0.62.1] — 2026-12-06 (PR #390 merged)
+
+### Added
+
+- [wip] [app] (PR #390) GH-381: WU1 of 5, the hidden start variant in the shared viewmodel: a speedrun can be started from a hidden variant whose board stays covered until it is revealed. Nothing in the UI yet; WU2 to WU5 add the screens and the reveal.
+
 ## [0.62.0] — 2026-12-05 (PR #388 merged)
 
 ### Added

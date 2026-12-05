@@ -8,7 +8,7 @@ The `## In Progress` section at the top is the one exception — it is maintaine
 
 ## In Progress
 
-_(nothing in progress)_
+- GH-381: Speedrun mode: hidden start variant (WU1/5 merged; WU2-5 pending)
 
 ---
 
