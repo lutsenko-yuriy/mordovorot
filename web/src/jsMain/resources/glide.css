@@ -10,8 +10,12 @@ html.gliding .app .board {
     view-transition-name: glide-board;
 }
 
+/* Placed by left and top meanwhile, not board.css's transform: with it, WebKit leaves a shrinking board's far cells undrawn until the end. */
 html.gliding .app .tiles .tile {
     view-transition-name: var(--cell, none);
+    transform: none;
+    left: calc(var(--x) * var(--pitch) + var(--gap) / 2);
+    top: calc(var(--y) * var(--pitch) + var(--gap) / 2);
 }
 
 html.gliding .app .moves .count {

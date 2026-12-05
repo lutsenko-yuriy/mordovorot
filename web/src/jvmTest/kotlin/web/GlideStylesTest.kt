@@ -27,6 +27,15 @@ class GlideStylesTest {
         }
     }
 
+    /** WebKit leaves a shrinking board's far cells undrawn until the end when a transform places them (seen on an iPhone). */
+    @Test
+    fun `while a glide plays the cells are placed without a transform`() {
+        val tile = rule("html.gliding .app .tiles .tile")
+
+        assertTrue("transform: none;" in tile, tile)
+        assertTrue("left: calc(var(--x) * var(--pitch) + var(--gap) / 2);" in tile && "top: calc(var(--y) * var(--pitch) + var(--gap) / 2);" in tile, tile)
+    }
+
     /** The board closes in over where they were, so they get out of its way. */
     @Test
     fun `leaving cells shrink away to nothing`() {
