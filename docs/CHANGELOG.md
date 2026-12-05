@@ -13,6 +13,12 @@ A record of all versioned releases. For planned work and known issues, see @docs
 - ...
 -->
 
+## [0.61.12] — 2026-12-05 (PR #379 merged)
+
+### Changed
+
+- [meta] (PR #379) GH-378: the `ship` skill is renamed to `merge-pr`, because Claude Code's built-in `/ship` shadowed it.
+
 ## [0.61.11] — 2026-12-05 (PR #377 merged)
 
 ### Fixed
