@@ -1,0 +1,91 @@
+/* GH-380: switching Speedrun, or a New of another size, glides over the browser's View Transitions (DomGlide). Cells blend into the cells of
+   their place, the board, Moves and the buttons that stay travel to their new places, and the rest of the page fades. Names are given only
+   while a glide plays. */
+
+:root {
+    --glide-half: 0.3s;
+}
+
+html.gliding .app .board {
+    view-transition-name: glide-board;
+}
+
+html.gliding .app .tiles .tile {
+    view-transition-name: var(--cell, none);
+}
+
+html.gliding .app .moves {
+    view-transition-name: glide-moves;
+}
+
+html.gliding .app .toolbar button {
+    view-transition-name: var(--glide, none);
+}
+
+::view-transition-group(*) {
+    animation-duration: calc(2 * var(--glide-half));
+    animation-timing-function: ease-in-out;
+}
+
+::view-transition-image-pair(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+    animation-delay: inherit;
+}
+
+/* The time joins Moves and widens it: its text keeps its size rather than stretching. */
+::view-transition-old(glide-moves),
+::view-transition-new(glide-moves) {
+    height: 100%;
+    object-fit: none;
+}
+
+/* Taking turns, so the buttons' way never crosses the board's: into a speedrun the buttons and what fades go first, out of it last. */
+html.glide-staged-in::view-transition-group(*),
+html.glide-staged-out::view-transition-group(*) {
+    animation-duration: var(--glide-half);
+}
+
+html.glide-staged-in::view-transition-group(*) {
+    animation-delay: var(--glide-half);
+}
+
+html.glide-staged-in::view-transition-group(root),
+html.glide-staged-in::view-transition-group(glide-moves),
+html.glide-staged-in::view-transition-group(glide-new),
+html.glide-staged-in::view-transition-group(glide-restart),
+html.glide-staged-in::view-transition-group(glide-labels) {
+    animation-delay: 0s;
+}
+
+html.glide-staged-out::view-transition-group(root),
+html.glide-staged-out::view-transition-group(glide-moves),
+html.glide-staged-out::view-transition-group(glide-new),
+html.glide-staged-out::view-transition-group(glide-restart),
+html.glide-staged-out::view-transition-group(glide-labels) {
+    animation-delay: var(--glide-half);
+}
+
+@keyframes glide-in-right {
+    from { transform: translateX(150%); opacity: 0; }
+}
+
+@keyframes glide-in-below {
+    from { transform: translateY(150%); opacity: 0; }
+}
+
+@keyframes glide-in-corner {
+    from { transform: translate(150%, 150%); opacity: 0; }
+}
+
+@keyframes glide-out-right {
+    to { transform: translateX(150%); opacity: 0; }
+}
+
+@keyframes glide-out-below {
+    to { transform: translateY(150%); opacity: 0; }
+}
+
+@keyframes glide-out-corner {
+    to { transform: translate(150%, 150%); opacity: 0; }
+}

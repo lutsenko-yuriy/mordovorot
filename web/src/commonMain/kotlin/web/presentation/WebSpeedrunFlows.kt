@@ -79,6 +79,7 @@ internal class WebSpeedrunFlows(
         preference.rememberOn(true)
         viewModel.switchSpeedrun(true, "toggle")
         newGame(size, "speedrun_toggle")
+        game.gliding = Glide.SPEEDRUN_ON
         game.closing = game.onBoard ?: Focus.PageStart
     }
 
@@ -89,7 +90,9 @@ internal class WebSpeedrunFlows(
         if (!modal.ask<Boolean>(stats, leadsOn = { it })) return game.cancelled("speedrun_stats")
         // Cancel in the picker leaves the solved board, as Close does.
         val size = game.dialogs.chooseSize("speedrun_stats") ?: return
+        val from = viewModel.squareSide()
         newGame(size, "toolbar")
+        game.glideFrom(from)
         game.closing = game.onBoard ?: Focus.PageStart
     }
 
@@ -110,6 +113,7 @@ internal class WebSpeedrunFlows(
         val saveName = returnSaveName
         keep(null, null)
         if (kept == null || !viewModel.returnFromSpeedrun(kept, saveName)) newGame(viewModel.squareSide(), "speedrun_off")
+        game.gliding = Glide.SPEEDRUN_OFF
         // A click goes on to the board on a computer, as the language picker's does; a key press stays, to be pressed again.
         game.closing = game.onBoard.takeIf { byPointer } ?: Focus.SpeedrunToggle
     }

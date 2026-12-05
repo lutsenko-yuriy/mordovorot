@@ -71,8 +71,15 @@ class DomRenderer(
 
     override fun waveRemainingMs(): Double? = motion.boardRemainingMs()
 
+    private val glides = DomGlide(::reducedMotion, ::draw)
+
     override fun render(state: WebState) {
+        // At once, not with the drawing, which a glide puts off.
         state.announcement?.let { announcer?.say(it) }
+        glides.show(state, shown)
+    }
+
+    private fun draw(state: WebState) {
         val before = shown
         if (state.footer != before?.footer) drawFooter(state.footer, state, { game.updates.onUpdate() }) { byPointer -> game.install.onInstall(byPointer) }
         shown = state
@@ -244,7 +251,7 @@ class DomRenderer(
         window.setTimeout({
             settling = false
             // Only while Labels is open (a closed dialog has no slide left to settle), and without the frame's one-time announcement, focus and shift slide.
-            shown?.takeIf { it.dialog is WebDialog.Labels }?.let { render(it.copy(announcement = null, focus = null, slide = null)) }
+            shown?.takeIf { it.dialog is WebDialog.Labels }?.let { render(it.copy(announcement = null, focus = null, slide = null, glide = null)) }
         }, ms.toInt() + SETTLE_MARGIN_MS)
     }
 

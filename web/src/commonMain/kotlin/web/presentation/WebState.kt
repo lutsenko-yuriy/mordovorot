@@ -68,6 +68,8 @@ data class WebState(
     val speedrun: SpeedrunState? = null,
     /** Whether the `Speedrun` toggle is on (GH-380); `null` hides it. */
     val speedrunToggle: Boolean? = null,
+    /** The change this frame glides into (GH-380), one-time like [focus]. */
+    val glide: Glide? = null,
 ) {
     /** Whether the page has [button] at all: a speedrun drops most (GH-380). */
     fun offers(button: ToolbarButton): Boolean = speedrun == null || button.inSpeedrun

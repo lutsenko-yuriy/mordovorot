@@ -75,6 +75,8 @@ class WebGame internal constructor(
     private var flow: Job? = null
     /** Where focus goes once [flow] ends: back to the button that started it, unless it moves on. */
     internal var closing: Focus = Focus.PageStart
+    /** The change the next frame glides into (GH-380); [render] hands it on once. */
+    internal var gliding: Glide? = null
     /** What the next frame says (GH-166); [render] hands it on once. */
     internal var saying: String? = null
     internal val idle get() = modal.shown == null && flow?.isActive != true && !dragging.active
@@ -150,10 +152,17 @@ class WebGame internal constructor(
 
     fun onNew(opener: Focus = Focus.NewButton) = runFlow(opener) {
         dialogs.chooseSize("toolbar")?.let {
+            val from = viewModel.squareSide()
             viewModel.newGame(it, trigger = "toolbar")
+            glideFrom(from)
             saying = Announcements.newGame(it)
             closing = onBoard ?: closing
         }
+    }
+
+    /** A New that changed the board's size from [side] glides into it (GH-380). */
+    internal fun glideFrom(side: Int) {
+        if (viewModel.squareSide() != side) gliding = Glide.NEW_SIZE
     }
 
     fun onSave(opener: Focus = Focus.SaveButton) = runFlow(opener) { saveFlow("toolbar") }
@@ -255,7 +264,8 @@ class WebGame internal constructor(
         frames.of(slide, focus, modal.shown, dragging.offset, opening)
 
     internal fun render(slide: LineOffset? = null, focus: Focus? = null) {
-        val shown = frame(slide, focus)
+        val shown = frame(slide, focus).copy(glide = gliding)
+        gliding = null
         renderer.render(shown)
         install.noteShown()
         saying = null
