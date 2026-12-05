@@ -121,7 +121,7 @@ class DomRenderer(
             // The box the tall layout sizes the tiles from (GH-147).
             element("div", "stage").apply {
                 if (state.boardWords != null) append(readBoardButton({ shown?.boardWords }, dialog != null, announcer, Focus.ReadBoard))
-                append(board.draw(state, justSolved = state.solved && before?.solved == false, state.drag ?: slideOffset()))
+                append(board.draw(state, justSolved = state.justSolved(before), state.drag ?: slideOffset()))
                 state.hints?.let { append(keyHints(it)) }
             },
             *listOfNotNull(state.solution?.let { stepList(it) }).toTypedArray(),

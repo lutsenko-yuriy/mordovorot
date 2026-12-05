@@ -37,6 +37,20 @@ class WebStateSelectionTest {
         assertTrue(run.copy(speedrun = run.speedrun?.copy(startedAt = 5, shifts = 1)).keepsBoardFrom(run))
     }
 
+    /** GH-380: the stats open on the frame after the solving one, which rebuilds the board before the solve has played. */
+    @Test
+    fun `the solving frame plays the solve, and so does the one that opens a speedrun's stats`() {
+        val won = shown.copy(solved = true)
+        val stats = won.copy(dialog = WebDialog.SpeedrunStats("00:05", moves = 1, shifts = 1, cursorSteps = 0))
+
+        assertTrue(won.justSolved(shown))
+        assertFalse(won.justSolved(won))
+        assertFalse(won.justSolved(null))
+        assertTrue(stats.justSolved(won))
+        assertFalse(stats.justSolved(stats))
+        assertFalse(won.justSolved(stats))
+    }
+
     @Test
     fun `a new language rebuilds the board, so its name and Read board text are reworded`() {
         assertTrue(shown.keepsBoardFrom(shown.copy()))

@@ -94,6 +94,11 @@ data class WebState(
             side == before.side && solved == before.solved && (solution == null) == (before.solution == null) &&
             (guidance == null) == (before.guidance == null) && (speedrun == null) == (before.speedrun == null)
 
+    /** Whether this frame's board plays the solve: the frame after [before] that won, and the one that opens a speedrun's stats
+     *  straight after it, which rebuilds the board before the solve has played (GH-380). */
+    fun justSolved(before: WebState?): Boolean =
+        solved && before != null && (!before.solved || dialog is WebDialog.SpeedrunStats && before.dialog == null)
+
     /** Each tile's text, in [tiles]' order. */
     val tileTexts: List<String> get() = tiles.map { labels.label(it - 1, side) }
 
