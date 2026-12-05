@@ -4,10 +4,12 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertIs
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import texts.texts
 import application.viewmodel.GiveUpButton
 import application.viewmodel.RestartButton
+import application.viewmodel.TileLabels
 import web.presentation.AlphabetHintButton
 import web.presentation.Focus
 import web.presentation.KeyHint
@@ -57,6 +59,22 @@ class WebSpeedrunScreenScenarioTest {
         page.game.onEscape()
         page.press("1")
         assertIs<WebDialog.Size>(page.state.dialog)
+    }
+
+    @Test
+    fun theTutorialAndTheHintCannotBeOpened() = webTest {
+        val page = WebHarness(backgroundScope).startOn()
+        page.game.labels.open()
+        page.game.labels.onSelected(TileLabels.LETTERS)
+        page.game.labels.onAnswered(ok = true)
+        page.switchSpeedrunOn()
+
+        page.game.alphabetHint.open()
+        assertNull(page.state.dialog)
+        page.game.tutorial.onReplay("button")
+        assertNull(page.state.dialog)
+        assertNull(page.state.guidance)
+        assertNotNull(page.state.speedrun)
     }
 
     @Test

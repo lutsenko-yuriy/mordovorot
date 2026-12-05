@@ -787,7 +787,7 @@ Web client only. The game is in English, German and Russian; every text the play
 ### Feature 15 — Restart (GH-349)
 Puts the current game back to its starting arrangement, with the same size and tile labels.
 
-- **The button:** `[ Restart ]` (`[ Restart R ]` on a computer) sits in the toolbar right after `[ New ]`. It is live once something has moved and on a won board; dimmed at the start (and, for a loaded save whose start is unknown, until the first shift); hidden on Mordie's solution screen and during the tutorial; disabled while a dialog is open. Words: Restart / Neustart / Заново.
+- **The button:** `[ Restart ]` (`[ Restart R ]` on a computer) sits in the toolbar right after `[ New ]`. It is live once something has moved, on a won board and once a speedrun's clock has started (GH-380); dimmed at the start (and, for a loaded save whose start is unknown, until the first shift); hidden on Mordie's solution screen and during the tutorial; disabled while a dialog is open. Words: Restart / Neustart / Заново.
 - **R:** works wherever focus is outside dialogs, on a computer only, with the board's layout rule for non-Latin layouts; a held R is one press; Ctrl/Cmd+R is the browser's reload; nothing while dimmed or hidden or in the tutorial. On the solution screen with the board focused R is the replay's Restart.
 - **With moves made** it always opens `Save your game first?` (`The restart replaces the current game.`), `[ Cancel ] [ Don't save ] [ Save ]`, focus on Cancel, Escape is Cancel. There is no autosave of its own.
   - **Cancel** changes nothing; focus goes back to the button, or where R was pressed.
@@ -812,7 +812,7 @@ A timed way to play in the browser. The page keeps it switched off until its tog
 - **What stays:** `New`, `Restart` and `Labels`, with their keys, and the board's keys; a computer's key hints list `1 new`, `4 labels`, `R restart` and the board keys. Save, Load, Share, Controls, Give Up, Hint, Tutorial and Mordie are gone, and their digits do nothing.
 - **The clock** starts on the first input: a shift, a select key, or on a computer a press on a tile. It never pauses, for a dialog, a hidden tab or another app.
 - **Cursor steps** count the presses of a select key.
-- **New and Restart** ask nothing. New opens the size picker, where Cancel leaves the clock running. Restart gives the same starting board with the clock and counts at zero.
+- **New and Restart** ask nothing. New opens the size picker, where Cancel leaves the clock running. Restart gives the same starting board with the clock and counts at zero, and is live once the clock has started, even if only a selection started it.
 - **Solving** stops the clock and the board and opens `Solved!` with Time (`mm:ss`), Moves, Shifts and, on a computer, Cursor steps, with `[ New ] [ Close ]`. Close, Escape and a cancelled size picker leave the solved board, with focus on Restart.
 - **Analytics:** the GH-380 section of `docs/ANALYTICS_EVENTS.md`.
 

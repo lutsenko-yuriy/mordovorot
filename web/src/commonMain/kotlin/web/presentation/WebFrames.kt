@@ -13,7 +13,7 @@ internal class WebFrames(private val game: WebGame, private val viewModel: GameV
     fun of(slide: LineOffset?, focus: Focus?, dialog: WebDialog?, drag: LineOffset?, opening: Boolean): WebState {
         val solved = viewModel.isSolved()
         val guidance = game.tutorial.guidance(game.keys.shownSelection(), game.controls.layout)
-        // Mordie, the Give Up row and the tutorial sit a speedrun out (GH-380).
+        // Mordie and the Give Up row sit a speedrun out (GH-380).
         val speedrun = viewModel.speedrun()
         return WebState(
             language = viewModel.language(),
@@ -48,8 +48,8 @@ internal class WebFrames(private val game: WebGame, private val viewModel: GameV
             },
             footer = game.install.footer,
             guidance = guidance,
-            tutorialButton = game.tutorial.offered && speedrun == null,
-            alphabetHint = if (speedrun == null) game.alphabetHint.button() else AlphabetHintButton.HIDDEN,
+            tutorialButton = game.tutorial.offered,
+            alphabetHint = game.alphabetHint.button(),
             opening = opening,
             speedrun = speedrun,
             speedrunToggle = game.speedrun.toggle(),

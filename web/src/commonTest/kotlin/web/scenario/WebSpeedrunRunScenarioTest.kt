@@ -103,6 +103,21 @@ class WebSpeedrunRunScenarioTest {
     }
 
     @Test
+    fun restartZeroesAClockThatOnlyASelectionStarted() = webTest {
+        val page = running()
+        page.press("d", from = Focus.Board)
+        assertEquals(RestartButton.LIVE, page.state.restart)
+        wait(5)
+
+        page.press("r")
+
+        assertNull(page.state.dialog)
+        assertEquals(RestartButton.DIMMED, page.state.restart)
+        wait(5)
+        assertEquals("00:00", timer(page))
+    }
+
+    @Test
     fun newAsksOnlyForTheSize() = webTest {
         val page = running()
         page.game.onArrow(Arrow.RIGHT, 1)
