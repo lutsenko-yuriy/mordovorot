@@ -1,9 +1,15 @@
 package application.viewmodel
 
+/** The two ways to play a speedrun (GH-381): [HIDDEN] keeps the board covered until the run starts. [wire] is
+ *  `speedrun_variant`'s value. */
+enum class SpeedrunVariant(val wire: String) { STANDARD("standard"), HIDDEN("hidden") }
+
 /** The session's speedrun mode (GH-380) and its current run. One per session, like [SolutionScreen]; [on] starts as
  *  the remembered mode. [countsCursorSteps] is false where there is no keyboard to step the selection with. */
-class Speedrun(on: Boolean = false, internal val countsCursorSteps: Boolean = true) {
+class Speedrun(on: Boolean = false, internal val countsCursorSteps: Boolean = true, variant: SpeedrunVariant = SpeedrunVariant.STANDARD) {
     var on: Boolean = on
+        internal set
+    var variant: SpeedrunVariant = variant
         internal set
     internal var run = SpeedrunRun()
 }

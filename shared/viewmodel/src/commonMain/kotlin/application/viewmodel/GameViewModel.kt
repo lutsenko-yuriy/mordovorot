@@ -192,10 +192,10 @@ interface GameViewModel {
      *  (`autosave_written`, trigger `speedrun`) when nothing holds the game yet. */
     fun keepReturnPoint(): ReturnPoint
 
-    /** Switches the mode, tracking `speedrun_mode_changed` ([trigger] `toggle` or `shared_link`); does nothing when it
-     *  is already [on]. Switching off drops a started run. The board stays: the caller starts or returns to a game,
-     *  after switching, as Mordie joins or sits out a game as it begins. */
-    fun switchSpeedrun(on: Boolean, trigger: String)
+    /** Switches to [variant] of the mode, `null` being Normal, tracking `speedrun_mode_changed` ([trigger] `mode_picker`
+     *  or `shared_link`); does nothing when the session is already there. Any switch drops a started run. The board stays:
+     *  the caller starts or returns to a game, after switching, as Mordie joins or sits out a game as it begins. */
+    fun switchSpeedrun(variant: SpeedrunVariant?, trigger: String)
 
     /** Back to the normal game saved as [name] after switching the mode off: a load with no `load_command_used`, which
      *  says `Back to your game.` [saveName] is the current save name it had as it was left (the view keeps it, a

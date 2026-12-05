@@ -8,6 +8,7 @@ data class SpeedrunState(
     val moves: Int,
     val shifts: Int,
     val cursorSteps: Int?,
+    val variant: SpeedrunVariant,
 ) {
     val solved: Boolean get() = solvedMs != null
 

@@ -27,7 +27,7 @@ class ViewModelSpeedrunTest {
     private fun events(name: String) = analytics.events.filter { it.name == name }.map { it.properties }
 
     private fun switchOn(size: Int = 3) {
-        viewModel.switchSpeedrun(true, "toggle")
+        viewModel.switchSpeedrun(SpeedrunVariant.STANDARD, "mode_picker")
         viewModel.newGame(size, "speedrun_toggle")
     }
 
@@ -35,7 +35,7 @@ class ViewModelSpeedrunTest {
     private fun almostSolved(speedrun: Speedrun = this.speedrun) = testViewModel(
         BoardImpl(3).apply { restoreState(intArrayOf(1, 2, 0, 3, 4, 5, 6, 7, 8)) }, saves, analytics,
         speedrun = speedrun, clock = { now },
-    ).also { it.switchSpeedrun(true, "toggle") }
+    ).also { it.switchSpeedrun(SpeedrunVariant.STANDARD, "mode_picker") }
 
     @Test
     fun `there is no speedrun off the mode`() {
@@ -49,13 +49,13 @@ class ViewModelSpeedrunTest {
 
     @Test
     fun `switching the mode is tracked once per change`() {
-        viewModel.switchSpeedrun(true, "toggle")
-        viewModel.switchSpeedrun(true, "toggle")
-        viewModel.switchSpeedrun(false, "shared_link")
-        viewModel.switchSpeedrun(false, "toggle")
+        viewModel.switchSpeedrun(SpeedrunVariant.STANDARD, "mode_picker")
+        viewModel.switchSpeedrun(SpeedrunVariant.STANDARD, "mode_picker")
+        viewModel.switchSpeedrun(null, "shared_link")
+        viewModel.switchSpeedrun(null, "mode_picker")
 
         assertEquals(
-            listOf(mapOf<String, Any>("enabled" to true, "trigger" to "toggle"), mapOf("enabled" to false, "trigger" to "shared_link")),
+            listOf(mapOf<String, Any>("enabled" to true, "trigger" to "mode_picker", "speedrun_variant" to "standard"), mapOf("enabled" to false, "trigger" to "shared_link")),
             events("speedrun_mode_changed"),
         )
     }
@@ -104,7 +104,7 @@ class ViewModelSpeedrunTest {
         assertEquals(2_000, state.elapsedMs(now))
         assertEquals(2, state.shifts)
         assertEquals(2, state.moves)
-        assertEquals(listOf(mapOf<String, Any>("board_size" to 3, "restart_count" to 0)), events("speedrun_started"))
+        assertEquals(listOf(mapOf<String, Any>("board_size" to 3, "restart_count" to 0, "speedrun_variant" to "standard")), events("speedrun_started"))
     }
 
     @Test
@@ -160,6 +160,7 @@ class ViewModelSpeedrunTest {
         val properties = events("board_solved").single()
         assertEquals(true, properties["speedrun"])
         assertEquals(61L, properties["duration_seconds"])
+        assertEquals("standard", properties["speedrun_variant"])
         assertEquals(1, properties["shift_count"])
         assertEquals(1, properties["cursor_steps"])
         assertFalse("mordie_result" in properties)
@@ -173,6 +174,7 @@ class ViewModelSpeedrunTest {
         val properties = events("board_solved").single()
         assertEquals(false, properties["speedrun"])
         assertFalse("duration_seconds" in properties)
+        assertFalse("speedrun_variant" in properties)
     }
 
     @Test
@@ -207,7 +209,7 @@ class ViewModelSpeedrunTest {
         assertEquals(0, viewModel.speedrun()!!.shifts)
         assertTrue(events("game_restarted").isEmpty())
         assertEquals(
-            listOf(mapOf<String, Any>("trigger" to "restart", "board_size" to 3, "duration_seconds" to 3L, "move_count" to 2, "shift_count" to 2)),
+            listOf(mapOf<String, Any>("trigger" to "restart", "board_size" to 3, "duration_seconds" to 3L, "move_count" to 2, "shift_count" to 2, "speedrun_variant" to "standard")),
             events("speedrun_abandoned"),
         )
         viewModel.shiftLeft(0)
@@ -232,10 +234,10 @@ class ViewModelSpeedrunTest {
     fun `switching off drops a started run`() {
         switchOn()
         viewModel.shiftLeft(0)
-        viewModel.switchSpeedrun(false, "toggle")
+        viewModel.switchSpeedrun(null, "mode_picker")
         switchOn()
         viewModel.shiftLeft(0)
-        viewModel.switchSpeedrun(false, "shared_link")
+        viewModel.switchSpeedrun(null, "shared_link")
 
         assertEquals(listOf<Any?>("toggle_off", "shared_link"), events("speedrun_abandoned").map { it["trigger"] })
     }
@@ -245,7 +247,7 @@ class ViewModelSpeedrunTest {
         val solving = almostSolved()
         solving.shiftRight(0)
         solving.restartGame("button", "not_asked")
-        solving.switchSpeedrun(false, "toggle")
+        solving.switchSpeedrun(null, "mode_picker")
 
         assertTrue(events("speedrun_abandoned").isEmpty())
     }
@@ -256,6 +258,7 @@ class ViewModelSpeedrunTest {
         switchOn()
 
         assertEquals(listOf<Any?>(false, true), events("new_game_size_selected").map { it["speedrun"] })
+        assertEquals(listOf<Any?>(null, "standard"), events("new_game_size_selected").map { it["speedrun_variant"] })
     }
 
     @Test

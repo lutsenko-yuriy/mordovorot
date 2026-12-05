@@ -34,9 +34,9 @@ class ViewModelSpeedrunReturnTest {
     private val ui = FakeViewModelUi()
 
     private fun playASpeedrun() {
-        viewModel.switchSpeedrun(true, "toggle")
+        viewModel.switchSpeedrun(SpeedrunVariant.STANDARD, "mode_picker")
         viewModel.newGame(5, "speedrun_toggle")
-        viewModel.switchSpeedrun(false, "toggle")
+        viewModel.switchSpeedrun(null, "mode_picker")
     }
 
     @Test

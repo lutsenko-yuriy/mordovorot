@@ -181,7 +181,7 @@ class GameViewModelImpl internal constructor(
 
     override fun keepReturnPoint(): ReturnPoint = autosaveUseCase.keepReturnPoint()
 
-    override fun switchSpeedrun(on: Boolean, trigger: String) = speedrunUseCase.switch(on, trigger)
+    override fun switchSpeedrun(variant: SpeedrunVariant?, trigger: String) = speedrunUseCase.switch(variant, trigger)
 
     override suspend fun returnFromSpeedrun(name: String, saveName: String?): Boolean = loadGameUseCase.returnTo(name, saveName) == LoadResult.LOADED
 

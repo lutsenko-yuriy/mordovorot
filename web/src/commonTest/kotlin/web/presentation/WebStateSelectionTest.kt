@@ -4,6 +4,7 @@ import kotlin.test.Test
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import application.viewmodel.SpeedrunState
+import application.viewmodel.SpeedrunVariant
 import application.viewmodel.TileSelection
 import web.presentation.drag.Axis
 
@@ -30,7 +31,7 @@ class WebStateSelectionTest {
     /** GH-380: the app's `speedrun` class, which sizes the board and drops Mordie's line, is set when the board is rebuilt. */
     @Test
     fun `a speedrun coming or going rebuilds the board, its clock starting keeps it`() {
-        val run = shown.copy(speedrun = SpeedrunState(startedAt = null, solvedMs = null, moves = 0, shifts = 0, cursorSteps = 0))
+        val run = shown.copy(speedrun = SpeedrunState(startedAt = null, solvedMs = null, moves = 0, shifts = 0, cursorSteps = 0, variant = SpeedrunVariant.STANDARD))
 
         assertFalse(run.keepsBoardFrom(shown))
         assertFalse(shown.keepsBoardFrom(run))
