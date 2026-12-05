@@ -53,7 +53,7 @@ internal class WebSpeedrunFlows(
         if (!modal.ask<Boolean>(WebDialog.Speedrun, leadsOn = { it })) return game.cancelled("speedrun")
         val kept = when (val point = viewModel.keepReturnPoint()) {
             is ReturnPoint.Saved -> point.name
-            ReturnPoint.Nothing -> null
+            ReturnPoint.None -> null
             ReturnPoint.Failed -> when (askToSave()) {
                 ReplaySaveChoice.CANCEL -> return
                 ReplaySaveChoice.SAVE -> if (game.saveFlow("speedrun")) viewModel.currentSaveName() else return

@@ -33,7 +33,7 @@ internal class AutosaveUseCase(
     fun keepReturnPoint(): ReturnPoint {
         listOfNotNull(currentSaveName.name, slot()).firstOrNull(::holds)?.let { return ReturnPoint.Saved(it) }
         // Moves with nothing unsaved are a restarted game, or one whose save is gone.
-        if (noGame() || !unsavedProgress.unsaved && board.moveCount == 0) return ReturnPoint.Nothing
+        if (noGame() || !unsavedProgress.unsaved && board.moveCount == 0) return ReturnPoint.None
         return if (write("speedrun") == AutosaveResult.SAVED) ReturnPoint.Saved(slot()) else ReturnPoint.Failed
     }
 

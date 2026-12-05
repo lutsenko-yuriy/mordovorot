@@ -291,7 +291,7 @@ web/                     # :web - the browser client (GH-110): `jvm()` + `js { b
 │   ├── application/ShareTogglePreference.kt # GH-267, GH-272: a Share dialog toggle (`Include my tile labels` under `share_labels`, `Include my progress` under `share_progress`), on or off, read once per session
 │   ├── presentation/WebSpeedrunFlows.kt # GH-380: the toggle's flows: the explanation, `keepReturnPoint` and its save question, the size picker, switching off and the return, a launch in the mode, a share link leaving it
 │   ├── application/SpeedrunPreference.kt # GH-380: the remembered mode (`speedrun` = `on`/`off`) and the save to come back to (`speedrun_return`)
-│   ├── presentation/WebFrame.kt      # `WebFrames`: what `WebGame` shows now, as a WebState (GH-380, split out of WebGame)
+│   ├── presentation/WebFrames.kt     # `WebFrames`: what `WebGame` shows now, as a WebState (GH-380, split out of WebGame)
 │   ├── presentation/WebRestartFlows.kt # GH-349: `[ Restart ]` and R: a won board restarts at once, else the `RestartSave` question (Cancel / Don't save / Save through `saveFlow("restart")`), then `viewModel.restartGame`
 │   ├── presentation/WebTutorial.kt   # GH-288: the first-launch tutorial's flow: starts it (switch on, not seen, no saves), checks every shift against the step's (WebShifts.line, WebDragFlows.onEnd), blocks others, the 3 s pause at step 5, Skip, step 6; `guidance()` is the frame's panel (Guidance.kt); GH-289: `offered`, `onReplay` (the `ReplaySave` question, then `begin("replay")`) and `onReplayAnswered` replay it from the Give Up row's `[ Tutorial 9 ]`
 │   ├── presentation/Guidance.kt      # GH-288: the panel's step, text, Controls and the asked line (Guidance, TutorialHighlight)

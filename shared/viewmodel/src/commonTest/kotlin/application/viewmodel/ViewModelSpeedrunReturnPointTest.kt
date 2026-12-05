@@ -23,7 +23,7 @@ class ViewModelSpeedrunReturnPointTest {
 
     @Test
     fun `an untouched board has nothing to come back to`() {
-        assertEquals(ReturnPoint.Nothing, viewModel.keepReturnPoint())
+        assertEquals(ReturnPoint.None, viewModel.keepReturnPoint())
         assertEquals(emptyList(), autosaves())
     }
 
@@ -85,6 +85,6 @@ class ViewModelSpeedrunReturnPointTest {
         board.restoreState(intArrayOf(2, 0, 1, 3, 4, 5, 6, 7, 8), 0)
         viewModel.shiftLeft(0)
 
-        assertEquals(ReturnPoint.Nothing, viewModel.keepReturnPoint())
+        assertEquals(ReturnPoint.None, viewModel.keepReturnPoint())
     }
 }
