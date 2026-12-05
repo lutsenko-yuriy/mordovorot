@@ -13,6 +13,12 @@ A record of all versioned releases. For planned work and known issues, see @docs
 - ...
 -->
 
+## [0.61.15] — 2026-12-05 (PR #386 merged)
+
+### Added
+
+- [wip] [app] (PR #386) GH-380: WU3 of 4, the speedrun run itself on the web: a timer and final stats, the speedrun stats, and key hint words. The toggle is still hidden until WU4, so players see no change yet.
+
 ## [0.61.14] — 2026-12-05 (PR #385 merged)
 
 ### Added
