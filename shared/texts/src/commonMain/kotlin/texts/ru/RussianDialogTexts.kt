@@ -26,6 +26,10 @@ object RussianDialogTexts : DialogTexts {
     override val installStepsMac = "В строке меню Safari выбери «Файл», затем «Добавить в Dock»."
     override val installSaves = "Установленная игра начнётся без сохранений. Чтобы перенести игру, отправь себе ссылку через «Поделиться» в игре."
     override val replaySaveTitle = "Сначала сохранить игру?"
+    override val speedrunTitle = "Режим спидрана"
+    override val speedrunMessage = "Собери доску побольше на время. Часы запускаются с первым ходом и не останавливаются. Спидран не сохраняется. Текущая игра вернётся, когда ты выключишь режим."
+    override val speedrunStart = "Начать спидран"
+    override val speedrunSaveMessage = "Игру не удалось сохранить автоматически, а спидран заменит её."
 
     override val veryLargeTitle = "Очень большая"
     override val veryLargeWarning = "Решать сложнее, а плитки могут быть слишком мелкими для удобной игры."

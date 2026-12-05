@@ -176,6 +176,8 @@ internal fun dialogElement(dialog: WebDialog, game: WebGame, motion: LabelMotion
                     button(texts().dialogs.save) { game.restart.onAnswered(ReplaySaveChoice.SAVE) }.focusKey(Focus.ReplaySaveSave),
                 ),
             )
+            WebDialog.Speedrun -> speedrunExplanation(game)
+            WebDialog.SpeedrunSave -> speedrunSaveQuestion(game)
             WebDialog.GiveUp -> append(
                 actions(
                     button(texts().dialogs.no, "secondary") { game.solution.onGiveUpAnswered(false) }.focusKey(Focus.No),
@@ -236,4 +238,4 @@ internal fun listenForEscape(root: Element, game: () -> WebGame) {
 private fun choices(buttons: List<Element>, kind: String? = null) =
     element("div", listOfNotNull("choices", kind).joinToString(" ")).apply { buttons.forEach { append(it) } }
 
-private fun actions(vararg buttons: Element) = element("div", "actions").apply { append(*buttons) }
+internal fun actions(vararg buttons: Element) = element("div", "actions").apply { append(*buttons) }

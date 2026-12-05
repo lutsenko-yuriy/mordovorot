@@ -48,6 +48,8 @@ internal class WebFrames(private val game: WebGame, private val viewModel: GameV
             tutorialButton = game.tutorial.offered,
             alphabetHint = game.alphabetHint.button(),
             opening = opening,
+            speedrun = viewModel.speedrun(),
+            speedrunToggle = game.speedrun.toggle(),
         )
     }
 }

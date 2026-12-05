@@ -41,9 +41,9 @@ internal class WebDialogFlows(
     /** The viewModel asked for a new game's size in this flow. */
     val newGameAsked get() = sizeAsked
 
-    /** [openedFrom] is `toolbar` or a `ChooseBoardSize.origin`, as `screen_size_dialog.opened_from`. */
-    suspend fun chooseSize(openedFrom: String): Int? {
-        analytics.track("screen_size_dialog", mapOf("opened_from" to openedFrom))
+    /** [openedFrom] is `toolbar`, `speedrun_toggle` or a `ChooseBoardSize.origin`, as `screen_size_dialog.opened_from`; [speedrun] says the size is for one. */
+    suspend fun chooseSize(openedFrom: String, speedrun: Boolean = viewModel.speedrun() != null): Int? {
+        analytics.track("screen_size_dialog", mapOf("opened_from" to openedFrom, "speedrun" to speedrun))
         val size = modal.ask<Int?>(WebDialog.Size((BoardSize.MIN..BoardSize.MAX).toList(), viewModel.squareSide(), BoardSize.VERY_LARGE.toList()))
         if (size == null) cancelled("size")
         return size
@@ -112,7 +112,7 @@ internal class WebDialogFlows(
         return confirmed
     }
 
-    /** The Save dialog prefilled with the current save's name; the typed name, or `null`. [openedFrom] is `toolbar` or `tutorial_replay`. */
+    /** The Save dialog prefilled with the current save's name; the typed name, or `null`. [openedFrom] is `toolbar`, `tutorial_replay`, `restart` or `speedrun`. */
     suspend fun askSaveName(openedFrom: String = "toolbar"): String? {
         val prefill = viewModel.currentSaveName() ?: ""
         analytics.track("screen_save_dialog", mapOf("opened_from" to openedFrom, "prefilled" to prefill.isNotEmpty()))

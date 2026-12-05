@@ -1,32 +1,62 @@
 package web.scenario
 
 import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertIs
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
+import application.viewmodel.SpeedrunState
+import web.presentation.Arrow
+import web.presentation.WebDialog
 
 /** GH-380: Speedrun mode, share links met while the mode is on. */
 class WebSpeedrunShareScenarioTest {
 
     @Test
     fun aShareLinkAtLaunchSwitchesTheModeOff() = webTest {
-        // TODO: 1. the mode is remembered
-        // TODO: 2. visit a share link
-        // TODO: 3. the mode is off
-        // TODO: 4. the link's board shows
-        // TODO: 5. no size picker
+        val page = WebHarness(backgroundScope).startOn()
+        page.switchSpeedrunOn()
+
+        val visit = WebHarness(backgroundScope, store = page.store).startWithLink(4, ONE_SHIFT_FROM_SOLVED)
+
+        assertNull(visit.state.dialog)
+        assertNull(visit.state.speedrun)
+        assertEquals(false, visit.state.speedrunToggle)
+        assertEquals(shown(ONE_SHIFT_FROM_SOLVED), visit.state.tiles)
+        assertNotNull(visit.state.mordie)
+        assertEquals(emptyList(), visit.props("screen_size_dialog"))
+        assertEquals(listOf(mapOf<String, Any>("enabled" to false, "trigger" to "shared_link")), visit.ownProps("speedrun_mode_changed"))
+        assertEquals("off", visit.preferences.get("speedrun"))
     }
 
     @Test
     fun aShareLinkMidRunSwitchesTheModeOff() = webTest {
-        // TODO: 1. start a run
-        // TODO: 2. open a link
-        // TODO: 3. no question
-        // TODO: 4. the mode is off with the link's board
-        // TODO: 5. the earlier autosave is kept
+        val page = WebHarness(backgroundScope).startOn()
+        page.threeMoves()
+        page.switchSpeedrunOn(3)
+        page.game.onArrow(Arrow.RIGHT, 1)
+
+        page.changeLink(4, ONE_SHIFT_FROM_SOLVED)
+
+        assertNull(page.state.dialog)
+        assertNull(page.state.speedrun)
+        assertEquals(shown(ONE_SHIFT_FROM_SOLVED), page.state.tiles)
+        assertNotNull(page.state.mordie)
+        assertEquals("shared_link", page.props("speedrun_abandoned").single()["trigger"])
+        assertEquals(3, page.saves.load("Autosave_numbers_4x4")?.moveCount)
     }
 
     @Test
     fun aBrokenLinkKeepsTheMode() = webTest {
-        // TODO: 1. the mode is on
-        // TODO: 2. open a broken link
-        // TODO: 3. the mode is still on
+        val page = WebHarness(backgroundScope).startOn()
+        page.switchSpeedrunOn()
+
+        page.changeFragment("#b=!!!")
+        assertIs<WebDialog.LinkRejected>(page.state.dialog)
+        page.game.share.onNoticeAnswered()
+
+        assertNotNull<SpeedrunState>(page.state.speedrun)
+        assertEquals(true, page.state.speedrunToggle)
+        assertEquals(1, page.props("speedrun_mode_changed").size)
     }
 }

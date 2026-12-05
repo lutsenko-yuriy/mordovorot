@@ -70,6 +70,8 @@ internal class WebHarness(
     val install: FakeAppInstall = FakeAppInstall(),
     /** The `install` switch (GH-360): on. */
     private val installOn: Boolean = true,
+    /** The `speedrun` switch (GH-380): on, so a scenario sees the mode the page keeps off until its toggle is there. */
+    private val speedrunOn: Boolean = true,
 ) {
     val saves = BrowserSaveRepository(store)
     val preferences = BrowserPreferenceRepository(store)
@@ -99,7 +101,8 @@ internal class WebHarness(
 
     fun start(): WebHarness {
         if (!firstLaunch) preferences.set("tutorial", "seen")
-        game = startWebGame(board, saves, preferences, analytics, mordie, renderer, scope, layout, appVersion, host, touch, pressedWith, address, clipboard, updates, install, installOn, tutorial = tutorialOn, browserLanguages = browserLanguages, languages = languages)
+        game = startWebGame(board, saves, preferences, analytics, mordie, renderer, scope, layout, appVersion, host, touch, pressedWith, address, clipboard, updates, install, installOn, tutorial = tutorialOn, browserLanguages = browserLanguages, languages = languages, speedrun = speedrunOn,
+            clock = { scope.coroutineContext[TestCoroutineScheduler]!!.currentTime })
         return this
     }
 

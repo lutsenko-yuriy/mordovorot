@@ -176,6 +176,8 @@ internal class WebShareFlows(
             is LinkBoard.Playable -> {
                 val side = link.side
                 val carried = (link.labels as? LinkLabels.Scheme)?.labels
+                // The link's board is a normal game (GH-380).
+                game.speedrun.leaveForLink()
                 // The labels prompt may follow, so the page doesn't blink between the two.
                 // Straight to the viewModel, not WebGame.autosave: a link opened mid-tutorial asks as before.
                 viewModel.autosave("shared_link")

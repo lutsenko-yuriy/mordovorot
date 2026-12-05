@@ -7,6 +7,7 @@ import application.viewmodel.KeyboardLayout
 import application.viewmodel.RestartButton
 import application.viewmodel.SharedProgress
 import application.viewmodel.SolutionState
+import application.viewmodel.SpeedrunState
 import application.viewmodel.TileLabelGroup
 import application.viewmodel.TileLabels
 import application.viewmodel.TileSelection
@@ -63,6 +64,10 @@ data class WebState(
     val restart: RestartButton = RestartButton.HIDDEN,
     /** The page is still opening (GH-343): drawn before the startup is over, so a change of labels has no earlier board to leave. */
     val opening: Boolean = false,
+    /** The speedrun under way (GH-380); `null` off the mode. */
+    val speedrun: SpeedrunState? = null,
+    /** Whether the `Speedrun` toggle is on (GH-380); `null` hides it. */
+    val speedrunToggle: Boolean? = null,
 ) {
     /** The digit [button] shows, `null` when it shows none (GH-171). */
     fun digitOf(button: ToolbarButton): Int? = button.digit.takeIf { WebKeys.live(button, computer) }
@@ -204,6 +209,16 @@ sealed interface WebDialog {
     /** The question before a restart replaces a game with moves (GH-349): the same Cancel, Don't save and Save as [ReplaySave], worded for the restart. */
     data object RestartSave : WebDialog {
         val message: String get() = texts().dialogs.restartSaveMessage
+    }
+
+    /** The explanation of Speedrun mode (GH-380), every time the toggle is flipped on: Cancel or Start speedrun, where focus starts. */
+    data object Speedrun : WebDialog {
+        val message: String get() = texts().dialogs.speedrunMessage
+    }
+
+    /** The question before a speedrun replaces a game the autosave could not keep (GH-380): Cancel, Don't save or Save, where focus starts. */
+    data object SpeedrunSave : WebDialog {
+        val message: String get() = texts().dialogs.speedrunSaveMessage
     }
 
     /** The confirmation before updating with unsaved progress (GH-262): Cancel, where focus starts, or Update. */

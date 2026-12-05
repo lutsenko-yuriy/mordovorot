@@ -35,6 +35,8 @@ sealed class Focus(override val key: String) : FocusTarget {
     data object AlphabetHintButton : Focus("alphabet-hint")
     /** The Give Up row's `[ Tutorial ]` (GH-289). */
     data object TutorialReplay : Focus("tutorial-replay")
+    /** The `Speedrun` toggle (GH-380), outside `#app`. */
+    data object SpeedrunToggle : Focus("speedrun")
     data object Repair : Focus("repair")
     data object LinkRejectedOk : Focus("link-rejected-ok")
     data object OpenSharedCancel : Focus("open-shared-cancel")
@@ -111,6 +113,8 @@ fun defaultFocus(dialog: WebDialog): Focus = when (dialog) {
     is WebDialog.Share -> Focus.CopyLink
     WebDialog.Update -> Focus.UpdateCancel
     WebDialog.ReplaySave, WebDialog.RestartSave -> Focus.DialogCancel
+    WebDialog.Speedrun -> Focus.DialogOk
+    WebDialog.SpeedrunSave -> Focus.ReplaySaveSave
     is WebDialog.AlphabetHint -> Focus.DialogOk
     is WebDialog.Install -> Focus.DialogCancel
 }
@@ -142,7 +146,8 @@ val WebDialog.title: String get() = with(texts().dialogs) {
         is WebDialog.SharedLabels -> sharedLabelsTitle(labels.title)
         is WebDialog.Share -> shareTitle
         WebDialog.Update -> updateTitle
-        WebDialog.ReplaySave, WebDialog.RestartSave -> replaySaveTitle
+        WebDialog.ReplaySave, WebDialog.RestartSave, WebDialog.SpeedrunSave -> replaySaveTitle
+        WebDialog.Speedrun -> speedrunTitle
         is WebDialog.AlphabetHint -> alphabetTitle
         is WebDialog.Install -> installTitle
     }

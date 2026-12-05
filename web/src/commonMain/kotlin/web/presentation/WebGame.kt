@@ -13,6 +13,7 @@ import application.viewmodel.TileLabels
 import application.viewmodel.UnsolvableSaveChoice
 import web.presentation.a11y.Announcements
 import web.application.ShareTogglePreference
+import web.application.SpeedrunPreference
 import web.application.TutorialPreference
 import web.presentation.drag.LineOffset
 import web.infrastructure.contracts.AppInstall
@@ -42,6 +43,8 @@ class WebGame internal constructor(
     shareProgress: ShareTogglePreference,
     tutorialSeen: TutorialPreference,
     tutorialOn: Boolean,
+    speedrunPreference: SpeedrunPreference,
+    speedrunOn: Boolean,
 ) {
 
     private val modal = WebModal { render(focus = it) }
@@ -56,6 +59,7 @@ class WebGame internal constructor(
     internal val language = WebLanguageFlows(this, viewModel)
     internal val restart = WebRestartFlows(this, viewModel, analytics, modal)
     internal val tutorial = WebTutorial(this, viewModel, analytics, modal, tutorialSeen, scope, computer, tutorialOn)
+    internal val speedrun = WebSpeedrunFlows(this, viewModel, analytics, modal, speedrunPreference, speedrunOn)
     internal val keys = WebKeyPlay(this, viewModel, pressedWith, computer)
     private val frames = WebFrames(this, viewModel, computer)
     private val requests = WebRequestRouter(this)
@@ -95,10 +99,12 @@ class WebGame internal constructor(
         }
     }
 
-    /** A share link's board replaces the restore offer. After the tutorial's Skip, a link that isn't opened (Cancel) keeps the tutorial's board too. */
+    /** A share link's board replaces the restore offer. After the tutorial's Skip, a link that isn't opened (Cancel) keeps the tutorial's board too.
+     *  A launch in speedrun mode asks for a size instead (GH-380). */
     internal suspend fun startup(afterSkip: Boolean = false) {
         val linked = afterSkip && share.hasPlayableStartupLink()
-        if (!share.openAtStartup() && !linked) viewModel.restoreOnStartup()
+        if (share.openAtStartup() || linked) return
+        if (speedrun.on) speedrun.startup() else viewModel.restoreOnStartup()
     }
 
     /** Where a computer's board has focus, the keys working there (GH-171); none on touch. */
