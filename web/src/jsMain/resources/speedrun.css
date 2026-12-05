@@ -134,9 +134,16 @@
     font-variant-numeric: tabular-nums;
 }
 
-/* Very short wide phones: the panel has no height to spare and nothing of the switch's above it, so it keeps its place. */
-@media (orientation: landscape) and (max-height: 340px) {
+/* Very short wide windows, a computer's a little taller one too: the panel has no height to spare and nothing of the switch's above it, so it
+   keeps its place. Not where the text is so large for the width that the panel starts under the switch. */
+@media (orientation: landscape) and (max-height: 340px) and (min-width: 30em) {
     body.speedrun-offered .app .panel {
+        margin-top: calc(var(--pad-y) - var(--pad-top, var(--pad-y)));
+    }
+}
+
+@media (orientation: landscape) and (max-height: 28em) and (min-width: 30em) {
+    body.speedrun-offered .app.computer .panel {
         margin-top: calc(var(--pad-y) - var(--pad-top, var(--pad-y)));
     }
 }
