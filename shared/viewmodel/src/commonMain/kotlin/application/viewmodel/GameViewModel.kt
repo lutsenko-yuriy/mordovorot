@@ -185,22 +185,26 @@ interface GameViewModel {
 
     /** The speedrun to draw (GH-380); `null` off the mode. In it Mordie sits out, [autosave] is
      *  [AutosaveResult.SKIPPED], nothing is unsaved, [restartGame] tracks no `game_restarted`, and a solved run takes
-     *  no more shifts. */
+     *  no more shifts. A hidden run (GH-381) has no Restart. */
     fun speedrun(): SpeedrunState?
 
     /** Before the mode is switched on: what brings the normal game back afterwards, writing the autosave slot
      *  (`autosave_written`, trigger `speedrun`) when nothing holds the game yet. */
     fun keepReturnPoint(): ReturnPoint
 
-    /** Switches the mode, tracking `speedrun_mode_changed` ([trigger] `toggle` or `shared_link`); does nothing when it
-     *  is already [on]. Switching off drops a started run. The board stays: the caller starts or returns to a game,
-     *  after switching, as Mordie joins or sits out a game as it begins. */
-    fun switchSpeedrun(on: Boolean, trigger: String)
+    /** Switches to [variant] of the mode, `null` being Normal, tracking `speedrun_mode_changed` ([trigger] `mode_picker`
+     *  or `shared_link`); does nothing when the session is already there. Any switch drops a started run. The board stays:
+     *  the caller starts or returns to a game, after switching, as Mordie joins or sits out a game as it begins. */
+    fun switchSpeedrun(variant: SpeedrunVariant?, trigger: String)
 
     /** Back to the normal game saved as [name] after switching the mode off: a load with no `load_command_used`, which
      *  says `Back to your game.` [saveName] is the current save name it had as it was left (the view keeps it, a
      *  reload included), which it takes back from an autosave slot. Returns whether it was restored. */
     suspend fun returnFromSpeedrun(name: String, saveName: String?): Boolean
+
+    /** Uncovers a hidden speedrun's board (GH-381), starting its clock; counts no move or cursor step. Until then the
+     *  board takes no shift, [cursorStep] or [tileSelected]. Does nothing on a board that isn't covered. */
+    fun revealSpeedrun()
 
     /** A key moved the selection: starts a speedrun's clock and counts the step. */
     fun cursorStep()

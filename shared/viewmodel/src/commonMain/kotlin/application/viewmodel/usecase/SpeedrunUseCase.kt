@@ -7,6 +7,7 @@ import application.viewmodel.Speedrun
 import application.viewmodel.SpeedrunRun
 import application.viewmodel.SpeedrunState
 import application.viewmodel.SpeedrunTime
+import application.viewmodel.SpeedrunVariant
 
 /** Speedrun mode (GH-380): switching it, the current run's clock and counts, and its analytics. [clock] is in
  *  milliseconds. Outside the mode everything here does nothing. */
@@ -26,6 +27,11 @@ internal class SpeedrunUseCase(
     /** Whether the run is over, so the board takes no more shifts. */
     val solved: Boolean get() = on && speedrun.run.solved
 
+    val hidden: Boolean get() = on && speedrun.variant == SpeedrunVariant.HIDDEN
+
+    /** Whether the board is a hidden run's, not yet revealed (GH-381): it takes no input. */
+    val covered: Boolean get() = hidden && speedrun.run.startedAt == null && !speedrun.run.solved
+
     fun state(): SpeedrunState? {
         if (!on) return null
         val run = speedrun.run
@@ -35,22 +41,43 @@ internal class SpeedrunUseCase(
             moves = board.moveCount - gameStart.moves,
             shifts = run.shifts,
             cursorSteps = run.cursorSteps.takeIf { speedrun.countsCursorSteps },
+            variant = speedrun.variant,
+            covered = covered,
         )
     }
 
-    fun switch(enabled: Boolean, trigger: String) {
-        if (enabled == on) return
-        if (!enabled) trackAbandoned(abandonment(if (trigger == "toggle") "toggle_off" else trigger))
-        speedrun.on = enabled
+    /** [variant] `null` is Normal. */
+    fun switch(variant: SpeedrunVariant?, trigger: String) {
+        if (variant == speedrun.variant.takeIf { on }) return
+        val reason = when {
+            variant != null -> "variant_switch"
+            trigger == "mode_picker" -> "toggle_off"
+            else -> trigger
+        }
+        trackAbandoned(abandonment(reason))
+        speedrun.on = variant != null
+        if (variant != null) speedrun.variant = variant
         reset()
-        analytics.track("speedrun_mode_changed", mapOf("enabled" to enabled, "trigger" to trigger))
+        analytics.track("speedrun_mode_changed", mapOf("enabled" to on, "trigger" to trigger) + variantProperty())
     }
+
+    /** `speedrun_variant`, in a speedrun only (GH-381). */
+    fun variantProperty(): Map<String, Any> = if (on) mapOf("speedrun_variant" to speedrun.variant.wire) else emptyMap()
 
     /** An input: the first one starts the clock. */
     fun input() {
-        if (!on || board.isCorrect()) return
+        if (!on || covered || board.isCorrect()) return
+        start()
+    }
+
+    /** Uncovers a hidden run's board, which starts its clock and counts nothing (GH-381). */
+    fun reveal() {
+        if (covered) start()
+    }
+
+    private fun start() {
         if (speedrun.run.start(clock())) {
-            analytics.track("speedrun_started", mapOf("board_size" to board.squareSide, "restart_count" to gameStart.restarts))
+            analytics.track("speedrun_started", mapOf("board_size" to board.squareSide, "restart_count" to gameStart.restarts) + variantProperty())
         }
     }
 
@@ -72,6 +99,7 @@ internal class SpeedrunUseCase(
         val now = clock()
         run.solve(now)
         return mapOf("speedrun" to true, "duration_seconds" to SpeedrunTime.seconds(run.elapsedMs(now)), "shift_count" to run.shifts) +
+            variantProperty() +
             if (speedrun.countsCursorSteps) mapOf("cursor_steps" to run.cursorSteps) else emptyMap()
     }
 
@@ -85,7 +113,7 @@ internal class SpeedrunUseCase(
             "duration_seconds" to SpeedrunTime.seconds(run.elapsedMs(clock())),
             "move_count" to board.moveCount - gameStart.moves,
             "shift_count" to run.shifts,
-        )
+        ) + variantProperty()
     }
 
     fun trackAbandoned(properties: Map<String, Any>?) {

@@ -73,9 +73,9 @@ class GameViewModelImpl internal constructor(
      *  [action] runs `|steps|` times (GH-110), each one counted by Mordie, and solved is checked
      *  once at the end, so a drag passing through the solved board doesn't count. The solution
      *  screen (GH-126) takes no shifts; the views don't offer any there, nor does a solved speedrun (GH-380), whose
-     *  clock the first shift starts and which a save never holds. */
+     *  clock the first shift starts and which a save never holds, or a covered board (GH-381). */
     private fun shift(source: ShiftSource?, steps: Int = 1, action: () -> Unit) {
-        if (steps == 0 || solutionUseCase.onScreen || speedrunUseCase.solved) return
+        if (steps == 0 || solutionUseCase.onScreen || speedrunUseCase.solved || speedrunUseCase.covered) return
         val wasSolved = board.isCorrect()
         speedrunUseCase.shifting(abs(steps))
         repeat(abs(steps)) {
@@ -181,9 +181,11 @@ class GameViewModelImpl internal constructor(
 
     override fun keepReturnPoint(): ReturnPoint = autosaveUseCase.keepReturnPoint()
 
-    override fun switchSpeedrun(on: Boolean, trigger: String) = speedrunUseCase.switch(on, trigger)
+    override fun switchSpeedrun(variant: SpeedrunVariant?, trigger: String) = speedrunUseCase.switch(variant, trigger)
 
     override suspend fun returnFromSpeedrun(name: String, saveName: String?): Boolean = loadGameUseCase.returnTo(name, saveName) == LoadResult.LOADED
+
+    override fun revealSpeedrun() = speedrunUseCase.reveal()
 
     override fun cursorStep() = speedrunUseCase.cursorStep()
 

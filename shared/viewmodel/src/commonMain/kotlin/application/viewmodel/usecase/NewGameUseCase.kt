@@ -30,7 +30,7 @@ internal class NewGameUseCase(
         board.newGame(size)
         speedrun.trackAbandoned(abandoned)
         begin()
-        analytics.track("new_game_size_selected", mapOf("size" to size, "trigger" to trigger, "speedrun" to speedrun.on))
+        analytics.track("new_game_size_selected", mapOf("size" to size, "trigger" to trigger, "speedrun" to speedrun.on) + speedrun.variantProperty())
     }
 
     /** A fresh game on [arrangement] (GH-243, a share link's): throws, changing nothing, unless it is a solvable board.

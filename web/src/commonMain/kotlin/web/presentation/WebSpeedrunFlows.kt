@@ -1,6 +1,7 @@
 package web.presentation
 
 import infrastructure.analytics.contracts.AnalyticsService
+import application.viewmodel.SpeedrunVariant
 import application.viewmodel.GameViewModel
 import application.viewmodel.ReturnPoint
 import application.viewmodel.SpeedrunTime
@@ -77,7 +78,7 @@ internal class WebSpeedrunFlows(
         // The name the game has now, a save just made included.
         keep(kept, viewModel.currentSaveName())
         preference.rememberOn(true)
-        viewModel.switchSpeedrun(true, "toggle")
+        viewModel.switchSpeedrun(SpeedrunVariant.STANDARD, "mode_picker")
         newGame(size, "speedrun_toggle")
         game.gliding = Glide.SPEEDRUN_ON
         game.closing = game.onBoard ?: Focus.PageStart
@@ -110,7 +111,7 @@ internal class WebSpeedrunFlows(
     private suspend fun switchOff(byPointer: Boolean) {
         // Before leaving: the return's message draws the first frame out of the mode.
         game.gliding = Glide.SPEEDRUN_OFF
-        leave("toggle")
+        leave("mode_picker")
         val kept = returnName
         val saveName = returnSaveName
         keep(null, null)
@@ -120,7 +121,7 @@ internal class WebSpeedrunFlows(
     }
 
     private fun leave(trigger: String) {
-        viewModel.switchSpeedrun(false, trigger)
+        viewModel.switchSpeedrun(null, trigger)
         preference.rememberOn(false)
     }
 
