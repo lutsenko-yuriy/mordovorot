@@ -13,6 +13,12 @@ A record of all versioned releases. For planned work and known issues, see @docs
 - ...
 -->
 
+## [0.62.0] — 2026-12-05 (PR #388 merged)
+
+### Added
+
+- [user] (PR #388) GH-380: A Speedrun mode: a timer, a bigger board and your stats at the end, with an animated switch.
+
 ## [0.61.16] — 2026-12-05 (PR #387 merged)
 
 ### Added
