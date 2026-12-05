@@ -800,7 +800,7 @@ Puts the current game back to its starting arrangement, with the same size and t
 - **Analytics:** `screen_restart_save_dialog`, `game_restarted`, `dialog_cancelled` (`restart_save`), `screen_save_dialog.opened_from = restart`, `board_solved.restart_count` (`docs/ANALYTICS_EVENTS.md`).
 
 ### Feature 16 — Speedrun mode (GH-380)
-A timed way to play in the browser. The page keeps it switched off until its toggle is drawn; these are the rules for switching it.
+A timed way to play in the browser. The page keeps it switched off until its toggle is drawn; these are the rules.
 
 - **The toggle** shows once the tutorial is done or skipped, and not while it runs, a replay included. The choice is remembered between visits.
 - **Switching on** opens `Speedrun mode`, an explanation with `[ Cancel ] [ Start speedrun ]`, every time. Start speedrun keeps the normal game, then opens the size picker; a size switches the mode on. A Cancel anywhere leaves the mode off and the game as it was.
@@ -809,5 +809,10 @@ A timed way to play in the browser. The page keeps it switched off until its tog
 - **Switching off** asks nothing and drops an unfinished run. The kept game comes back with its moves and its save name, a reload in between included, saying `Back to your game.` With none kept, a fresh game of the same size starts. A kept save that is gone or can't be read says `Couldn't bring your game back.` and starts a fresh game too.
 - **A launch in the mode** opens the size picker, with no restore offer.
 - **A share link** that opens a board switches the mode off first and opens as a normal game; a link that can't be opened leaves the mode on.
+- **What stays:** `New`, `Restart` and `Labels`, with their keys, and the board's keys; a computer's key hints list `1 new`, `4 labels`, `R restart` and the board keys. Save, Load, Share, Controls, Give Up, Hint, Tutorial and Mordie are gone, and their digits do nothing.
+- **The clock** starts on the first input: a shift, a select key, or on a computer a press on a tile. It never pauses, for a dialog, a hidden tab or another app.
+- **Cursor steps** count the presses of a select key.
+- **New and Restart** ask nothing. New opens the size picker, where Cancel leaves the clock running. Restart gives the same starting board with the clock and counts at zero.
+- **Solving** stops the clock and the board and opens `Solved!` with Time (`mm:ss`), Moves, Shifts and, on a computer, Cursor steps, with `[ New ] [ Close ]`. Close, Escape and a cancelled size picker leave the solved board, with focus on Restart.
 - **Analytics:** the GH-380 section of `docs/ANALYTICS_EVENTS.md`.
 
