@@ -45,7 +45,7 @@ If a decision rests on a concept new to the project that `brief` didn't cover wi
 (it surfaced only now, or it is too big for a few bullets), propose a Research WU first
 (`docs/workflows/MULTI_WU.md`) rather than asking the user to decide on it unexplained (GH-165).
 
-Before proposing a CHANGELOG tag, read `skills/manage/ship/resources/changelog-tags.md` - GH-78's plan claimed no refactor tag existed while `[app]` did.
+Before proposing a CHANGELOG tag, read `skills/manage/merge-pr/resources/changelog-tags.md` - GH-78's plan claimed no refactor tag existed while `[app]` did.
 
 Check the line count of every source file in "Files touched" against the `docs/CODE_STYLE.md` size guideline (~300 lines). For a file already over it, or one the plan's additions will push over, put the split in the plan: a cycle in this WU, or a follow-up ticket, chosen as a decision. Don't leave it for review to find (GH-160: `WebGame.kt` was at 320 lines when the plan named it, and the split came out of review).
 

@@ -31,7 +31,7 @@ workflow above:
 3. PR/MR opened.
 4. `/debrief` — skip the review loop (step 10) entirely; a trivial diff doesn't carry
    architectural or runtime risk worth two review passes.
-5. Merge via `/ship`.
+5. Merge via `/merge-pr`.
 
 If a change *looks* small but touches logic, a new screen, or anything with runtime
 behaviour beyond a literal value, it is not trivial — use the full workflow instead.
@@ -163,9 +163,9 @@ behaviour beyond a literal value, it is not trivial — use the full workflow in
     Invoke the debrief skill for GH-XX
     ```
     Since a PR/MR is already open for this branch, debrief commits its knowledge-base entry (and any approved workflow/skill changes) directly onto it instead of opening a separate PR/MR.
-13. Then invoke the `ship` skill:
+13. Then invoke the `merge-pr` skill:
     ```
-    Invoke the ship skill for PR/MR #<number>
+    Invoke the merge-pr skill for PR/MR #<number>
     ```
     The skill moves the ticket to its post-merge state, adds a CHANGELOG entry, regenerates BACKLOG.md, bumps the version, commits onto the feature branch, pushes, and merges.
 14. Clear the context now that the ticket is fully shipped, before starting a new ticket.

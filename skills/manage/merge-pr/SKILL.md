@@ -1,5 +1,5 @@
 ---
-name: ship
+name: merge-pr
 effort: RAPID
 reasoning: TACTICAL
 output_style: CONCISE
@@ -85,12 +85,12 @@ git push
 ```
 
 If your arguments name a co-author trailer, end the release commit's message with exactly that
-line, not one naming your own model (GH-168: two release commits carried the ship agent's Haiku
+line, not one naming your own model (GH-168: two release commits carried the merge-pr agent's Haiku
 line instead of the session's).
 
 Before merging, confirm every check on the PR/MR has finished and passed - for GitHub, `gh pr checks {number}` exits 0 with nothing pending (exit 8 means still running). Never merge on a pending check (GH-78: PR #96 merged mid-build).
 
-Bound the wait: poll `gh pr checks {number}` every 30 s, at most 30 times (~15 min), rather than an open-ended `--watch`. If checks are still pending after that, stop and report back with the PR URL and check state instead of waiting on (GH-103: a ship subagent sat ~18 min after every check had passed). A pending check is a reason to poll, not to stop: report back only when the bound runs out or a check fails (GH-282: the ship agent stopped at the first pending `build`).
+Bound the wait: poll `gh pr checks {number}` every 30 s, at most 30 times (~15 min), rather than an open-ended `--watch`. If checks are still pending after that, stop and report back with the PR URL and check state instead of waiting on (GH-103: a ship subagent sat ~18 min after every check had passed). A pending check is a reason to poll, not to stop: report back only when the bound runs out or a check fails (GH-282: the merge-pr agent stopped at the first pending `build`).
 
 Then merge the PR/MR on your Git host:
 
