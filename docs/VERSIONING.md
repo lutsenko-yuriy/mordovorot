@@ -14,7 +14,9 @@ Version bumps are manual and require user approval before any change.
 
 `.github/workflows/build.yml` runs `./gradlew build :web:jsBrowserDistribution` (compile + test + assemble) and
 `scripts/notes/index.py --check` (notes `INDEX.md` is current) on every push to `master`
-and on every pull request. After a green build on a `master` push, its `deploy` job
+and on every pull request. A separate `dev-server` job runs `scripts/web/serve_check.sh` (the
+dev server of a clean copy serves the game, GH-376); deploy doesn't wait for it. After a green
+build on a `master` push, its `deploy` job
 publishes the web bundle (`web/build/dist/js/productionExecutable/`) to GitHub Pages
 (GH-111); the web footer shows the version, so a bump is visible on the site. It does not
 bump versions — that remains manual.

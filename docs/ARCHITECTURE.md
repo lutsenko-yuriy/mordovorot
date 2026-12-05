@@ -840,7 +840,10 @@ No step waits a guessed time (GH-363): `wait.js` has `waitFor` (poll a condition
   `settings.gradle.kts` fails it fast without, and points every project's build directory to
   `build-serve` (outside `build/`, so `clean` leaves it), so its outputs don't collide with a
   `check`/`build` running alongside; one Kotlin compile daemon serves both, so
-  `gradle.properties` sets `kotlin.daemon.jvmargs=-Xmx2g`.
+  `gradle.properties` sets `kotlin.daemon.jvmargs=-Xmx2g`. Under `-t`, KGP runs every webpack
+  task in the background as one shared deployment, so `web/worker/build.gradle.kts` clears the
+  plugin's private `isContinuous` flag on the worker's webpack (GH-376);
+  `scripts/web/serve_check.sh` checks that a clean copy serves the game.
   **Deployment (GH-111):** `build.yml`'s `deploy` job publishes `:web`'s production bundle
   (`jsBrowserDistribution`) to GitHub Pages after a green `master` build; the repo's Pages
   source is "GitHub Actions". The site lives under `/mordovorot/`, so `index.html` must load

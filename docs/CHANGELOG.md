@@ -13,6 +13,12 @@ A record of all versioned releases. For planned work and known issues, see @docs
 - ...
 -->
 
+## [0.61.11] — 2026-12-05 (PR #377 merged)
+
+### Fixed
+
+- [app] (PR #377) GH-376: the dev server (`./gradlew :web:serve -t`) started from a clean checkout now serves Mordie's worker (`mordie-worker.js`), which was returning 404. `scripts/web/serve_check.sh` checks it in CI's `dev-server` job; the debrief note and a smoke-test line in `FEATURE.md` are included.
+
 ## [0.61.10] — 2026-12-04 (PR #375 merged)
 
 ### Changed
