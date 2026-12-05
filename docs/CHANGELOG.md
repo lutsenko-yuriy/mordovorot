@@ -13,6 +13,12 @@ A record of all versioned releases. For planned work and known issues, see @docs
 - ...
 -->
 
+## [0.61.16] — 2026-12-05 (PR #387 merged)
+
+### Added
+
+- [wip] [app] (PR #387) GH-380: WU4 of 5, the page draws speedrun mode and switches it on: a computer's speedrun is stacked with its buttons under the board, and large text keeps Moves clear of the Speedrun switch. Players can now start a speedrun; the glide between modes follows in WU5.
+
 ## [0.61.15] — 2026-12-05 (PR #386 merged)
 
 ### Added
