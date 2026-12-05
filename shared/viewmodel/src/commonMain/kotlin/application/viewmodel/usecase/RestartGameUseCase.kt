@@ -38,7 +38,7 @@ internal class RestartGameUseCase(
         if (button() != RestartButton.LIVE) return
         val wasSolved = board.isCorrect()
         val discarded = discardable()
-        val abandoned = speedrun.dropped("restart")
+        val abandoned = speedrun.abandonment("restart")
         board.restoreState(gameStart.arrangement()!!, gameStart.moves)
         mordieHooks.onRestart()
         gameShiftSources.reset()
@@ -46,7 +46,7 @@ internal class RestartGameUseCase(
         gameStart.restarts++
         speedrun.reset()
         // A speedrun's restart is told by its abandoned run and the next one's restart_count (GH-380).
-        if (speedrun.on) return speedrun.track(abandoned)
+        if (speedrun.on) return speedrun.trackAbandoned(abandoned)
         analytics.track(
             "game_restarted",
             mapOf(

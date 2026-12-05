@@ -189,7 +189,8 @@ interface GameViewModel {
     fun speedrun(): SpeedrunState?
 
     /** Switches the mode, tracking `speedrun_mode_changed` ([trigger] `toggle` or `shared_link`); does nothing when it
-     *  is already [on]. Switching off drops a started run. The board stays: the caller starts or returns to a game. */
+     *  is already [on]. Switching off drops a started run. The board stays: the caller starts or returns to a game,
+     *  after switching, as Mordie joins or sits out a game as it begins. */
     fun switchSpeedrun(on: Boolean, trigger: String)
 
     /** Back to the normal game saved as [name] after switching the mode off: a load with no `load_command_used`, which

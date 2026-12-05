@@ -2,6 +2,7 @@ package application.viewmodel.usecase
 
 import infrastructure.analytics.contracts.AnalyticsService
 import domain.board_model.BoardModel
+import application.viewmodel.CurrentSaveName
 import application.viewmodel.GameStart
 import application.viewmodel.Speedrun
 import application.viewmodel.SpeedrunRun
@@ -15,10 +16,14 @@ internal class SpeedrunUseCase(
     private val board: BoardModel,
     private val analytics: AnalyticsService,
     private val gameStart: GameStart,
+    private val currentSaveName: CurrentSaveName,
     private val clock: () -> Long,
 ) {
 
     val on: Boolean get() = speedrun.on
+
+    /** The current save name of the game the mode was switched on from. */
+    val saveNameLeft: String? get() = speedrun.saveNameLeft
 
     /** Whether the run is over, so the board takes no more shifts. */
     val solved: Boolean get() = on && speedrun.run.solved
@@ -37,7 +42,8 @@ internal class SpeedrunUseCase(
 
     fun switch(enabled: Boolean, trigger: String) {
         if (enabled == on) return
-        if (!enabled) track(dropped(if (trigger == "toggle") "toggle_off" else trigger))
+        if (enabled) speedrun.saveNameLeft = currentSaveName.name
+        if (!enabled) trackAbandoned(abandonment(if (trigger == "toggle") "toggle_off" else trigger))
         speedrun.on = enabled
         reset()
         analytics.track("speedrun_mode_changed", mapOf("enabled" to enabled, "trigger" to trigger))
@@ -72,8 +78,8 @@ internal class SpeedrunUseCase(
             if (speedrun.countsCursorSteps) mapOf("cursor_steps" to run.cursorSteps) else emptyMap()
     }
 
-    /** `speedrun_abandoned`'s properties if dropping the run now abandons it, for [track]; taken before the board changes. */
-    fun dropped(trigger: String): Map<String, Any>? {
+    /** `speedrun_abandoned`'s properties if dropping the run now abandons it, for [trackAbandoned]; taken before the board changes. */
+    fun abandonment(trigger: String): Map<String, Any>? {
         val run = speedrun.run
         if (!on || !run.running) return null
         return mapOf(
@@ -85,8 +91,8 @@ internal class SpeedrunUseCase(
         )
     }
 
-    fun track(abandoned: Map<String, Any>?) {
-        if (abandoned != null) analytics.track("speedrun_abandoned", abandoned)
+    fun trackAbandoned(properties: Map<String, Any>?) {
+        if (properties != null) analytics.track("speedrun_abandoned", properties)
     }
 
     /** A fresh run, its clock waiting. */

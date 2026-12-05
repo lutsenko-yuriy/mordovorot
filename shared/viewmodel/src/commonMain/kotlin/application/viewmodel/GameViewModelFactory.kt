@@ -39,7 +39,7 @@ fun buildGameViewModel(
     gameStart: GameStart = GameStart(),
 ): GameViewModelImpl {
     val mordieHooks = MordieHooks(mordie, board, analytics, solutionScreen, speedrun)
-    val speedrunUseCase = SpeedrunUseCase(speedrun, board, analytics, gameStart, clock)
+    val speedrunUseCase = SpeedrunUseCase(speedrun, board, analytics, gameStart, currentSaveName, clock)
     // A launch in the mode runs no startup restore, so the board it opens on is recorded here.
     if (speedrun.on) gameStart.recordIfNone(board, null)
     val solution = SolutionUseCase(board, mordieHooks, analytics, solutionScreen, unsavedProgress)

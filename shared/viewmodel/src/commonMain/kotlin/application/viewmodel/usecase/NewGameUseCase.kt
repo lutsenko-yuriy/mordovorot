@@ -26,9 +26,9 @@ internal class NewGameUseCase(
 ) {
 
     fun newGame(size: Int, trigger: String) {
-        val abandoned = speedrun.dropped("new")
+        val abandoned = speedrun.abandonment("new")
         board.newGame(size)
-        speedrun.track(abandoned)
+        speedrun.trackAbandoned(abandoned)
         begin()
         analytics.track("new_game_size_selected", mapOf("size" to size, "trigger" to trigger, "speedrun" to speedrun.on))
     }

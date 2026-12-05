@@ -14,6 +14,7 @@ import kotlin.test.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 /** GH-380: the quiet return to the normal game after a speedrun. */
@@ -53,6 +54,30 @@ class ViewModelSpeedrunReturnTest {
         assertContentEquals(original, viewModel.startingBoard())
         assertEquals(1, searches.started.size)
         assertTrue(analytics.events.none { it.name == "load_command_used" })
+    }
+
+    @Test
+    fun `a game that left through its autosave slot keeps the name it had`() = runTest {
+        ui.drive(viewModel) { viewModel.loadGame("mine") }
+        viewModel.shiftLeft(0)
+        assertEquals(AutosaveResult.SAVED, viewModel.autosave("speedrun"))
+        playASpeedrun()
+
+        ui.drive(viewModel) { viewModel.returnFromSpeedrun("Autosave_numbers_3x3") }
+
+        assertEquals("mine", viewModel.currentSaveName())
+    }
+
+    @Test
+    fun `a game with no name leaves the autosave slot's out of the Save dialog`() = runTest {
+        viewModel.shiftLeft(0)
+        viewModel.autosave("speedrun")
+        playASpeedrun()
+
+        ui.drive(viewModel) { viewModel.returnFromSpeedrun("Autosave_numbers_4x4") }
+
+        assertEquals(4, viewModel.squareSide())
+        assertNull(viewModel.currentSaveName())
     }
 
     @Test
