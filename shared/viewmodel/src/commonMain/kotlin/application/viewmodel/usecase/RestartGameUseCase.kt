@@ -25,7 +25,8 @@ internal class RestartGameUseCase(
         val start = gameStart.arrangement()
         return when {
             solution.onScreen -> RestartButton.HIDDEN
-            start == null || board.moveCount == gameStart.moves && board.boardArray.contentEquals(start) -> RestartButton.DIMMED
+            // A speedrun's clock may be going on a board no shift has moved (GH-380).
+            start == null || board.moveCount == gameStart.moves && board.boardArray.contentEquals(start) && !speedrun.running -> RestartButton.DIMMED
             else -> RestartButton.LIVE
         }
     }

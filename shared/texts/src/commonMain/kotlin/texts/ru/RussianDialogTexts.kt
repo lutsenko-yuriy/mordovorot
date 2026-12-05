@@ -30,6 +30,11 @@ object RussianDialogTexts : DialogTexts {
     override val speedrunMessage = "Собери доску побольше на время. Часы запускаются с первым ходом и не останавливаются. Спидран не сохраняется. Текущая игра вернётся, когда ты выключишь режим."
     override val speedrunStart = "Начать спидран"
     override val speedrunSaveMessage = "Игру не удалось сохранить автоматически, а спидран заменит её."
+    override val speedrunStatsTitle = "Собрано!"
+    override val speedrunTime = "Время"
+    override val speedrunMoves = "Ходы"
+    override val speedrunShifts = "Сдвиги"
+    override val speedrunCursorSteps = "Шаги курсора"
 
     override val veryLargeTitle = "Очень большая"
     override val veryLargeWarning = "Решать сложнее, а плитки могут быть слишком мелкими для удобной игры."

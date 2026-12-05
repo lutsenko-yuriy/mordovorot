@@ -16,5 +16,5 @@ data class SolutionState(
 enum class GiveUpButton { DIMMED, GIVE_UP, MORDIES_SOLUTION, HIDDEN }
 
 /** The toolbar's `[ Restart ]` (GH-349): absent on the solution screen, dimmed while nothing has moved
- *  since the game's start, else live. */
+ *  since the game's start, else live. In a speedrun it is live once the clock has started, too (GH-380). */
 enum class RestartButton { HIDDEN, DIMMED, LIVE }

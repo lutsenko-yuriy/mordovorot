@@ -38,6 +38,13 @@ interface DialogTexts {
     val speedrunStart: String
     val speedrunSaveMessage: String
 
+    /** A solved speedrun's stats: the dialog's title and its rows' names. */
+    val speedrunStatsTitle: String
+    val speedrunTime: String
+    val speedrunMoves: String
+    val speedrunShifts: String
+    val speedrunCursorSteps: String
+
     val veryLargeTitle: String
     val veryLargeWarning: String
 

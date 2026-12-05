@@ -9,6 +9,8 @@ object RussianKeyTexts : KeyTexts {
     override val hintPrevNext = "назад/далее"
     override val hintNext = "далее"
     override val hintRestart = "заново"
+    override val hintNew = "новая"
+    override val hintLabels = "метки"
     override val hintScroll = "прокрутка"
 
     override fun letterOrArrow(letter: String, arrow: String) = "$letter или $arrow"

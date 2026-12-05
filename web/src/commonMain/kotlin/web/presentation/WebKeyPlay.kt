@@ -47,7 +47,10 @@ internal class WebKeyPlay(
     fun onTilePressed(row: Int, col: Int) {
         val onSolution = game.idle && viewModel.solution() != null
         if (!computer || !(game.playable || onSolution)) return
-        if (game.playable) selection = TileSelection(row, col)
+        if (game.playable) {
+            selection = TileSelection(row, col)
+            viewModel.tileSelected()
+        }
         outlined = false
         game.render(focus = Focus.Board)
     }
@@ -82,6 +85,7 @@ internal class WebKeyPlay(
 
     private fun onDigit(button: ToolbarButton, from: String?) {
         val opener = openerFor(from)
+        if (game.speedrun.on && !button.inSpeedrun) return
         // The tutorial's panel has no other buttons.
         if (game.tutorial.running && button != ToolbarButton.LABELS && button != ToolbarButton.CONTROLS) return
         when (button) {
@@ -112,6 +116,7 @@ internal class WebKeyPlay(
     private fun onBoardKey(key: BoardKey) = when (key) {
         is BoardKey.Select -> {
             selection = selection.move(key.direction, viewModel.squareSide())
+            viewModel.cursorStep()
             game.render()
         }
         is BoardKey.Shift -> {

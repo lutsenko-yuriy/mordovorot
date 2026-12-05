@@ -10,9 +10,9 @@ internal class WebAlphabetHint(
     private val modal: WebModal,
 ) {
 
-    /** The button's state: hidden on the solution screen and in the tutorial, dimmed when the board shows no letters (a number scheme, or Numbers standing in on a large board). */
+    /** The button's state: hidden on the solution screen, in the tutorial and in a speedrun (GH-380), dimmed when the board shows no letters (a number scheme, or Numbers standing in on a large board). */
     fun button(): AlphabetHintButton = when {
-        game.tutorial.running || viewModel.solution() != null -> AlphabetHintButton.HIDDEN
+        game.tutorial.running || viewModel.solution() != null || viewModel.speedrun() != null -> AlphabetHintButton.HIDDEN
         hint() == null -> AlphabetHintButton.DIMMED
         else -> AlphabetHintButton.LIVE
     }

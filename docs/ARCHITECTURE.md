@@ -289,7 +289,7 @@ web/                     # :web - the browser client (GH-110): `jvm()` + `js { b
 │   ├── presentation/WebControlsDialog.kt # The Controls dialog's flow over WebGame's modal and the session's mode (GH-171)
 │   ├── presentation/WebAlphabetHint.kt # GH-332: the alphabet hint's flow (`[ Hint 8 ]`, `WebDialog.AlphabetHint`), shaped like WebControlsDialog; its spoken letters
 │   ├── application/ShareTogglePreference.kt # GH-267, GH-272: a Share dialog toggle (`Include my tile labels` under `share_labels`, `Include my progress` under `share_progress`), on or off, read once per session
-│   ├── presentation/WebSpeedrunFlows.kt # GH-380: the toggle's flows: the explanation, `keepReturnPoint` and its save question, the size picker, switching off and the return, a launch in the mode, a share link leaving it
+│   ├── presentation/WebSpeedrunFlows.kt # GH-380: Speedrun mode's flows: the explanation, `keepReturnPoint` and its save question, the size picker, switching off and the return, a launch in the mode, a share link leaving it, and a solved run's stats (`WebDialog.SpeedrunStats`, opened by `WebShifts`)
 │   ├── application/SpeedrunPreference.kt # GH-380: the remembered mode (`speedrun` = `on`/`off`), the save to come back to (`speedrun_return`) and the save name it had (`speedrun_return_name`)
 │   ├── presentation/WebFrames.kt     # `WebFrames`: what `WebGame` shows now, as a WebState (GH-380, split out of WebGame)
 │   ├── presentation/WebRestartFlows.kt # GH-349: `[ Restart ]` and R: a won board restarts at once, else the `RestartSave` question (Cancel / Don't save / Save through `saveFlow("restart")`), then `viewModel.restartGame`
@@ -435,7 +435,7 @@ web/                     # :web - the browser client (GH-110): `jvm()` + `js { b
 ├── src/jsMain/kotlin/web/presentation/DomPlayKeys.kt # GH-171: keys outside dialogs -> WebGame.onKey, and PressedWith from
 │                                       # every keydown and pointerdown, in the capture phase
 ├── src/jsMain/kotlin/web/presentation/DomSolution.kt # The step list, Prev/Next/Restart and the Give Up row (GH-126), with its `[ Tutorial ]` button (GH-289); GH-332: `[ Hint ]` between them, `[ Tutorial 9 ]`
-├── src/jsMain/kotlin/web/presentation/DomSpeedrunDialogs.kt # GH-380: the speedrun explanation and save question
+├── src/jsMain/kotlin/web/presentation/DomSpeedrunDialogs.kt # GH-380: the speedrun explanation, save question and stats
 ├── src/jsMain/kotlin/web/presentation/DomAlphabetHint.kt # GH-332: the alphabet hint dialog's grid of letters (the board's in an outline, the rest greyed)
 ├── src/jsMain/kotlin/web/presentation/DomGuidance.kt # GH-288: the tutorial's bubble and buttons (they stand where the toolbar does, and are the
 │                                       # element Mordie's arriving line rises from) and the asked line's highlight, placed by DomBoard
@@ -664,7 +664,9 @@ The viewmodel part is in: a view reads `speedrun()` (a `SpeedrunState`, `null` o
 switches with `switchSpeedrun`, reports `cursorStep()` and `tileSelected()`, and comes back with
 `returnFromSpeedrun`; `SpeedrunTime` words the clock. Before switching on it asks
 `keepReturnPoint()` (a `ReturnPoint`) what will bring the normal game back.
-Switching is in on the web too, kept off by `Main.kt` until the toggle is drawn: `WebSpeedrunFlows`.
+Switching and the run are in on the web too, kept off by `Main.kt` until the toggle is drawn:
+`WebSpeedrunFlows`; `WebFrames` leaves out Mordie, the Give Up row and the tutorial, and
+`WebState.offers` says which toolbar buttons the mode keeps (`ToolbarButton.inSpeedrun`).
 
 ### view (presentation layer: `web.presentation`)
 UI only: `web.presentation.WebGame` drives the page, renders the board and

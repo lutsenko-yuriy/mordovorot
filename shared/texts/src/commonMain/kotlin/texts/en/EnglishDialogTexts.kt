@@ -30,6 +30,11 @@ object EnglishDialogTexts : DialogTexts {
     override val speedrunMessage = "Solve a bigger board against the clock. The clock starts with your first move and never pauses. A speedrun is not saved. Your current game comes back when you switch the mode off."
     override val speedrunStart = "Start speedrun"
     override val speedrunSaveMessage = "Your game couldn't be saved automatically, and the speedrun replaces it."
+    override val speedrunStatsTitle = "Solved!"
+    override val speedrunTime = "Time"
+    override val speedrunMoves = "Moves"
+    override val speedrunShifts = "Shifts"
+    override val speedrunCursorSteps = "Cursor steps"
 
     override val veryLargeTitle = "Very large"
     override val veryLargeWarning = "Harder to solve, and the tiles may be too small to use comfortably."

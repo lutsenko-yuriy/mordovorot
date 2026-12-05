@@ -71,6 +71,26 @@ class ViewModelSpeedrunTest {
     }
 
     @Test
+    fun `Restart is live once the clock has started, though the board has not moved, and zeroes it`() {
+        switchOn()
+        val start = viewModel.boardState()
+        assertEquals(RestartButton.DIMMED, viewModel.restartButton())
+
+        viewModel.cursorStep()
+        assertEquals(RestartButton.LIVE, viewModel.restartButton())
+        now += 4_000
+        viewModel.restartGame("shortcut", "not_asked")
+
+        assertContentEquals(start, viewModel.boardState())
+        assertEquals(RestartButton.DIMMED, viewModel.restartButton())
+        assertNull(viewModel.speedrun()!!.startedAt)
+        assertEquals(0, viewModel.speedrun()!!.cursorSteps)
+        assertEquals(4L, events("speedrun_abandoned").single()["duration_seconds"])
+        viewModel.tileSelected()
+        assertEquals(1, events("speedrun_started").last()["restart_count"])
+    }
+
+    @Test
     fun `the first shift starts the clock`() {
         switchOn()
         assertNull(viewModel.speedrun()!!.startedAt)

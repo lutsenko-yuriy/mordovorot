@@ -9,6 +9,8 @@ object EnglishKeyTexts : KeyTexts {
     override val hintPrevNext = "prev/next"
     override val hintNext = "next"
     override val hintRestart = "restart"
+    override val hintNew = "new"
+    override val hintLabels = "labels"
     override val hintScroll = "scroll"
 
     override fun letterOrArrow(letter: String, arrow: String) = "$letter or $arrow"

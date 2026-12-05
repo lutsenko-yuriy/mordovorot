@@ -64,8 +64,8 @@ internal class WebTutorial(
 
     fun shouldStart() = enabled && !preference.seen() && viewModel.listSaves().isEmpty()
 
-    /** `[ Tutorial ]` shows in the Give Up row, and 8 works: not while it runs, and not on Mordie's solution screen (GH-289). */
-    val offered get() = enabled && !running && viewModel.solution() == null
+    /** `[ Tutorial ]` shows in the Give Up row, and 9 works: not while it runs, not on Mordie's solution screen (GH-289) and not in a speedrun (GH-380). */
+    val offered get() = enabled && !running && viewModel.solution() == null && viewModel.speedrun() == null
 
     fun begin(source: String = FIRST_LAUNCH) {
         this.source = source
@@ -76,25 +76,28 @@ internal class WebTutorial(
         analytics.track("tutorial_started", mapOf("source" to source))
     }
 
-    /** `[ Tutorial ]` or 8, [openedFrom] `button` or `shortcut` (GH-289): with unsaved progress the autosave could not keep the replay asks first, and on Save goes on
+    /** `[ Tutorial ]` or 9, [openedFrom] `button` or `shortcut` (GH-289): with unsaved progress the autosave could not keep the replay asks first, and on Save goes on
      *  only once the game is saved. A Cancel or a failed save leaves the game as it was, focus back on [opener]. */
-    fun onReplay(openedFrom: String, opener: Focus = Focus.TutorialReplay) = game.runFlow(opener) {
-        if (game.autosave("tutorial_replay")) {
-            analytics.track("screen_replay_save_dialog", mapOf("opened_from" to openedFrom, "move_count" to viewModel.moveCount()))
-            when (modal.ask<ReplaySaveChoice>(WebDialog.ReplaySave) { it == ReplaySaveChoice.SAVE }) {
-                ReplaySaveChoice.CANCEL -> {
-                    game.cancelled("replay_save")
-                    return@runFlow
+    fun onReplay(openedFrom: String, opener: Focus = Focus.TutorialReplay) {
+        if (!offered) return
+        game.runFlow(opener) {
+            if (game.autosave("tutorial_replay")) {
+                analytics.track("screen_replay_save_dialog", mapOf("opened_from" to openedFrom, "move_count" to viewModel.moveCount()))
+                when (modal.ask<ReplaySaveChoice>(WebDialog.ReplaySave) { it == ReplaySaveChoice.SAVE }) {
+                    ReplaySaveChoice.CANCEL -> {
+                        game.cancelled("replay_save")
+                        return@runFlow
+                    }
+                    ReplaySaveChoice.SAVE -> {
+                        analytics.track("tutorial_replay_decision", mapOf("decision" to "save"))
+                        if (!game.saveFlow("tutorial_replay")) return@runFlow
+                    }
+                    ReplaySaveChoice.DONT_SAVE -> analytics.track("tutorial_replay_decision", mapOf("decision" to "dont_save"))
                 }
-                ReplaySaveChoice.SAVE -> {
-                    analytics.track("tutorial_replay_decision", mapOf("decision" to "save"))
-                    if (!game.saveFlow("tutorial_replay")) return@runFlow
-                }
-                ReplaySaveChoice.DONT_SAVE -> analytics.track("tutorial_replay_decision", mapOf("decision" to "dont_save"))
             }
+            begin(REPLAY)
+            game.closing = game.onBoard ?: Focus.PageStart
         }
-        begin(REPLAY)
-        game.closing = game.onBoard ?: Focus.PageStart
     }
 
     /** The save question's answer. */

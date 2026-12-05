@@ -41,7 +41,7 @@ internal class WebDialogFlows(
     /** The viewModel asked for a new game's size in this flow. */
     val newGameAsked get() = sizeAsked
 
-    /** [openedFrom] is `toolbar`, `speedrun_toggle` or a `ChooseBoardSize.origin`, as `screen_size_dialog.opened_from`; [speedrun] says the size is for one. */
+    /** [openedFrom] is `toolbar`, `speedrun_toggle`, `speedrun_stats` or a `ChooseBoardSize.origin`, as `screen_size_dialog.opened_from`; [speedrun] says the size is for one. */
     suspend fun chooseSize(openedFrom: String, speedrun: Boolean = viewModel.speedrun() != null): Int? {
         analytics.track("screen_size_dialog", mapOf("opened_from" to openedFrom, "speedrun" to speedrun))
         val size = modal.ask<Int?>(WebDialog.Size((BoardSize.MIN..BoardSize.MAX).toList(), viewModel.squareSide(), BoardSize.VERY_LARGE.toList()))

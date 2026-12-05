@@ -3,10 +3,11 @@ package web.presentation
 import infrastructure.analytics.contracts.AnalyticsService
 import application.viewmodel.GameViewModel
 import application.viewmodel.ReturnPoint
+import application.viewmodel.SpeedrunTime
 import web.application.SpeedrunPreference
 import web.presentation.a11y.Announcements
 
-/** [WebGame]'s switching of Speedrun mode (GH-380). On: the explanation, then the normal game is kept (asking about a save when it
+/** [WebGame]'s Speedrun mode (GH-380): switching it, and a solved run's stats. On: the explanation, then the normal game is kept (asking about a save when it
  *  can't be autosaved), then the size picker; a Cancel anywhere leaves the mode off. Off: no question, the kept game comes back, or a
  *  fresh one of the same size. [enabled] is the `speedrun` kill switch. */
 internal class WebSpeedrunFlows(
@@ -38,6 +39,12 @@ internal class WebSpeedrunFlows(
 
     /** The save question's answer. */
     fun onSaveAnswered(choice: ReplaySaveChoice) = modal.answer<WebDialog.SpeedrunSave, ReplaySaveChoice>(choice)
+
+    /** A shift solved the run: its stats, and New's size picker. */
+    fun onSolved() = game.runFlow(Focus.RestartButton) { showStats() }
+
+    /** The stats' answer: `true` is New, `false` Close. */
+    fun onStatsAnswered(again: Boolean) = modal.answer<WebDialog.SpeedrunStats, Boolean>(again)
 
     /** A launch in the mode: the size picker, and no restore offer. */
     suspend fun startup() {
@@ -72,6 +79,17 @@ internal class WebSpeedrunFlows(
         preference.rememberOn(true)
         viewModel.switchSpeedrun(true, "toggle")
         newGame(size, "speedrun_toggle")
+        game.closing = game.onBoard ?: Focus.PageStart
+    }
+
+    private suspend fun showStats() {
+        val run = viewModel.speedrun() ?: return
+        analytics.track("screen_speedrun_stats_dialog", mapOf("board_size" to viewModel.squareSide()))
+        val stats = WebDialog.SpeedrunStats(SpeedrunTime.format(run.solvedMs ?: 0), run.moves, run.shifts, run.cursorSteps)
+        if (!modal.ask<Boolean>(stats, leadsOn = { it })) return game.cancelled("speedrun_stats")
+        // Cancel in the picker leaves the solved board, as Close does.
+        val size = game.dialogs.chooseSize("speedrun_stats") ?: return
+        newGame(size, "toolbar")
         game.closing = game.onBoard ?: Focus.PageStart
     }
 

@@ -9,6 +9,8 @@ object GermanKeyTexts : KeyTexts {
     override val hintPrevNext = "zurück/weiter"
     override val hintNext = "weiter"
     override val hintRestart = "Neustart"
+    override val hintNew = "neu"
+    override val hintLabels = "Beschriftung"
     override val hintScroll = "scrollen"
 
     override fun letterOrArrow(letter: String, arrow: String) = "$letter oder $arrow"

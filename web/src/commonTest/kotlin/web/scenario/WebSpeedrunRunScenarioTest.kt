@@ -1,111 +1,236 @@
 package web.scenario
 
 import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertIs
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+import kotlinx.coroutines.test.TestScope
+import application.viewmodel.RestartButton
+import web.presentation.Arrow
+import web.presentation.Focus
+import web.presentation.WebDialog
+import web.presentation.drag.Axis
 
 /** GH-380: Speedrun mode, a run, its clock and its stats. */
 class WebSpeedrunRunScenarioTest {
 
+    private fun TestScope.running(touch: Boolean = false) = WebHarness(backgroundScope, touch = touch).startOn().also { it.switchSpeedrunOn() }
+
+    private fun TestScope.nearlySolved(touch: Boolean = false) = WebHarness(backgroundScope, touch = touch).startOn().also { it.speedrunOneShiftFromSolved() }
+
+    /** A select key, 65 s, then the solving shift key. */
+    private fun TestScope.solvedByKeys() = nearlySolved().also {
+        it.press("d", from = Focus.Board)
+        wait(65)
+        it.press("ArrowLeft", from = Focus.Board)
+    }
+
+    private fun WebHarness.stats() = assertIs<WebDialog.SpeedrunStats>(state.dialog)
+
     @Test
     fun theClockWaitsForTheFirstShift() = webTest {
-        // TODO: 1. wait 10 s
-        // TODO: 2. the timer shows 00:00
-        // TODO: 3. shift
-        // TODO: 4. wait 5 s
-        // TODO: 5. the timer shows 00:05 with 1 move
+        val page = running()
+        wait(10)
+        assertEquals("00:00", timer(page))
+
+        page.game.onArrow(Arrow.RIGHT, 1)
+        wait(5)
+
+        assertEquals("00:05", timer(page))
+        assertEquals(1, page.state.speedrun!!.moves)
     }
 
     @Test
     fun aSelectionKeyStartsTheClockAndCountsAsACursorStep() = webTest {
-        // TODO: 1. press a select key
-        // TODO: 2. wait
-        // TODO: 3. the clock has run
-        // TODO: 4. solve
-        // TODO: 5. 1 cursor step
+        val page = nearlySolved()
+
+        page.press("d", from = Focus.Board)
+        wait(3)
+
+        assertEquals("00:03", timer(page))
+        assertEquals(1, page.state.speedrun!!.cursorSteps)
+        assertEquals(0, page.state.speedrun!!.shifts)
+        page.press("ArrowLeft", from = Focus.Board)
+        assertEquals(1, page.stats().cursorSteps)
     }
 
     @Test
     fun aTilePressStartsTheClockWithoutACursorStep() = webTest {
-        // TODO: 1. click a tile
-        // TODO: 2. wait
-        // TODO: 3. the clock has run
-        // TODO: 4. solve
-        // TODO: 5. 0 cursor steps
+        val page = nearlySolved()
+
+        page.game.onTilePressed(2, 1)
+        wait(3)
+
+        assertEquals("00:03", timer(page))
+        page.solveByArrow()
+        assertEquals(0, page.stats().cursorSteps)
+        assertEquals("00:03", page.stats().time)
     }
 
     @Test
     fun theClockNeverPauses() = webTest {
-        // TODO: 1. start a run
-        // TODO: 2. open Labels
-        // TODO: 3. wait
-        // TODO: 4. close it
-        // TODO: 5. hide the tab
-        // TODO: 6. wait
-        // TODO: 7. both waits are counted
+        val page = running()
+        page.game.onArrow(Arrow.RIGHT, 1)
+
+        page.press("4")
+        wait(20)
+        page.game.onEscape()
+        page.game.onPageLeft()
+        wait(40)
+        page.game.onArrow(Arrow.RIGHT, 2)
+
+        assertEquals("01:00", timer(page))
     }
 
     @Test
     fun restartGivesTheSameStartWithoutAsking() = webTest {
-        // TODO: 1. shift
-        // TODO: 2. press R
-        // TODO: 3. no question
-        // TODO: 4. the starting board with 0 moves and 00:00
-        // TODO: 5. wait
-        // TODO: 6. still 00:00
+        val page = running()
+        val start = page.state.tiles
+        page.game.onArrow(Arrow.RIGHT, 1)
+        wait(5)
+
+        page.press("r")
+
+        assertNull(page.state.dialog)
+        assertEquals(start, page.state.tiles)
+        assertEquals(0, page.state.moves)
+        assertEquals(Focus.Board, page.state.focus)
+        assertEquals(RestartButton.DIMMED, page.state.restart)
+        wait(5)
+        assertEquals("00:00", timer(page))
+    }
+
+    @Test
+    fun restartZeroesAClockThatOnlyASelectionStarted() = webTest {
+        val page = running()
+        page.press("d", from = Focus.Board)
+        assertEquals(RestartButton.LIVE, page.state.restart)
+        wait(5)
+
+        page.press("r")
+
+        assertNull(page.state.dialog)
+        assertEquals(RestartButton.DIMMED, page.state.restart)
+        wait(5)
+        assertEquals("00:00", timer(page))
     }
 
     @Test
     fun newAsksOnlyForTheSize() = webTest {
-        // TODO: 1. start a run
-        // TODO: 2. New
-        // TODO: 3. the size picker, no question
-        // TODO: 4. Cancel
-        // TODO: 5. the clock is still running
-        // TODO: 6. New
-        // TODO: 7. pick a size
-        // TODO: 8. a fresh run
+        val page = running()
+        page.game.onArrow(Arrow.RIGHT, 1)
+
+        page.game.onNew()
+        assertIs<WebDialog.Size>(page.state.dialog)
+        page.game.onSizeChosen(null)
+        wait(5)
+        assertEquals("00:05", timer(page))
+
+        page.game.onNew()
+        page.game.onSizeChosen(6)
+
+        assertNull(page.state.dialog)
+        assertEquals(6, page.state.side)
+        wait(5)
+        assertEquals("00:00", timer(page))
+        assertEquals(0, page.state.speedrun!!.shifts)
+        assertNull(page.state.mordie)
     }
 
     @Test
     fun solvingStopsTheClockAndShowsTheStats() = webTest {
-        // TODO: 1. solve
-        // TODO: 2. the stats show Time, Moves, Shifts and Cursor steps
-        // TODO: 3. wait
-        // TODO: 4. the time is unchanged
-        // TODO: 5. a further shift does nothing
+        val page = solvedByKeys()
+
+        val stats = page.stats()
+        assertEquals("01:05", stats.time)
+        assertEquals(1, stats.moves)
+        assertEquals(1, stats.shifts)
+        assertEquals(1, stats.cursorSteps)
+        assertEquals(listOf("Time" to "01:05", "Moves" to "1", "Shifts" to "1", "Cursor steps" to "1"), stats.rows)
+        assertTrue(page.state.solved)
+        assertNull(page.state.mordie)
+        wait(30)
+        assertEquals("01:05", timer(page))
+        val tiles = page.state.tiles
+        page.game.onArrow(Arrow.RIGHT, 1)
+        assertEquals(tiles, page.state.tiles)
+    }
+
+    @Test
+    fun aDragThatSolvesShowsTheStatsWithEachStepAShift() = webTest {
+        val page = nearlySolved()
+
+        page.dragLine(Axis.ROW, 0, 3)
+
+        assertEquals(3, page.stats().shifts)
+        assertEquals(1, page.stats().moves)
     }
 
     @Test
     fun aTouchScreenShowsNoCursorSteps() = webTest {
-        // TODO: 1. a touch screen
-        // TODO: 2. solve
-        // TODO: 3. the stats have no Cursor steps row
+        val page = nearlySolved(touch = true)
+
+        page.solveByArrow()
+
+        assertNull(page.stats().cursorSteps)
+        assertEquals(listOf("Time", "Moves", "Shifts"), page.stats().rows.map { it.first })
     }
 
     @Test
     fun closingTheStatsLeavesTheBoardForRestart() = webTest {
-        // TODO: 1. solve
-        // TODO: 2. Close
-        // TODO: 3. the solved board stays
-        // TODO: 4. Restart
-        // TODO: 5. the starting board with 00:00
+        val page = nearlySolved()
+        page.solveByArrow()
+        val solvedTiles = page.state.tiles
+
+        page.game.speedrun.onStatsAnswered(false)
+
+        assertNull(page.state.dialog)
+        assertEquals(solvedTiles, page.state.tiles)
+        assertEquals(Focus.RestartButton, page.state.focus)
+        assertEquals(RestartButton.LIVE, page.state.restart)
+        page.game.restart.onRestart("button")
+        assertNull(page.state.dialog)
+        assertFalse(page.state.solved)
+        assertEquals("00:00", timer(page))
     }
 
     @Test
     fun newFromTheStatsOpensTheSizePicker() = webTest {
-        // TODO: 1. solve
-        // TODO: 2. New
-        // TODO: 3. the size picker opens
-        // TODO: 4. pick a size
-        // TODO: 5. a fresh run
+        val page = nearlySolved()
+        page.solveByArrow()
+
+        page.game.speedrun.onStatsAnswered(true)
+        assertIs<WebDialog.Size>(page.state.dialog)
+        page.game.onSizeChosen(null)
+        assertTrue(page.state.solved)
+        assertEquals(Focus.RestartButton, page.state.focus)
+
+        page.game.restart.onRestart("button")
+        page.board.restoreState(ONE_SHIFT_FROM_SOLVED, 0)
+        page.solveByArrow()
+        page.game.speedrun.onStatsAnswered(true)
+        page.game.onSizeChosen(5)
+
+        assertNull(page.state.dialog)
+        assertEquals(5, page.state.side)
+        assertEquals(Focus.Board, page.state.focus)
+        assertFalse(page.state.solved)
+        assertEquals("00:00", timer(page))
     }
 
     @Test
     fun anUnfinishedRunIsDroppedSilently() = webTest {
-        // TODO: 1. start a run
-        // TODO: 2. leave the page
-        // TODO: 3. no prompt
-        // TODO: 4. nothing is saved
-        // TODO: 5. reload
-        // TODO: 6. the size picker opens
+        val page = running()
+        page.game.onArrow(Arrow.RIGHT, 1)
+        val stored = page.store.entries.toMap()
+
+        assertFalse(page.game.onPageLeft())
+        assertFalse(page.game.hasUnsavedProgress())
+
+        assertEquals(stored, page.store.entries.toMap())
+        val reloaded = WebHarness(backgroundScope, store = page.store).start()
+        assertIs<WebDialog.Size>(reloaded.state.dialog)
     }
 }

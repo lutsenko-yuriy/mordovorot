@@ -2,6 +2,9 @@ package web.scenario
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import web.presentation.Arrow
+import web.presentation.Focus
 import web.presentation.ReplaySaveChoice
 
 /** GH-380: Speedrun mode, the events of docs/ANALYTICS_EVENTS.md. */
@@ -9,16 +12,58 @@ class WebSpeedrunAnalyticsScenarioTest {
 
     @Test
     fun aRunSendsItsEvents() = webTest {
-        // TODO: 1. flip the toggle on
-        // TODO: 2. screen_speedrun_dialog is sent
-        // TODO: 3. pick a size
-        // TODO: 4. speedrun_mode_changed is sent
-        // TODO: 5. shift
-        // TODO: 6. speedrun_started is sent
-        // TODO: 7. Restart
-        // TODO: 8. speedrun_abandoned is sent
-        // TODO: 9. solve
-        // TODO: 10. board_solved is sent with the speedrun properties
+        val page = WebHarness(backgroundScope).startOn()
+
+        page.game.speedrun.onToggle()
+        assertEquals(listOf(mapOf<String, Any>("board_size" to 4, "move_count" to 0)), page.ownProps("screen_speedrun_dialog"))
+        page.game.speedrun.onStartAnswered(true)
+        page.game.onSizeChosen(4)
+        assertEquals(listOf(mapOf<String, Any>("enabled" to true, "trigger" to "toggle")), page.ownProps("speedrun_mode_changed"))
+        assertEquals(emptyList(), page.ownProps("speedrun_started"))
+
+        page.game.onArrow(Arrow.RIGHT, 1)
+        assertEquals(listOf(mapOf<String, Any>("board_size" to 4, "restart_count" to 0)), page.ownProps("speedrun_started"))
+
+        wait(7)
+        page.press("r")
+        assertEquals(
+            listOf(mapOf<String, Any>("trigger" to "restart", "board_size" to 4, "duration_seconds" to 7L, "move_count" to 1, "shift_count" to 1)),
+            page.ownProps("speedrun_abandoned"),
+        )
+        assertEquals(emptyList(), page.ownProps("game_restarted"))
+        assertEquals(emptyList(), page.ownProps("screen_restart_save_dialog"))
+
+        page.board.restoreState(ONE_SHIFT_FROM_SOLVED, 0)
+        page.press("d", from = Focus.Board)
+        wait(3)
+        page.press("ArrowLeft", from = Focus.Board)
+        val solved = page.props("board_solved").single()
+        assertEquals(true, solved["speedrun"])
+        assertEquals(3L, solved["duration_seconds"])
+        assertEquals(1, solved["shift_count"])
+        assertEquals(1, solved["cursor_steps"])
+        assertFalse(solved.keys.any { it.startsWith("mordie") })
+        assertEquals(listOf(mapOf<String, Any>("board_size" to 4)), page.ownProps("screen_speedrun_stats_dialog"))
+        assertEquals(emptyList(), page.ownProps("screen_congratulations"))
+
+        page.game.speedrun.onStatsAnswered(false)
+        assertEquals("speedrun_stats", page.props("dialog_cancelled").last()["dialog"])
+        assertEquals("button", page.props("dialog_cancelled").last()["via"])
+
+        page.press("r")
+        page.board.restoreState(ONE_SHIFT_FROM_SOLVED, 0)
+        page.solveByArrow()
+        page.game.onEscape()
+        assertEquals("escape", page.props("dialog_cancelled").last()["via"])
+        assertEquals("speedrun_stats", page.props("dialog_cancelled").last()["dialog"])
+
+        page.press("r")
+        page.board.restoreState(ONE_SHIFT_FROM_SOLVED, 0)
+        page.solveByArrow()
+        page.game.speedrun.onStatsAnswered(true)
+        assertEquals(mapOf<String, Any>("opened_from" to "speedrun_stats", "speedrun" to true), page.ownProps("screen_size_dialog").last())
+        page.game.onSizeChosen(5)
+        assertEquals(mapOf<String, Any>("size" to 5, "trigger" to "toolbar", "speedrun" to true), page.ownProps("new_game_size_selected").last())
     }
 
     @Test

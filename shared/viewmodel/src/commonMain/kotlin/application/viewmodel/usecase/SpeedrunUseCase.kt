@@ -20,6 +20,9 @@ internal class SpeedrunUseCase(
 
     val on: Boolean get() = speedrun.on
 
+    /** Whether a run's clock is going: started and not yet solved. */
+    val running: Boolean get() = on && speedrun.run.running
+
     /** Whether the run is over, so the board takes no more shifts. */
     val solved: Boolean get() = on && speedrun.run.solved
 

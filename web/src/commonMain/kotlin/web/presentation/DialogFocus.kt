@@ -115,6 +115,7 @@ fun defaultFocus(dialog: WebDialog): Focus = when (dialog) {
     WebDialog.ReplaySave, WebDialog.RestartSave -> Focus.DialogCancel
     WebDialog.Speedrun -> Focus.DialogOk
     WebDialog.SpeedrunSave -> Focus.ReplaySaveSave
+    is WebDialog.SpeedrunStats -> Focus.DialogOk
     is WebDialog.AlphabetHint -> Focus.DialogOk
     is WebDialog.Install -> Focus.DialogCancel
 }
@@ -148,6 +149,7 @@ val WebDialog.title: String get() = with(texts().dialogs) {
         WebDialog.Update -> updateTitle
         WebDialog.ReplaySave, WebDialog.RestartSave, WebDialog.SpeedrunSave -> replaySaveTitle
         WebDialog.Speedrun -> speedrunTitle
+        is WebDialog.SpeedrunStats -> speedrunStatsTitle
         is WebDialog.AlphabetHint -> alphabetTitle
         is WebDialog.Install -> installTitle
     }
