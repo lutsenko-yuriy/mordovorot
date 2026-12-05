@@ -8,6 +8,9 @@ interface KeyTexts {
     val hintPrevNext: String
     val hintNext: String
     val hintRestart: String
+    /** New and Labels under a speedrun's board (GH-380). */
+    val hintNew: String
+    val hintLabels: String
     val hintScroll: String
 
     /** `H or ←`. */

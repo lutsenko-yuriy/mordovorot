@@ -30,6 +30,11 @@ object GermanDialogTexts : DialogTexts {
     override val speedrunMessage = "Löse ein größeres Brett gegen die Uhr. Die Uhr startet mit deinem ersten Zug und pausiert nie. Ein Speedrun wird nicht gespeichert. Dein aktuelles Spiel kommt zurück, wenn du den Modus ausschaltest."
     override val speedrunStart = "Speedrun starten"
     override val speedrunSaveMessage = "Dein Spiel ließ sich nicht automatisch speichern, und der Speedrun ersetzt es."
+    override val speedrunStatsTitle = "Gelöst!"
+    override val speedrunTime = "Zeit"
+    override val speedrunMoves = "Züge"
+    override val speedrunShifts = "Verschiebungen"
+    override val speedrunCursorSteps = "Cursorschritte"
 
     override val veryLargeTitle = "Sehr groß"
     override val veryLargeWarning = "Es ist schwerer zu lösen, und die Kacheln können zu klein zum bequemen Spielen sein."
