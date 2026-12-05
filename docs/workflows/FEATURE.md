@@ -62,6 +62,11 @@ behaviour beyond a literal value, it is not trivial — use the full workflow in
       Invoke the draft-scenarios skill for GH-XX: <issue title>
       ```
       Reads the ticket (and any `plan` comment), drafts scenario/integration-test stubs with `// TODO:`-style comments. `implement` fills in driver code per WU and makes them green. Pure infrastructure or CI-only changes with no user-facing flows may skip this gate.
+   7. **Motion prototype.** For a new animation or transition: first build a rough, uncommitted
+      version of the movement alone, serve it with a slowed copy, and have the user try it on their
+      computer and phone. Tests, edge cases and docs follow once the movement is agreed. Size it as
+      uncertain until then (GH-380: WU5 was estimated at 40–80 lines, then 180–280, and ended near
+      500, with its look settled over several rounds after it was built).
 
    **A note on CI/infrastructure tickets:** for tickets that bring up a new CI/infrastructure target (a new test job, a new emulator/environment, first real-target timing), expect the scope to balloon once real failures start surfacing — this class of issue can only be caught by running against the real target, not in planning. If it does balloon, split the ticket: merge the CI wiring/job setup on its own once it's mechanically correct, and track scenario/flakiness stabilization as a separate follow-up ticket rather than blocking the original PR/MR on every fix.
 
@@ -115,6 +120,10 @@ behaviour beyond a literal value, it is not trivial — use the full workflow in
    - The review loop (step 10) starts automatically once the PR/MR is open, unless the user says otherwise beforehand.
 10. **Review loop** — starts automatically once the PR/MR is open (see step 9), unless the user asked to hold; repeat until the user explicitly approves:
     0. **Before starting:** smoke-test the change on your own initiative — confirm it builds/boots, then exercise the specific flow the PR/MR touches. Report the result, then proceed into the loop. For the web client, follow the browser rule in `docs/CONSTRAINTS.md`: a headless browser with a throwaway profile, never the user's own (GH-110). Start with a cold load on the empty profile (no saves in `localStorage`) and confirm the page renders, before seeding any state for the flow under test (GH-126).
+       Then exercise the flow with the state a player usually has (moves made, a save, a game to
+       return to), not only a fresh one, and have scenario tests assert on the first frame after an
+       action rather than filtering for the frame they expect (GH-380: switching Speedrun off never
+       animated with a kept game; the captures had none, and the test skipped the frame without it).
        When the PR/MR changes how a client looks or responds (a new dialog, button, animation), also start that client for the user right after opening the PR/MR: run its dev server or give the command to launch it (see `AGENTS.md` Common Commands), and invite them to try the flow. A headless screenshot can't show clicks or animation, and GH-139's dialog blink and its instant label preview only surfaced when the user tried it.
        When the PR/MR changes how the web client is built or packaged (a new script, worker or other
        shipped file, a Gradle task that copies one), smoke-test `:web:serve -t` as well as the
