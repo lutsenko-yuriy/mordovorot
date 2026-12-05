@@ -24,6 +24,8 @@ interface PageTexts {
     val tutorialControls: String
     val tutorialLabels: String
     val tutorialSkip: String
+    /** The `Speedrun` switch in the page's top left corner (GH-380). */
+    val speedrunToggle: String
     val replayPrev: String
     val replayNext: String
     val replayRestart: String

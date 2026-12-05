@@ -20,6 +20,7 @@ object GermanPageTexts : PageTexts {
     override val tutorialControls = "Steuerung"
     override val tutorialLabels = "Beschriftung"
     override val tutorialSkip = "Überspringen"
+    override val speedrunToggle = "Speedrun"
     override val replayPrev = "◀ Zurück"
     override val replayNext = "Weiter ▶"
     override val replayRestart = "↻ Neustart"

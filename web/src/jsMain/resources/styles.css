@@ -65,7 +65,7 @@ body {
     --band: 2;
     /* The board at its smallest, 16px tiles, which larger text can leave it (GH-168). */
     --board-min: calc(16px * (var(--side) * 1.1 + var(--band)));
-    --tile: clamp(28px, min(calc((100vw - 40px) / (var(--side) * 1.1 + var(--band))), calc((var(--vh) - var(--rest) - var(--hints) - var(--footer)) / (var(--side) * 1.1 + var(--band)))), 84px);
+    --tile: clamp(28px, min(calc((100vw - 40px) / (var(--side) * 1.1 + var(--band))), calc((var(--vh) - var(--rest) - var(--hints) - var(--footer)) / (var(--side) * 1.1 + var(--band)))), var(--tile-max, 84px));
     --gap: calc(var(--tile) * 0.1);
     --pitch: calc(var(--tile) + var(--gap));
     --arrow: calc(var(--tile) * 0.7);
@@ -111,13 +111,13 @@ body {
         --panel: min(var(--panel-max), var(--room) - var(--column-gap));
         --pad-y: 20px;
         --beside: calc(var(--panel) + var(--column-gap) + 2 * var(--pad-x));
-        --tile: clamp(16px, min(100vw - var(--beside), var(--vh) - var(--footer) - var(--hints) - 2 * var(--pad-y)) / (var(--side) * 1.1 + var(--band)), 84px);
+        --tile: clamp(16px, min(100vw - var(--beside), var(--vh) - var(--footer) - var(--hints) - var(--pad-y) - var(--pad-top, var(--pad-y))) / (var(--side) * 1.1 + var(--band)), var(--tile-max, 84px));
         grid-template-areas: "board panel";
         grid-template-columns: auto var(--panel);
         justify-content: center;
         column-gap: var(--column-gap);
         min-height: 0;
-        padding: var(--pad-y) var(--pad-x);
+        padding: var(--pad-top, var(--pad-y)) var(--pad-x) var(--pad-y);
     }
 
     .panel {

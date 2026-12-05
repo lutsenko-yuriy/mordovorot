@@ -104,7 +104,7 @@ class PhoneFitStylesTest {
     fun `wide, the tiles take the room beside the panel and above the footer`() {
         val app = rule(wide, ".app")
 
-        assertTrue("--tile: clamp(16px, min(100vw - var(--beside), var(--vh) - var(--footer) - var(--hints) - 2 * var(--pad-y))" in app, app)
+        assertTrue("--tile: clamp(16px, min(100vw - var(--beside), var(--vh) - var(--footer) - var(--hints) - var(--pad-y) - var(--pad-top, var(--pad-y)))" in app, app)
     }
 
     @Test
@@ -162,5 +162,15 @@ class PhoneFitStylesTest {
         assertTrue("padding: 0.55em 0.65em;" in rule(block("@media $phones", buttons), ".give-up button"), buttons)
         val narrowest = rule(block("@media $tight", buttons), ".give-up button")
         assertTrue("padding: 0.55em 0.35em;" in narrowest && "font-size: 0.95em;" in narrowest, narrowest)
+    }
+
+    /** GH-380: the row kept above the game for the Speedrun switch comes off the board's room when wide. */
+    @Test
+    fun `the Speedrun switch's row is kept as the app's top padding`() {
+        val speedrun = File("src/jsMain/resources/speedrun.css").readText()
+
+        assertTrue("padding: var(--pad-top, var(--pad-y)) var(--pad-x) var(--pad-y);" in rule(wide, ".app"), rule(wide, ".app"))
+        val row = rule(speedrun, "body.speedrun-offered .app")
+        assertTrue("padding-top: var(--pad-top);" in row, row)
     }
 }

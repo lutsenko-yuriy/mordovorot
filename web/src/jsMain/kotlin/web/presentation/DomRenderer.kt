@@ -16,7 +16,13 @@ import web.presentation.drag.LineOffset
 
 /** Draws each [WebState] into [root] and turns its clicks into [game] intents, the board's and drags to [DomBoard] (GH-110).
  *  Plain DOM, rebuilt every frame, but for a computer's board where [WebState.keepsBoardFrom] says so (GH-171), with the look in the sheets `index.html` links. */
-class DomRenderer(private val root: HTMLElement, private val announcer: DomAnnouncer?, pickerHost: HTMLElement? = null) : WebRenderer {
+class DomRenderer(
+    private val root: HTMLElement,
+    private val announcer: DomAnnouncer?,
+    pickerHost: HTMLElement? = null,
+    speedrunHost: HTMLElement? = null,
+    clock: () -> Long = { 0 },
+) : WebRenderer {
 
     /** Set once the game is built; only the page's events read it, and none can come before then. */
     lateinit var game: WebGame
@@ -33,6 +39,11 @@ class DomRenderer(private val root: HTMLElement, private val announcer: DomAnnou
 
     /** The language picker (GH-275), kept across frames like the footer. */
     private val picker = pickerHost?.let { DomLanguagePicker(it) { language, control, byPointer -> game.language.onLanguage(language, control, byPointer) } }
+
+    /** The Speedrun switch (GH-380), kept across frames as the picker is. */
+    private val speedrunToggle = speedrunHost?.let { DomSpeedrunToggle(it) { byPointer -> game.speedrun.onToggle(byPointer) } }
+
+    private val timer = DomSpeedrunTimer(clock)
 
     /** The line easing into place, redrawn every animation frame until it gets there. */
     private var slide: Slide? = null
@@ -81,6 +92,8 @@ class DomRenderer(private val root: HTMLElement, private val announcer: DomAnnou
             document.title = texts().page.title
             picker?.show(state.language, texts().page.language)
         }
+        // After a change of language, so its word is the new one.
+        speedrunToggle?.show(state.speedrunToggle, texts().page.speedrunToggle)
         if (feed.moving(now)) schedule()
         if (before != null && state.keepsBoardFrom(before)) {
             redrawAroundBoard(state, now)
@@ -103,6 +116,7 @@ class DomRenderer(private val root: HTMLElement, private val announcer: DomAnnou
         root.classList.toggle("dragging", state.drag != null)
         root.classList.toggle("solution", state.solution != null)
         root.classList.toggle("computer", state.computer)
+        root.classList.toggle("speedrun", state.speedrun != null)
         root.append(
             // The box the tall layout sizes the tiles from (GH-147).
             element("div", "stage").apply {
@@ -140,7 +154,9 @@ class DomRenderer(private val root: HTMLElement, private val announcer: DomAnnou
     private fun panel(state: WebState) = element("div", "panel").apply {
         val dialogOpen = state.dialog != null
         append(
-            text("moves", if (state.movesShown) texts().page.movesCounter(state.moves) else "").also { moves = it },
+            text("moves", if (state.movesShown) texts().page.movesCounter(state.moves) else "").apply {
+                timer.draw(state.speedrun)?.let { append(" ", it) }
+            }.also { moves = it },
             element("div", "mordie").apply { append(element("div", "line")) }.also { mordie = it },
             *listOfNotNull(state.solution?.let { replayButtons(it, { game }, dialogOpen) }, giveUpRow(state, { game }, dialogOpen)).toTypedArray(),
             state.guidance?.let { guidancePanel(it, state) { game }.also { panel -> toolbar = panel } } ?: toolbarRow(state) { game }.also { toolbar = it },

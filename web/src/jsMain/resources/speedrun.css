@@ -1,0 +1,135 @@
+/* GH-380: Speedrun mode: the switch in the page's top left corner, outside .app like the language picker, the time beside Moves, the bigger
+   board and the stats. */
+
+.speedrun-corner {
+    position: absolute;
+    top: 6px;
+    left: 8px;
+    z-index: 1;
+    font-size: 0.8rem;
+    line-height: 1;
+}
+
+.speedrun-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.7em 0.8em;
+    font-size: inherit;
+    background: var(--frame);
+    color: var(--ink);
+}
+
+.speedrun-toggle:hover:not(:disabled) {
+    background: var(--frame);
+}
+
+.speedrun-toggle:focus-visible {
+    outline: 3px solid var(--warning);
+    outline-offset: 2px;
+}
+
+.speedrun-toggle .switch {
+    position: relative;
+    flex: none;
+    width: 2.1em;
+    height: 1.15em;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 2px var(--muted);
+}
+
+.speedrun-toggle .knob {
+    position: absolute;
+    top: 0.2em;
+    left: 0.2em;
+    width: 0.75em;
+    height: 0.75em;
+    border-radius: 50%;
+    background: var(--muted);
+    transition: transform 0.15s;
+}
+
+.speedrun-toggle[aria-checked="true"] .switch {
+    background: var(--button);
+    box-shadow: none;
+}
+
+.speedrun-toggle[aria-checked="true"] .knob {
+    background: var(--button-ink);
+    transform: translateX(0.95em);
+}
+
+.speedrun-toggle .stopwatch {
+    display: none;
+    width: 1.15em;
+    height: 1.15em;
+}
+
+.speedrun-toggle .stopwatch svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Too narrow for the text size (320px at 200%) to hold the word beside `EN ▾`: em here is the browser's own text size. */
+@media (max-width: 11.5em) {
+    .speedrun-toggle .name {
+        display: none;
+    }
+
+    .speedrun-toggle .stopwatch {
+        display: block;
+    }
+}
+
+/* Where the switch would cover Moves or the board, a row above the game is kept for it. Large windows have the room anyway. */
+@media (orientation: portrait) and (max-width: 40em), (orientation: portrait) and (max-height: 60em),
+    (orientation: landscape) and (max-width: 70em), (orientation: landscape) and (max-height: 45em) {
+    body.speedrun-offered .app {
+        --pad-top: calc(2.05rem + 10px);
+        padding-top: var(--pad-top);
+    }
+}
+
+/* A speedrun: no Mordie, a slimmer panel and larger tiles in the room that frees. */
+.app.speedrun {
+    --tile-max: 120px;
+}
+
+.app.speedrun .mordie {
+    display: none;
+}
+
+@media (orientation: landscape) {
+    .app.speedrun,
+    .app.speedrun.computer {
+        --panel-max: 22rem;
+    }
+}
+
+.moves .timer {
+    display: inline-block;
+    margin-left: 0.6em;
+    font-variant-numeric: tabular-nums;
+}
+
+.dialog .stats {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.dialog .stat {
+    display: flex;
+    justify-content: space-between;
+    gap: 1em;
+}
+
+.dialog .stat-name {
+    color: var(--muted);
+}
+
+.dialog .stat-value {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
