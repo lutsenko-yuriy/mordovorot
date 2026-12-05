@@ -178,6 +178,7 @@ internal fun dialogElement(dialog: WebDialog, game: WebGame, motion: LabelMotion
             )
             WebDialog.Speedrun -> speedrunExplanation(game)
             WebDialog.SpeedrunSave -> speedrunSaveQuestion(game)
+            is WebDialog.SpeedrunStats -> speedrunStats(dialog, game)
             WebDialog.GiveUp -> append(
                 actions(
                     button(texts().dialogs.no, "secondary") { game.solution.onGiveUpAnswered(false) }.focusKey(Focus.No),

@@ -35,11 +35,15 @@ internal class WebShifts(private val game: WebGame, private val viewModel: GameV
         action()
         val moves = viewModel.moveCount()
         // Unsolved before this shift (the callers check), so this is the transition.
-        game.saying = if (viewModel.isSolved()) {
-            analytics.track("screen_congratulations")
+        val solved = viewModel.isSolved()
+        val speedrun = game.speedrun.on
+        game.saying = if (solved) {
+            // A speedrun's stats take Congratulations' place (GH-380).
+            if (!speedrun) analytics.track("screen_congratulations")
             game.updates.check(CheckTrigger.GAME_END)
             Announcements.solved(moves)
         } else game.keys.withTileNow(words(moves.takeIf { it != before }))
-        game.render(slide, focus.takeUnless { viewModel.isSolved() })
+        game.render(slide, focus.takeUnless { solved })
+        if (solved && speedrun) game.speedrun.onSolved()
     }
 }

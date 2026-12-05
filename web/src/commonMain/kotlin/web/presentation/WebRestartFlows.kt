@@ -4,8 +4,8 @@ import infrastructure.analytics.contracts.AnalyticsService
 import application.viewmodel.GameViewModel
 import application.viewmodel.RestartButton
 
-/** [WebGame]'s Restart (GH-349): `[ Restart ]` or R puts the game back to its start. A won board restarts at once; with moves made the
- *  save question comes first, and on Save the restart goes on only once the game is saved. A Cancel, Escape or failed save leaves the
+/** [WebGame]'s Restart (GH-349): `[ Restart ]` or R puts the game back to its start. A won board restarts at once, and so does a
+ *  speedrun, which is never saved (GH-380); otherwise with moves made the save question comes first, and on Save the restart goes on only once the game is saved. A Cancel, Escape or failed save leaves the
  *  game as it was, focus back on the opener. */
 internal class WebRestartFlows(
     private val game: WebGame,
@@ -18,7 +18,7 @@ internal class WebRestartFlows(
     fun onRestart(openedFrom: String, opener: Focus = Focus.RestartButton) {
         if (!game.idle || game.tutorial.running || viewModel.restartButton() != RestartButton.LIVE) return
         game.runFlow(opener) {
-            val choice = if (viewModel.isSolved()) NOT_ASKED else ask(openedFrom) ?: return@runFlow
+            val choice = if (viewModel.isSolved() || game.speedrun.on) NOT_ASKED else ask(openedFrom) ?: return@runFlow
             viewModel.restartGame(openedFrom, choice)
             // The keys work on the board; on touch there is none, and Restart is dimmed now.
             game.closing = game.onBoard ?: Focus.NewButton

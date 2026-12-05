@@ -23,7 +23,7 @@ data class WebState(
     val side: Int,
     val tiles: List<Int>,
     val moves: Int,
-    /** Mordie's line while playing, its ending (or `Congratulations ✓`) once solved; `null` when silent. */
+    /** Mordie's line while playing, its ending (or `Congratulations ✓`) once solved; `null` when silent, as in a speedrun. */
     val mordie: String?,
     val solved: Boolean,
     /** The last status message (D4), cleared by the next action. */
@@ -69,8 +69,11 @@ data class WebState(
     /** Whether the `Speedrun` toggle is on (GH-380); `null` hides it. */
     val speedrunToggle: Boolean? = null,
 ) {
+    /** Whether the page has [button] at all: a speedrun drops most (GH-380). */
+    fun offers(button: ToolbarButton): Boolean = speedrun == null || button.inSpeedrun
+
     /** The digit [button] shows, `null` when it shows none (GH-171). */
-    fun digitOf(button: ToolbarButton): Int? = button.digit.takeIf { WebKeys.live(button, computer) }
+    fun digitOf(button: ToolbarButton): Int? = button.digit.takeIf { offers(button) && WebKeys.live(button, computer) }
 
     /** The key `[ Restart ]` shows, `null` on touch (GH-349). */
     val restartKey: String? get() = RESTART_KEY.takeIf { computer }
@@ -219,6 +222,14 @@ sealed interface WebDialog {
     /** The question before a speedrun replaces a game the autosave could not keep (GH-380): Cancel, Don't save or Save, where focus starts. */
     data object SpeedrunSave : WebDialog {
         val message: String get() = texts().dialogs.speedrunSaveMessage
+    }
+
+    /** A solved speedrun's stats (GH-380): New, where focus starts, or Close. [cursorSteps] is `null` where there is no selection to step. */
+    data class SpeedrunStats(val time: String, val moves: Int, val shifts: Int, val cursorSteps: Int?) : WebDialog {
+        /** The dialog's rows, each a name and its value. */
+        val rows: List<Pair<String, String>> get() = with(texts().dialogs) {
+            listOfNotNull(speedrunTime to time, speedrunMoves to "$moves", speedrunShifts to "$shifts", cursorSteps?.let { speedrunCursorSteps to "$it" })
+        }
     }
 
     /** The confirmation before updating with unsaved progress (GH-262): Cancel, where focus starts, or Update. */

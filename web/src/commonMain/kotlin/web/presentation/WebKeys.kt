@@ -6,8 +6,10 @@ import application.viewmodel.KeyScheme
 import application.viewmodel.KeyboardLayout
 import application.viewmodel.SolutionKey
 
-/** The toolbar's buttons and their digits (ADR-0003). */
-enum class ToolbarButton(val digit: Int) { NEW(1), SAVE(2), LOAD(3), LABELS(4), GIVE_UP_ROW(5), CONTROLS(6), SHARE(7), ALPHABET_HINT(8), TUTORIAL(9) }
+/** The toolbar's buttons and their digits (ADR-0003). A speedrun keeps only those [inSpeedrun] (GH-380), and Restart. */
+enum class ToolbarButton(val digit: Int, val inSpeedrun: Boolean = false) {
+    NEW(1, inSpeedrun = true), SAVE(2), LOAD(3), LABELS(4, inSpeedrun = true), GIVE_UP_ROW(5), CONTROLS(6), SHARE(7), ALPHABET_HINT(8), TUTORIAL(9)
+}
 
 /** A key pressed outside a dialog. [modified] is with Ctrl, Alt or Meta, or part of an IME composition. */
 data class KeyPress(val key: String, val modified: Boolean = false, val repeat: Boolean = false, val code: String = "")

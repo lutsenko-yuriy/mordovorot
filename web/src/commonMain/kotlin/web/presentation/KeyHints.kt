@@ -19,6 +19,11 @@ internal object KeyHints {
         }
     }
 
+    /** A speedrun's (GH-380): its toolbar's keys, then the board's. */
+    fun speedrun(layout: KeyboardLayout): List<KeyHint> = with(texts().keys) {
+        listOf(KeyHint("${ToolbarButton.NEW.digit}", hintNew), KeyHint("${ToolbarButton.LABELS.digit}", hintLabels), KeyHint(RESTART_KEY, hintRestart))
+    } + board(layout)
+
     /** The key that moves the selection [direction] (GH-290), as the tutorial names it: the letter, then the arrow where it works too. */
     fun selectKeys(direction: Direction, layout: KeyboardLayout) = when (layout) {
         KeyboardLayout.RIGHT_HANDED -> wasd(direction)

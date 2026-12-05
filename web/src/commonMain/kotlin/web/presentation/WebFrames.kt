@@ -13,13 +13,15 @@ internal class WebFrames(private val game: WebGame, private val viewModel: GameV
     fun of(slide: LineOffset?, focus: Focus?, dialog: WebDialog?, drag: LineOffset?, opening: Boolean): WebState {
         val solved = viewModel.isSolved()
         val guidance = game.tutorial.guidance(game.keys.shownSelection(), game.controls.layout)
+        // Mordie, the Give Up row and the tutorial sit a speedrun out (GH-380).
+        val speedrun = viewModel.speedrun()
         return WebState(
             language = viewModel.language(),
             side = viewModel.squareSide(),
             tiles = viewModel.boardState().map { it + 1 },
             moves = viewModel.moveCount(),
             mordie = when {
-                game.tutorial.holdsEnding -> null
+                speedrun != null || game.tutorial.holdsEnding -> null
                 solved -> viewModel.mordieEnding() ?: texts().page.solved
                 else -> viewModel.mordieLine()
             },
@@ -27,7 +29,7 @@ internal class WebFrames(private val game: WebGame, private val viewModel: GameV
             status = game.status,
             dialog = dialog,
             drag = drag,
-            giveUp = if (guidance == null) viewModel.giveUpButton() else GiveUpButton.HIDDEN,
+            giveUp = if (guidance == null && speedrun == null) viewModel.giveUpButton() else GiveUpButton.HIDDEN,
             restart = if (guidance == null) viewModel.restartButton() else RestartButton.HIDDEN,
             solution = viewModel.solution(),
             slide = slide,
@@ -41,14 +43,15 @@ internal class WebFrames(private val game: WebGame, private val viewModel: GameV
             hints = when {
                 !computer -> null
                 viewModel.solution() != null -> KeyHints.SOLUTION
+                speedrun != null -> KeyHints.speedrun(game.controls.layout)
                 else -> KeyHints.board(game.controls.layout)
             },
             footer = game.install.footer,
             guidance = guidance,
-            tutorialButton = game.tutorial.offered,
-            alphabetHint = game.alphabetHint.button(),
+            tutorialButton = game.tutorial.offered && speedrun == null,
+            alphabetHint = if (speedrun == null) game.alphabetHint.button() else AlphabetHintButton.HIDDEN,
             opening = opening,
-            speedrun = viewModel.speedrun(),
+            speedrun = speedrun,
             speedrunToggle = game.speedrun.toggle(),
         )
     }

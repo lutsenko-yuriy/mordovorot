@@ -13,6 +13,17 @@ internal fun Element.speedrunExplanation(game: WebGame) = append(
     ),
 )
 
+/** A solved speedrun's stats (GH-380). */
+internal fun Element.speedrunStats(dialog: WebDialog.SpeedrunStats, game: WebGame) = append(
+    element("div", "stats").apply {
+        for ((name, value) in dialog.rows) append(element("div", "stat").apply { append(text("stat-name", name), text("stat-value", value)) })
+    },
+    actions(
+        button(texts().page.toolbarNew) { game.speedrun.onStatsAnswered(true) }.focusKey(Focus.DialogOk),
+        button(texts().dialogs.close, "secondary") { game.speedrun.onStatsAnswered(false) }.focusKey(Focus.DialogCancel),
+    ),
+)
+
 /** The save question before a speedrun (GH-380). */
 internal fun Element.speedrunSaveQuestion(game: WebGame) = append(
     text("message", WebDialog.SpeedrunSave.message),
