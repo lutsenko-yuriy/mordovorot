@@ -48,8 +48,8 @@ interface GameViewModel {
     suspend fun saveGame(name: String): Boolean
 
     /** Writes the game to its [AutosaveSlot] when it has unsaved shifts (GH-338): silent, the current save name
-     *  untouched, and a success clears [hasUnsavedProgress]. [trigger] is `page_left`, `update`, `shared_link`
-     *  or `tutorial_replay`. A solved board, the solution screen and the tutorial are [AutosaveResult.SKIPPED].
+     *  untouched, and a success clears [hasUnsavedProgress]. [trigger] is `page_left`, `update`, `shared_link`,
+     *  `tutorial_replay` or `speedrun`. A solved board, the solution screen and the tutorial are [AutosaveResult.SKIPPED].
      *  Not `suspend`, so a page can call it from `beforeunload`. */
     fun autosave(trigger: String): AutosaveResult
     /** Whether a save was restored, a repaired one included (GH-277). */
@@ -182,4 +182,19 @@ interface GameViewModel {
     /** The language picker's pick (GH-275): switches `texts()` and remembers [language] as the preference, tracking
      *  `language_changed`; [control] is `dropdown` or `toggles`. Does nothing when [language] is already the one. */
     fun changeLanguage(language: Language, control: String)
+
+    /** The speedrun to draw (GH-380); `null` off the mode. In it Mordie sits out, [autosave] is
+     *  [AutosaveResult.SKIPPED], nothing is unsaved, [restartGame] tracks no `game_restarted`, and a solved run takes
+     *  no more shifts. */
+    fun speedrun(): SpeedrunState?
+
+    /** Switches the mode, tracking `speedrun_mode_changed` ([trigger] `toggle` or `shared_link`); does nothing when it
+     *  is already [on]. Switching off drops a started run. The board stays: the caller starts or returns to a game. */
+    fun switchSpeedrun(on: Boolean, trigger: String)
+
+    /** A key moved the selection: starts a speedrun's clock and counts the step. */
+    fun cursorStep()
+
+    /** A tile was pressed to select it: starts a speedrun's clock, without counting a cursor step. */
+    fun tileSelected()
 }

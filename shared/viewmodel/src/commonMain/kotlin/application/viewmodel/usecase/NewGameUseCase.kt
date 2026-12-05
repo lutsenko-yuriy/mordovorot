@@ -22,12 +22,15 @@ internal class NewGameUseCase(
     private val solution: SolutionUseCase,
     private val tileLabels: SessionTileLabels,
     private val gameStart: GameStart,
+    private val speedrun: SpeedrunUseCase,
 ) {
 
     fun newGame(size: Int, trigger: String) {
+        val abandoned = speedrun.dropped("new")
         board.newGame(size)
+        speedrun.track(abandoned)
         begin()
-        analytics.track("new_game_size_selected", mapOf("size" to size, "trigger" to trigger))
+        analytics.track("new_game_size_selected", mapOf("size" to size, "trigger" to trigger, "speedrun" to speedrun.on))
     }
 
     /** A fresh game on [arrangement] (GH-243, a share link's): throws, changing nothing, unless it is a solvable board.
@@ -40,6 +43,7 @@ internal class NewGameUseCase(
 
     private fun begin(sender: SharedProgress? = null, tutorial: Boolean = false) {
         solution.leave()
+        speedrun.reset()
         mordieHooks.onNewGame(sender, tutorial)
         gameStart.record(board, mordieHooks.original())
         currentSaveName.name = null

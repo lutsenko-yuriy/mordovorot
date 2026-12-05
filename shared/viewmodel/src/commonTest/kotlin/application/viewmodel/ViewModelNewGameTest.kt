@@ -31,7 +31,7 @@ class ViewModelNewGameTest {
         viewModel.newGame(3, trigger = "toolbar")
 
         assertEquals(
-            listOf(RecordingAnalyticsService.Event("new_game_size_selected", mapOf("size" to 3, "trigger" to "toolbar"))),
+            listOf(RecordingAnalyticsService.Event("new_game_size_selected", mapOf("size" to 3, "trigger" to "toolbar", "speedrun" to false))),
             analytics.events,
         )
     }

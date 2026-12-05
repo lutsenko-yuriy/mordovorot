@@ -19,6 +19,7 @@ import application.viewmodel.SessionKeyboardLayout
 import application.viewmodel.SessionTileLabels
 import application.viewmodel.TileLabelsPreference
 import application.viewmodel.SolutionScreen
+import application.viewmodel.Speedrun
 import application.viewmodel.UiRequestChannel
 import application.viewmodel.UnsavedProgress
 import application.viewmodel.buildGameViewModel
@@ -79,6 +80,9 @@ fun startWebGame(
         tileLabels = tileLabels,
         language = language,
         ui = UiRequestChannel(),
+        // GH-380: the mode has no caller on the page yet, so nothing reads this clock.
+        speedrun = Speedrun(),
+        clock = { 0L },
     )
     val keyboardLayout = SessionKeyboardLayout(KeyboardLayoutPreference(preferences))
     return WebGame(viewModel, pressed, renderer, scope, pressedWith, keyboardLayout, !touch, address, clipboard, updates, install, installOn, appVersion, ShareTogglePreference(preferences, "share_labels"), ShareTogglePreference(preferences, "share_progress"), TutorialPreference(preferences), tutorial).also { it.start() }

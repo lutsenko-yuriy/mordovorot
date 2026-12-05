@@ -12,6 +12,7 @@ import application.viewmodel.LanguagePreference
 import application.viewmodel.SessionLanguage
 import application.viewmodel.SessionTileLabels
 import application.viewmodel.SolutionScreen
+import application.viewmodel.Speedrun
 import application.viewmodel.TileLabelsPreference
 import application.viewmodel.UiRequestChannel
 import application.viewmodel.UnsavedProgress
@@ -30,7 +31,10 @@ internal fun testViewModel(
     tileLabels: SessionTileLabels = SessionTileLabels(TileLabelsPreference(FakePreferenceRepository())),
     /** English unless a test says otherwise: building sets the global language every time (GH-275). */
     language: SessionLanguage = SessionLanguage(LanguagePreference(FakePreferenceRepository()), emptyList()),
+    speedrun: Speedrun = Speedrun(),
+    clock: () -> Long = { 0L },
 ): GameViewModelImpl = buildGameViewModel(
     board, saves, analytics, mordie, currentSaveName, gameShiftSources,
     unsavedProgress, solutionScreen, tileLabels, language, UiRequestChannel(),
+    speedrun = speedrun, clock = clock,
 )
