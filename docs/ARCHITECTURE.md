@@ -672,7 +672,8 @@ The viewmodel part is in: a view reads `speedrun()` (a `SpeedrunState`, `null` o
 switches with `switchSpeedrun`, reports `cursorStep()` and `tileSelected()`, and comes back with
 `returnFromSpeedrun`; `SpeedrunTime` words the clock. Before switching on it asks
 `keepReturnPoint()` (a `ReturnPoint`) what will bring the normal game back.
-On the web `WebSpeedrunFlows` switches the mode and shows the stats; `WebFrames` leaves out Mordie, the
+On the web `WebSpeedrunFlows` switches between the modes (`GameMode`, which the picker shows as
+`WebState.modePicker` and asks for with `onMode`) and shows the stats; `WebFrames` leaves out Mordie, the
 Give Up row and the tutorial, and `WebState.offers` says which toolbar buttons the mode keeps
 (`ToolbarButton.inSpeedrun`). On the page the switch stands outside `#app` (`DomSpeedrunToggle`), the
 time rewrites only itself (`DomSpeedrunTimer`), and the app's `speedrun` class sizes the board
@@ -681,8 +682,8 @@ time rewrites only itself (`DomSpeedrunTimer`), and the app's `speedrun` class s
 **Hidden start (GH-381).** A variant of Speedrun mode: `SpeedrunVariant` on `Speedrun`, switched
 with `switchSpeedrun(variant, …)` (`null` is Normal), and `SpeedrunState.covered` until
 `revealSpeedrun()` starts the clock; while covered the viewmodel takes no shift, cursor step or
-tile press, and a hidden run has no Restart. The web part is planned: `GameMode`
-(`NORMAL`, `SPEEDRUN`, `HIDDEN`) is what the mode picker shows and asks for; `DomModePicker`
+tile press, and a hidden run has no Restart. On the web the mode flows, the remembered variant
+(`SpeedrunPreference`) and the events are in. The page part is planned: `DomModePicker`
 replaces `DomSpeedrunToggle`, `DomCover` stands in the board's place with no tiles under it, and
 the Mordie feed's drawing moves from `DomRenderer` to `DomMordie`.
 
