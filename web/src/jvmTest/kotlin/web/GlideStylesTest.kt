@@ -27,6 +27,15 @@ class GlideStylesTest {
         }
     }
 
+    /** The board closes in over where they were, so they get out of its way. */
+    @Test
+    fun `leaving cells shrink away to nothing`() {
+        for (way in listOf("right", "below", "corner")) {
+            val keyframes = glide.substringAfter("@keyframes glide-out-$way {").substringBefore("\n}")
+            assertTrue("scale(0)" in keyframes, "$way: $keyframes")
+        }
+    }
+
     @Test
     fun `the buttons' bent way takes half the glide`() {
         assertTrue("--glide-half: 0.3s;" in rule("html.gliding"))

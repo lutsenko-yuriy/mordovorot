@@ -80,14 +80,15 @@ html.glide-staged-out::view-transition-group(glide-labels) {
     from { transform: translate(150%, 150%); opacity: 0; }
 }
 
+/* Gone by halfway: the board closes in over where they were, and on a computer moves across it. */
 @keyframes glide-out-right {
-    to { transform: translateX(150%); opacity: 0; }
+    50%, to { transform: translateX(150%) scale(0); opacity: 0; }
 }
 
 @keyframes glide-out-below {
-    to { transform: translateY(150%); opacity: 0; }
+    50%, to { transform: translateY(150%) scale(0); opacity: 0; }
 }
 
 @keyframes glide-out-corner {
-    to { transform: translate(150%, 150%); opacity: 0; }
+    50%, to { transform: translate(150%, 150%) scale(0); opacity: 0; }
 }
