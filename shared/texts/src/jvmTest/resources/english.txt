@@ -548,6 +548,7 @@ status.cyrillicLettersDontFit(21) = Cyrillic letters don't fit a 21x21 board (28
 status.cyrillicLettersDontFit(22) = Cyrillic letters don't fit a 22x22 board (28 letters, 484 tiles). Please pick other labels.
 status.deleted(foo) = Deleted 'foo'.
 status.deletedNoneLeft(foo) = Deleted 'foo'. No saves left.
+status.gameNotReturned = Couldn't bring your game back.
 status.greekLettersDontFit(0) = Greek letters don't fit a 0x0 board (25 labels, 0 tiles). Please pick other labels.
 status.greekLettersDontFit(1) = Greek letters don't fit a 1x1 board (25 labels, 1 tiles). Please pick other labels.
 status.greekLettersDontFit(2) = Greek letters don't fit a 2x2 board (25 labels, 4 tiles). Please pick other labels.

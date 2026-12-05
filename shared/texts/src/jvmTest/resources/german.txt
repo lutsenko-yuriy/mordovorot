@@ -548,6 +548,7 @@ status.cyrillicLettersDontFit(21) = Die kyrillischen Buchstaben passen nicht auf
 status.cyrillicLettersDontFit(22) = Die kyrillischen Buchstaben passen nicht auf ein 22x22-Brett (28 Buchstaben, 484 Kacheln). Wähle andere Beschriftungen.
 status.deleted(foo) = „foo“ gelöscht.
 status.deletedNoneLeft(foo) = „foo“ gelöscht. Keine Speicherstände mehr.
+status.gameNotReturned = Dein Spiel ließ sich nicht zurückholen.
 status.greekLettersDontFit(0) = Die griechischen Buchstaben passen nicht auf ein 0x0-Brett (25 Beschriftungen, 0 Kacheln). Wähle andere Beschriftungen.
 status.greekLettersDontFit(1) = Die griechischen Buchstaben passen nicht auf ein 1x1-Brett (25 Beschriftungen, 1 Kachel). Wähle andere Beschriftungen.
 status.greekLettersDontFit(2) = Die griechischen Buchstaben passen nicht auf ein 2x2-Brett (25 Beschriftungen, 4 Kacheln). Wähle andere Beschriftungen.

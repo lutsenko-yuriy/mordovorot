@@ -48,7 +48,8 @@ internal class LoadGameUseCase(
     suspend fun loadGame(name: String, trigger: String = "command"): LoadResult = load(name, trigger, returning = false)
 
     /** The normal game coming back after a speedrun (GH-380): not a load the player chose, so no `load_command_used`,
-     *  its line says `Back to your game.`, and an unsolvable save is not offered a repair. Back from an autosave slot,
+     *  its line says `Back to your game.`, any failure says the game couldn't be brought back, and an unsolvable save
+     *  is not offered a repair. Back from an autosave slot,
      *  the current save name is [saveNameLeft], not the slot's. */
     suspend fun returnTo(name: String, saveNameLeft: String?): LoadResult {
         val result = load(name, trigger = "command", returning = true)
@@ -69,9 +70,10 @@ internal class LoadGameUseCase(
                 used("result" to "error")
                 // Storage's reasons are developer diagnostics: the player gets one friendly line per case (GH-274).
                 ui.showMessage(
-                    when (e) {
-                        is SaveFromNewerVersionException -> texts().status.saveFromNewerVersion
-                        is SaveFileFormatException -> texts().status.saveDamaged(name)
+                    when {
+                        returning -> texts().status.gameNotReturned
+                        e is SaveFromNewerVersionException -> texts().status.saveFromNewerVersion
+                        e is SaveFileFormatException -> texts().status.saveDamaged(name)
                         else -> texts().status.loadFailed(name)
                     },
                 )
@@ -81,13 +83,13 @@ internal class LoadGameUseCase(
             val saved = saves.load(name)
             if (saved == null) {
                 used("result" to "not_found")
-                ui.showMessage(texts().status.noSaveNamed(name, catalog.availableSavesMessage()))
+                ui.showMessage(if (returning) texts().status.gameNotReturned else texts().status.noSaveNamed(name, catalog.availableSavesMessage()))
                 return LoadResult.NOT_LOADED
             }
             if (!Solvability.isSolvable(saved.state)) {
                 used("result" to "unsolvable")
                 if (!returning) return resolveUnsolvable.resolve(name, saved, trigger)
-                ui.showMessage(texts().status.loadFailed(name))
+                ui.showMessage(texts().status.gameNotReturned)
                 return LoadResult.NOT_LOADED
             }
             // No size-mismatch rejection (GH-44 WU5) - board.restoreState resizes the board to

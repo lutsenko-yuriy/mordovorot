@@ -81,7 +81,7 @@ class ViewModelSpeedrunReturnTest {
     }
 
     @Test
-    fun `a save that is gone returns nothing and tracks no load`() = runTest {
+    fun `a save that is gone returns nothing, saying so, and tracks no load`() = runTest {
         playASpeedrun()
         var returned = true
 
@@ -89,6 +89,20 @@ class ViewModelSpeedrunReturnTest {
 
         assertFalse(returned)
         assertEquals(5, viewModel.squareSide())
+        assertEquals(listOf("Couldn't bring your game back."), ui.shownMessages)
+        assertTrue(analytics.events.none { it.name == "load_command_used" })
+    }
+
+    @Test
+    fun `a save that cannot be read returns nothing with the same line`() = runTest {
+        playASpeedrun()
+        saves.loadException = IllegalStateException("damaged")
+        var returned = true
+
+        ui.drive(viewModel) { returned = viewModel.returnFromSpeedrun("mine") }
+
+        assertFalse(returned)
+        assertEquals(listOf("Couldn't bring your game back."), ui.shownMessages)
         assertTrue(analytics.events.none { it.name == "load_command_used" })
     }
 
@@ -101,6 +115,6 @@ class ViewModelSpeedrunReturnTest {
 
         assertFalse(returned)
         assertEquals(5, viewModel.squareSide())
-        assertEquals(1, ui.shownMessages.size)
+        assertEquals(listOf("Couldn't bring your game back."), ui.shownMessages)
     }
 }
