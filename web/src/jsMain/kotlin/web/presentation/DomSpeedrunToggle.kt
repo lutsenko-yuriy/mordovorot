@@ -10,14 +10,15 @@ import web.presentation.a11y.hiddenFromReaders
  *  stays on it. While it shows, `body.speedrun-offered` has speedrun.css keep a row above the game for it on screens where it would cover it. */
 internal class DomSpeedrunToggle(private val host: HTMLElement, onToggle: (byPointer: Boolean) -> Unit) {
 
-    private val name = element("span", "name")
+    // Not `name`, which inside the button's `apply` is the button's own.
+    private val word = element("span", "name")
 
     // A key's click has `detail` 0, a mouse's doesn't.
     private val toggle = clickButton("", "speedrun-toggle") { onToggle(it.detail != 0) }.focusKey(Focus.SpeedrunToggle).apply {
         // The stopwatch stands for the word where the screen is too narrow for it (speedrun.css).
         append(
             hiddenFromReaders(element("span", "stopwatch").apply { innerHTML = STOPWATCH }),
-            name,
+            word,
             hiddenFromReaders(element("span", "switch").apply { append(element("span", "knob")) }),
         )
     }
@@ -31,7 +32,7 @@ internal class DomSpeedrunToggle(private val host: HTMLElement, onToggle: (byPoi
     fun show(on: Boolean?, label: String) {
         host.hidden = on == null
         document.body?.classList?.toggle("speedrun-offered", on != null)
-        name.textContent = label
+        word.textContent = label
         asSwitch(toggle, on == true, label)
     }
 
