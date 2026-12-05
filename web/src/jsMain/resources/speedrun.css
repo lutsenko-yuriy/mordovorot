@@ -133,3 +133,10 @@
     font-weight: 700;
     font-variant-numeric: tabular-nums;
 }
+
+/* Very short wide phones: the panel has no height to spare and nothing of the switch's above it, so it keeps its place. */
+@media (orientation: landscape) and (max-height: 340px) {
+    body.speedrun-offered .app .panel {
+        margin-top: calc(var(--pad-y) - var(--pad-top, var(--pad-y)));
+    }
+}
