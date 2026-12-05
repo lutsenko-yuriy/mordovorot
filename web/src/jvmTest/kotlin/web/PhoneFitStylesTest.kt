@@ -173,4 +173,21 @@ class PhoneFitStylesTest {
         val row = rule(speedrun, "body.speedrun-offered .app")
         assertTrue("padding-top: var(--pad-top);" in row, row)
     }
+
+    /** GH-380: a speedrun on a wide computer stacks Moves, the board and the buttons, the tiles sized from the room left to the board's row. */
+    @Test
+    fun `a computer's wide speedrun stacks the panel around the board`() {
+        val speedrun = File("src/jsMain/resources/speedrun.css").readText()
+        val stacked = block("@supports (container-type: size)", speedrun)
+
+        assertTrue("@media (orientation: landscape) {" in stacked, stacked)
+        assertTrue("grid-template-areas: \"moves\" \"board\" \"toolbar\" \"status\";" in rule(stacked, ".app.speedrun.computer"), stacked)
+        assertTrue("display: contents;" in rule(stacked, ".app.speedrun.computer .panel"), stacked)
+        assertTrue("justify-content: center;" in rule(stacked, ".app.speedrun.computer .toolbar"), stacked)
+        val stage = rule(stacked, ".app.speedrun.computer .stage")
+        assertTrue("container-type: size;" in stage && "100cqh - var(--hints)" in stage && "var(--tile-max)" in stage, stage)
+        for (name in listOf("--gap", "--pitch", "--arrow")) assertTrue("$name:" in stage, "$name in $stage")
+        // Centred, Moves shares the switch's row rather than leaving it empty.
+        assertTrue("padding-block: 8px 12px;" in rule(stacked, "body .app.speedrun.computer"), stacked)
+    }
 }

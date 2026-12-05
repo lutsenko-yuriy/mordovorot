@@ -34,6 +34,6 @@ class TouchStylesTest {
         assertTrue(Regex("""--band: [0-9.]+;""").containsMatchIn(touch), touch)
         assertTrue(Regex("""--lead: 0px;""").containsMatchIn(touch), touch)
         val budgets = Regex("""--(?:tile|board-min): .*""").findAll(sheets).map { it.value }.toList()
-        assertTrue(budgets.size == 4 && budgets.all { "var(--side) * 1.1 + var(--band)" in it }, "every tile budget uses --band: $budgets")
+        assertTrue(budgets.size == 5 && budgets.all { "var(--side) * 1.1 + var(--band)" in it }, "every tile budget uses --band: $budgets")
     }
 }

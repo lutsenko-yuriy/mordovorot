@@ -101,9 +101,44 @@
 }
 
 @media (orientation: landscape) {
-    .app.speedrun,
-    .app.speedrun.computer {
+    .app.speedrun {
         --panel-max: 22rem;
+    }
+}
+
+/* A computer's wide window stacks it as a tall one does: Moves, the board with its key hints, the buttons. The board's row takes the height the
+   rest leaves, and the tiles fit it, down to 16px, past which the page scrolls. Browsers without size queries keep the side panel. */
+@supports (container-type: size) {
+    @media (orientation: landscape) {
+        .app.speedrun.computer {
+            grid-template-areas: "moves" "board" "toolbar" "status";
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-rows: auto minmax(calc(var(--board-min) + var(--hints)), 1fr) auto auto;
+            justify-items: center;
+            align-content: stretch;
+            row-gap: 10px;
+        }
+
+        .app.speedrun.computer .panel {
+            display: contents;
+        }
+
+        .app.speedrun.computer .toolbar {
+            justify-content: center;
+        }
+
+        .app.speedrun.computer .stage {
+            container-type: size;
+            justify-self: stretch;
+            align-self: stretch;
+            display: grid;
+            place-items: center;
+            align-content: center;
+            --tile: clamp(16px, min(100cqw, 100cqh - var(--hints)) / (var(--side) * 1.1 + var(--band)), var(--tile-max));
+            --gap: calc(var(--tile) * 0.1);
+            --pitch: calc(var(--tile) + var(--gap));
+            --arrow: calc(var(--tile) * 0.7);
+        }
     }
 }
 
@@ -145,5 +180,15 @@
 @media (orientation: landscape) and (max-height: 28em) and (min-width: 30em) {
     body.speedrun-offered .app.computer .panel {
         margin-top: calc(var(--pad-y) - var(--pad-top, var(--pad-y)));
+    }
+}
+
+/* Stacked, Moves is centred, clear of the switch and the picker, so it shares their row and the board gets the height. Not where the text is
+   so large for the width that it would run into them. */
+@supports (container-type: size) {
+    @media (orientation: landscape) and (min-width: 30em) {
+        body .app.speedrun.computer {
+            padding-block: 8px 12px;
+        }
     }
 }
