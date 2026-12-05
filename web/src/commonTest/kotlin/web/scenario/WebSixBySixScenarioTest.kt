@@ -32,7 +32,7 @@ class WebSixBySixScenarioTest {
 
         assertEquals(6, page.state.side)
         assertEquals((1..36).map { "$it" }, page.state.tileTexts.sortedBy { it.toInt() })
-        assertEquals(listOf(mapOf("size" to 6, "trigger" to "toolbar")), page.ownProps("new_game_size_selected"))
+        assertEquals(listOf(mapOf("size" to 6, "trigger" to "toolbar", "speedrun" to false)), page.ownProps("new_game_size_selected"))
     }
 
     @Test

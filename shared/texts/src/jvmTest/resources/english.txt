@@ -533,6 +533,7 @@ reader.withMoves(foo, 22) = foo, 22 moves
 reader.withNow(foo, bar) = foo. Now bar
 status.alreadyDeleted(foo) = 'foo' was already deleted.
 status.availableSaves(foo) = Your saves: foo
+status.backToYourGame = Back to your game.
 status.cantBeSolved(foo) = No sequence of shifts can solve 'foo'.
 status.copyFailed = Couldn't copy the link. It's selected, so you can copy it yourself.
 status.couldNotDelete(foo) = Couldn't delete 'foo'. Please try again.

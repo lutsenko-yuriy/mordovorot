@@ -7,6 +7,7 @@ object EnglishStatusTexts : StatusTexts {
     override fun saveFailed(name: String) = "Couldn't save '$name'. The browser's storage may be full or turned off."
     override fun saveNameRejected(name: String) = "Save names can't be blank or contain slashes or '..', so '$name' wasn't saved. Please pick another name."
     override fun loaded(name: String) = "Loaded '$name'."
+    override val backToYourGame = "Back to your game."
     override fun loadFailed(name: String) = "Couldn't load '$name'. Please try again."
     override fun saveDamaged(name: String) = "'$name' is damaged and can't be loaded. You can delete it in Load."
     override val saveFromNewerVersion = "This save was made by a newer version of the game. Please reload the page to update."

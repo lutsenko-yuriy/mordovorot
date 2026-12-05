@@ -533,6 +533,7 @@ reader.withMoves(foo, 22) = foo, 22 Züge
 reader.withNow(foo, bar) = foo. Jetzt bar
 status.alreadyDeleted(foo) = „foo“ ist schon gelöscht.
 status.availableSaves(foo) = Deine Speicherstände: foo
+status.backToYourGame = Zurück zu deinem Spiel.
 status.cantBeSolved(foo) = Keine Folge von Verschiebungen löst „foo“.
 status.copyFailed = Der Link konnte nicht kopiert werden. Er ist markiert, du kannst ihn von Hand kopieren.
 status.couldNotDelete(foo) = „foo“ konnte nicht gelöscht werden. Versuche es noch einmal.

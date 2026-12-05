@@ -8,6 +8,7 @@ object RussianStatusTexts : StatusTexts {
     override fun saveNameRejected(name: String) =
         "Имя сохранения не может быть пустым, содержать косую черту или «..», поэтому «$name» не сохранено. Выбери другое имя."
     override fun loaded(name: String) = "Загружено «$name»."
+    override val backToYourGame = "Возвращаемся к твоей игре."
     override fun loadFailed(name: String) = "Не удалось загрузить «$name». Попробуй ещё раз."
     override fun saveDamaged(name: String) = "«$name» повреждено и не загружается. Его можно удалить в «Загрузить»."
     override val saveFromNewerVersion = "Это сохранение сделано в более новой версии игры. Перезагрузи страницу, чтобы обновиться."

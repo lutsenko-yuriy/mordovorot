@@ -45,14 +45,23 @@ internal class LoadGameUseCase(
      *  Returns whether the board was actually restored, so `restoreOnStartup` can report an
      *  accurate `startup_restore_decision` instead of assuming success (audit on PR #14: a
      *  corrupted/mismatched save offered at startup was being recorded as "restored"). */
-    suspend fun loadGame(name: String, trigger: String = "command"): LoadResult {
+    suspend fun loadGame(name: String, trigger: String = "command"): LoadResult = load(name, trigger, returning = false)
+
+    /** The normal game coming back after a speedrun (GH-380): not a load the player chose, so no `load_command_used`,
+     *  its line says `Back to your game.`, and an unsolvable save is not offered a repair. */
+    suspend fun returnTo(name: String): LoadResult = load(name, trigger = "command", returning = true)
+
+    private suspend fun load(name: String, trigger: String, returning: Boolean): LoadResult {
+        fun used(vararg properties: Pair<String, Any>) {
+            if (!returning) analytics.track("load_command_used", mapOf("trigger" to trigger, *properties))
+        }
         // The whole body is guarded, not just saves.load - catalog.availableSavesMessage() (itself
         // saves.listSaves()) and board.restoreState can also throw, and the startup restore
         // flow calls this before any View's own try/catch exists, so loadGame must not throw
         // regardless of which step fails (audit on PR #13).
         return catchingNonCancellation(
             onError = { e ->
-                analytics.track("load_command_used", mapOf("trigger" to trigger, "result" to "error"))
+                used("result" to "error")
                 // Storage's reasons are developer diagnostics: the player gets one friendly line per case (GH-274).
                 ui.showMessage(
                     when (e) {
@@ -66,13 +75,15 @@ internal class LoadGameUseCase(
         ) {
             val saved = saves.load(name)
             if (saved == null) {
-                analytics.track("load_command_used", mapOf("trigger" to trigger, "result" to "not_found"))
+                used("result" to "not_found")
                 ui.showMessage(texts().status.noSaveNamed(name, catalog.availableSavesMessage()))
                 return LoadResult.NOT_LOADED
             }
             if (!Solvability.isSolvable(saved.state)) {
-                analytics.track("load_command_used", mapOf("trigger" to trigger, "result" to "unsolvable"))
-                return resolveUnsolvable.resolve(name, saved, trigger)
+                used("result" to "unsolvable")
+                if (!returning) return resolveUnsolvable.resolve(name, saved, trigger)
+                ui.showMessage(texts().status.loadFailed(name))
+                return LoadResult.NOT_LOADED
             }
             // No size-mismatch rejection (GH-44 WU5) - board.restoreState resizes the board to
             // match the save instead, so every successful saves.load() now restores.
@@ -87,13 +98,10 @@ internal class LoadGameUseCase(
             val fromSave = TileLabels.fromWireName(saved.labels)
             val labelsDiffer = fromSave != null && fromSave != tileLabels.effectivePreference
             tileLabels.applySave(fromSave, board.squareSide)
-            analytics.track(
-                "load_command_used",
-                mapOf("trigger" to trigger, "result" to "success", "labels_differ_from_preference" to labelsDiffer, "autosave" to AutosaveSlot.isAutosave(name)),
-            )
+            used("result" to "success", "labels_differ_from_preference" to labelsDiffer, "autosave" to AutosaveSlot.isAutosave(name))
             if (saved.mordie?.solutionScreen == true) solution.enterLoaded(trigger, saved.mordie?.playerResult?.let { PlayerResult(it.gaveUp, it.moves) })
             if (fromSave != null && !fromSave.fits(board.squareSide)) chooseFittingLabels(fromSave)
-            ui.showMessage(texts().status.loaded(name), loadedSave = name)
+            if (returning) ui.showMessage(texts().status.backToYourGame) else ui.showMessage(texts().status.loaded(name), loadedSave = name)
             LoadResult.LOADED
         }
     }

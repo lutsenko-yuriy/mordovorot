@@ -533,6 +533,7 @@ reader.withMoves(foo, 22) = foo, 22 хода
 reader.withNow(foo, bar) = foo. Теперь bar
 status.alreadyDeleted(foo) = «foo» уже удалено.
 status.availableSaves(foo) = Твои сохранения: foo
+status.backToYourGame = Возвращаемся к твоей игре.
 status.cantBeSolved(foo) = Ни одна последовательность сдвигов не решит «foo».
 status.copyFailed = Не удалось скопировать ссылку. Она выделена, так что можно скопировать её вручную.
 status.couldNotDelete(foo) = Не удалось удалить «foo». Попробуй ещё раз.

@@ -192,6 +192,10 @@ interface GameViewModel {
      *  is already [on]. Switching off drops a started run. The board stays: the caller starts or returns to a game. */
     fun switchSpeedrun(on: Boolean, trigger: String)
 
+    /** Back to the normal game saved as [name] after switching the mode off: a load with no `load_command_used`, which
+     *  says `Back to your game.` Returns whether it was restored. */
+    suspend fun returnFromSpeedrun(name: String): Boolean
+
     /** A key moved the selection: starts a speedrun's clock and counts the step. */
     fun cursorStep()
 

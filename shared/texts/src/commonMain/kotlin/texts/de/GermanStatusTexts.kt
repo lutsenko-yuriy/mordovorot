@@ -8,6 +8,7 @@ object GermanStatusTexts : StatusTexts {
     override fun saveNameRejected(name: String) =
         "Ein Speichername darf nicht leer sein und weder Schrägstrich noch „..“ enthalten, deshalb wurde „$name“ nicht gespeichert. Wähle einen anderen Namen."
     override fun loaded(name: String) = "„$name“ geladen."
+    override val backToYourGame = "Zurück zu deinem Spiel."
     override fun loadFailed(name: String) = "„$name“ konnte nicht geladen werden. Versuche es noch einmal."
     override fun saveDamaged(name: String) = "„$name“ ist beschädigt und lässt sich nicht laden. Du kannst es unter „Laden“ löschen."
     override val saveFromNewerVersion = "Dieser Spielstand wurde mit einer neueren Version des Spiels erstellt. Bitte lade die Seite neu, um zu aktualisieren."

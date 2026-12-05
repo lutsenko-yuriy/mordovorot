@@ -49,7 +49,7 @@ class WebVeryLargeScenarioTest {
         assertEquals(9, page.state.side)
         assertEquals((1..81).map { "$it" }, page.state.tileTexts.sortedBy { it.toInt() })
         assertEquals(
-            listOf(7, 8, 9).map { mapOf("size" to it, "trigger" to "toolbar") },
+            listOf(7, 8, 9).map { mapOf("size" to it, "trigger" to "toolbar", "speedrun" to false) },
             page.ownProps("new_game_size_selected"),
         )
     }
