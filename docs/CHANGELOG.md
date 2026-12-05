@@ -13,6 +13,12 @@ A record of all versioned releases. For planned work and known issues, see @docs
 - ...
 -->
 
+## [0.61.13] — 2026-12-05 (PR #384 merged)
+
+### Added
+
+- [wip] [app] (PR #384) GH-380: WU1 of 4, speedrun mode in the shared viewmodel: a speedrun clock and time format, and a quiet return from a speedrun that keeps the save name and says so when a game can't be brought back. Nothing in the UI yet; WU2 to WU4 add the screens and the stats.
+
 ## [0.61.12] — 2026-12-05 (PR #379 merged)
 
 ### Changed
