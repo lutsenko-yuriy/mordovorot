@@ -13,6 +13,12 @@ A record of all versioned releases. For planned work and known issues, see @docs
 - ...
 -->
 
+## [0.63.0] — 2026-12-06 (PR #395 merged)
+
+### Added
+
+- GH-381: [user] A Hidden speedrun: the board stays covered until you start, and a mode picker in the corner (the cover's line is one size on every board; the mode animations and GH-380's glides are off until GH-394)
+
 ## [0.62.4] — 2026-12-06 (PR #393 merged)
 
 ### Changed
