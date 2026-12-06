@@ -1,5 +1,6 @@
 package web.scenario
 
+import web.presentation.GameMode
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
@@ -21,7 +22,7 @@ class WebSpeedrunShareScenarioTest {
 
         assertNull(visit.state.dialog)
         assertNull(visit.state.speedrun)
-        assertEquals(false, visit.state.speedrunToggle)
+        assertEquals(GameMode.NORMAL, visit.state.modePicker)
         assertEquals(shown(ONE_SHIFT_FROM_SOLVED), visit.state.tiles)
         assertNotNull(visit.state.mordie)
         assertEquals(emptyList(), visit.props("screen_size_dialog"))
@@ -56,7 +57,7 @@ class WebSpeedrunShareScenarioTest {
         page.game.share.onNoticeAnswered()
 
         assertNotNull<SpeedrunState>(page.state.speedrun)
-        assertEquals(true, page.state.speedrunToggle)
+        assertEquals(GameMode.SPEEDRUN, page.state.modePicker)
         assertEquals(1, page.props("speedrun_mode_changed").size)
     }
 }

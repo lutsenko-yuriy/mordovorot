@@ -5,6 +5,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlinx.coroutines.test.TestScope
 import web.presentation.Arrow
+import web.presentation.GameMode
 import web.presentation.Glide
 import web.presentation.WebState
 
@@ -37,7 +38,7 @@ class WebGlideScenarioTest {
 
         val from = page.frames.size
 
-        assertEquals(listOf(Glide.SPEEDRUN_OFF to 4), page.glides { game.speedrun.onToggle() })
+        assertEquals(listOf(Glide.SPEEDRUN_OFF to 4), page.glides { pickMode(GameMode.NORMAL) })
         // On the first frame out of the mode: the return's message draws one before the flow ends.
         assertEquals(Glide.SPEEDRUN_OFF, page.frames.drop(from).first { it.speedrun == null }.glide)
     }

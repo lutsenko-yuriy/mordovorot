@@ -37,6 +37,9 @@ interface DialogTexts {
     val speedrunMessage: String
     val speedrunStart: String
     val speedrunSaveMessage: String
+    /** The hidden start's explanation (GH-381), under [speedrunStart]'s button too. */
+    val speedrunHiddenTitle: String
+    val speedrunHiddenMessage: String
 
     /** A solved speedrun's stats: the dialog's title and its rows' names. */
     val speedrunStatsTitle: String

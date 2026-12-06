@@ -1,5 +1,6 @@
 package web.scenario
 
+import web.presentation.GameMode
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -36,7 +37,7 @@ class WebSpeedrunScreenScenarioTest {
         assertNull(page.state.mordie)
         assertEquals(searches, page.mordieSearches.started.size)
 
-        page.game.speedrun.onToggle()
+        page.pickMode(GameMode.NORMAL)
         assertEquals(ToolbarButton.entries.toList(), ToolbarButton.entries.filter(page.state::offers))
     }
 

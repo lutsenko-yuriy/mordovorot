@@ -35,7 +35,7 @@ internal class WebModal(private val render: (focus: Focus?) -> Unit) {
         val cancel: Any? = when (dialog.shown) {
             is WebDialog.Unsolvable -> return
             WebDialog.ReplaySave, WebDialog.RestartSave, WebDialog.SpeedrunSave -> ReplaySaveChoice.CANCEL
-            WebDialog.GiveUp, is WebDialog.OpenShared, is WebDialog.SharedLabels, is WebDialog.DeleteSave, WebDialog.Update, WebDialog.Speedrun, is WebDialog.SpeedrunStats -> false
+            WebDialog.GiveUp, is WebDialog.OpenShared, is WebDialog.SharedLabels, is WebDialog.DeleteSave, WebDialog.Update, is WebDialog.Speedrun, is WebDialog.SpeedrunStats -> false
             is WebDialog.LinkRejected, is WebDialog.Share, is WebDialog.AlphabetHint, is WebDialog.Install -> Unit
             is WebDialog.Load -> LoadPick.Cancel
             is WebDialog.Size, is WebDialog.Save, is WebDialog.Labels, is WebDialog.Controls -> null

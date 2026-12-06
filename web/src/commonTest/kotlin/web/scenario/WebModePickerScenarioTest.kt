@@ -1,82 +1,163 @@
 package web.scenario
 
 import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertIs
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+import kotlinx.coroutines.test.TestScope
+import application.viewmodel.SpeedrunVariant
+import web.presentation.Focus
+import web.presentation.GameMode
+import web.presentation.PickerControl
+import web.presentation.WebDialog
+import web.presentation.title
 
 /** GH-381: the mode picker, switching between Normal, Speedrun and Hidden. */
 class WebModePickerScenarioTest {
 
+    private fun TestScope.fresh() = WebHarness(backgroundScope).startOn()
+
+    /** A game with three moves made. */
+    private fun TestScope.mid() = fresh().also { it.threeMoves() }
+
+    private val standardDialog = WebDialog.Speedrun(SpeedrunVariant.STANDARD)
+    private val hiddenDialog = WebDialog.Speedrun(SpeedrunVariant.HIDDEN)
+
     @Test
     fun pickingHiddenExplainsItAndCoversTheBoard() = webTest {
-        // TODO: 1. Start a normal game with three moves.
-        // TODO: 2. Pick `Hidden`.
-        // TODO: 3. The Hidden explanation opens.
-        // TODO: 4. Press `Start speedrun`.
-        // TODO: 5. Pick size 5.
-        // TODO: 6. The picker shows `Hidden` over a covered board.
+        val page = mid()
+
+        page.pickMode(GameMode.HIDDEN)
+
+        assertEquals(hiddenDialog, page.state.dialog)
+        assertEquals("Hidden speedrun", hiddenDialog.title)
+        assertTrue("covered" in hiddenDialog.message)
+        assertEquals("Speedrun mode", standardDialog.title)
+        page.game.speedrun.onStartAnswered(true)
+        assertIs<WebDialog.Size>(page.state.dialog)
+        page.game.onSizeChosen(5)
+        assertEquals(GameMode.HIDDEN, page.state.modePicker)
+        assertEquals(5, page.state.side)
+        val run = assertNotNull(page.state.speedrun)
+        assertTrue(run.covered)
+        assertEquals("hidden", page.preferences.get("speedrun"))
     }
 
     @Test
     fun cancellingTheExplanationLeavesTheNormalGame() = webTest {
-        // TODO: 1. Start a normal game with three moves.
-        // TODO: 2. Pick `Hidden`.
-        // TODO: 3. Press `Cancel`.
-        // TODO: 4. The picker shows `Normal`.
-        // TODO: 5. The board and move count are unchanged.
+        val page = mid()
+        val tiles = page.state.tiles
+
+        page.pickMode(GameMode.HIDDEN)
+        page.game.speedrun.onStartAnswered(false)
+
+        assertEquals(GameMode.NORMAL, page.state.modePicker)
+        assertNull(page.state.speedrun)
+        assertEquals(tiles, page.state.tiles)
+        assertEquals(3, page.state.moves)
+        assertEquals(modeButton(GameMode.HIDDEN), page.state.focus)
+
+        page.game.speedrun.onMode(GameMode.HIDDEN, PickerControl.DROPDOWN)
+        page.game.onEscape()
+        assertEquals(Focus.ModePicker(PickerControl.DROPDOWN, GameMode.HIDDEN), page.state.focus)
     }
 
     @Test
     fun cancellingTheSizePickerKeepsTheRunningSpeedrun() = webTest {
-        // TODO: 1. Start a standard speedrun with one shift made.
-        // TODO: 2. Pick `Hidden`.
-        // TODO: 3. Press `Start speedrun`.
-        // TODO: 4. Wait 5 seconds.
-        // TODO: 5. Cancel the size picker.
-        // TODO: 6. The standard run continues, with its clock at 5 seconds.
+        val page = fresh()
+        page.switchSpeedrunOn()
+        page.game.onArrow(web.presentation.Arrow.RIGHT, 1)
+        val tiles = page.state.tiles
+
+        page.pickMode(GameMode.HIDDEN)
+        page.game.speedrun.onStartAnswered(true)
+        wait(5)
+        page.game.onSizeChosen(null)
+
+        assertEquals(GameMode.SPEEDRUN, page.state.modePicker)
+        assertEquals(tiles, page.state.tiles)
+        assertEquals("00:05", timer(page))
+        assertEquals(modeButton(GameMode.HIDDEN), page.state.focus)
+        assertEquals("on", page.preferences.get("speedrun"))
     }
 
     @Test
     fun switchingBetweenVariantsDropsTheRunWithoutAsking() = webTest {
-        // TODO: 1. Start a hidden run and reveal it.
-        // TODO: 2. Pick `Speedrun`.
-        // TODO: 3. The standard explanation opens.
-        // TODO: 4. Press `Start speedrun`.
-        // TODO: 5. The size picker opens with no save question.
-        // TODO: 6. After a size, the board is visible and the clock hasn't started.
+        val page = mid()
+        page.switchSpeedrunOn(5, GameMode.HIDDEN)
+        page.game.speedrun.onReveal()
+        // A store that refuses writes would ask about a save from Normal; between variants nothing is kept.
+        page.store.setException = IllegalStateException("quota")
+
+        page.pickMode(GameMode.SPEEDRUN)
+        assertEquals(standardDialog, page.state.dialog)
+        page.game.speedrun.onStartAnswered(true)
+
+        assertIs<WebDialog.Size>(page.state.dialog)
+        page.game.onSizeChosen(4)
+        assertEquals(GameMode.SPEEDRUN, page.state.modePicker)
+        val run = assertNotNull(page.state.speedrun)
+        assertEquals(false, run.covered)
+        assertNull(run.startedAt)
+        assertEquals(Focus.Board, page.state.focus)
     }
 
     @Test
     fun normalBringsTheKeptGameBackAfterBothVariants() = webTest {
-        // TODO: 1. Start a normal game with three moves.
-        // TODO: 2. Switch to `Speedrun`.
-        // TODO: 3. Switch to `Hidden`.
-        // TODO: 4. Pick `Normal`.
-        // TODO: 5. The first game is back with its three moves.
+        val page = mid()
+        val tiles = page.state.tiles
+
+        page.switchSpeedrunOn(5)
+        page.switchSpeedrunOn(3, GameMode.HIDDEN)
+        page.pickMode(GameMode.NORMAL)
+
+        assertNull(page.state.speedrun)
+        assertEquals(GameMode.NORMAL, page.state.modePicker)
+        assertEquals(tiles, page.state.tiles)
+        assertEquals(3, page.state.moves)
     }
 
     @Test
     fun aShareLinkLeavesHiddenForNormal() = webTest {
-        // TODO: 1. Start a hidden run.
-        // TODO: 2. Open a share link.
-        // TODO: 3. The picker shows `Normal`.
-        // TODO: 4. The link's board is visible.
+        val page = fresh()
+        page.switchSpeedrunOn(3, GameMode.HIDDEN)
+
+        page.changeLink(4, ONE_SHIFT_FROM_SOLVED)
+
+        assertNull(page.state.dialog)
+        assertNull(page.state.speedrun)
+        assertEquals(GameMode.NORMAL, page.state.modePicker)
+        assertEquals(shown(ONE_SHIFT_FROM_SOLVED), page.state.tiles)
+        assertEquals("off", page.preferences.get("speedrun"))
     }
 
     @Test
     fun aRememberedHiddenStartComesBackCovered() = webTest {
-        // TODO: 1. Switch to `Hidden`.
-        // TODO: 2. Reload the page.
-        // TODO: 3. The size picker opens with `Hidden` marked.
-        // TODO: 4. Pick a size.
-        // TODO: 5. The board is covered.
+        val page = fresh()
+        page.switchSpeedrunOn(5, GameMode.HIDDEN)
+
+        val again = WebHarness(backgroundScope, store = page.store).start()
+
+        assertIs<WebDialog.Size>(again.state.dialog)
+        assertEquals(GameMode.HIDDEN, again.state.modePicker)
+        assertTrue(again.frames.all { it.speedrun?.covered == true })
+        again.game.onSizeChosen(3)
+        assertEquals(3, again.state.side)
+        assertTrue(assertNotNull(again.state.speedrun).covered)
     }
 
     @Test
     fun focusAfterPickingNormalDependsOnHowItWasPicked() = webTest {
-        // TODO: 1. Start a hidden run.
-        // TODO: 2. Pick `Normal` with the pointer.
-        // TODO: 3. Focus is on the board.
-        // TODO: 4. Switch to `Hidden` again.
-        // TODO: 5. Pick `Normal` with a key.
-        // TODO: 6. Focus stays on the picker.
+        val page = mid()
+        page.switchSpeedrunOn(5, GameMode.HIDDEN)
+
+        page.pickMode(GameMode.NORMAL, byPointer = true)
+        assertEquals(Focus.Board, page.state.focus)
+
+        page.switchSpeedrunOn(5, GameMode.HIDDEN)
+        page.pickMode(GameMode.NORMAL)
+        assertEquals(modeButton(GameMode.NORMAL), page.state.focus)
     }
 }

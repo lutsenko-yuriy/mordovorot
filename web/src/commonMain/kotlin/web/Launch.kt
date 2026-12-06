@@ -20,6 +20,7 @@ import application.viewmodel.SessionTileLabels
 import application.viewmodel.TileLabelsPreference
 import application.viewmodel.SolutionScreen
 import application.viewmodel.Speedrun
+import application.viewmodel.SpeedrunVariant
 import application.viewmodel.UiRequestChannel
 import application.viewmodel.UnsavedProgress
 import application.viewmodel.buildGameViewModel
@@ -73,8 +74,9 @@ fun startWebGame(
     val tileLabels = SessionTileLabels(TileLabelsPreference(preferences))
     val language = SessionLanguage(LanguagePreference(preferences), browserLanguages, enabled = languages)
     val speedrunPreference = SpeedrunPreference(preferences)
-    val mode = Speedrun(on = speedrun && speedrunPreference.on(), countsCursorSteps = !touch)
-    trackAppLaunched(platform, layout, appVersion, host, tileLabels.effectivePreference.wireName, language.current.code, if (install.standalone) "standalone" else "browser", mode.on)
+    val remembered = speedrunPreference.variant().takeIf { speedrun }
+    val mode = Speedrun(on = remembered != null, countsCursorSteps = !touch, variant = remembered ?: SpeedrunVariant.STANDARD)
+    trackAppLaunched(platform, layout, appVersion, host, tileLabels.effectivePreference.wireName, language.current.code, if (install.standalone) "standalone" else "browser", remembered)
     val pressed = InputMethodAnalyticsService(platform) { pressedWith.inputMethod }
     val viewModel = buildGameViewModel(
         board, saves, pressed,
@@ -93,7 +95,7 @@ fun startWebGame(
     return WebGame(viewModel, pressed, renderer, scope, pressedWith, keyboardLayout, !touch, address, clipboard, updates, install, installOn, appVersion, ShareTogglePreference(preferences, "share_labels"), ShareTogglePreference(preferences, "share_progress"), TutorialPreference(preferences), tutorial, speedrunPreference, speedrun).also { it.start() }
 }
 
-fun trackAppLaunched(analytics: AnalyticsService, layout: Layout, appVersion: String, host: Host, tileLabels: String, language: String, displayMode: String, speedrun: Boolean) {
+fun trackAppLaunched(analytics: AnalyticsService, layout: Layout, appVersion: String, host: Host, tileLabels: String, language: String, displayMode: String, speedrun: SpeedrunVariant?) {
     analytics.track(
         "app_launched",
         mapOf(
@@ -103,7 +105,7 @@ fun trackAppLaunched(analytics: AnalyticsService, layout: Layout, appVersion: St
             "tile_labels" to tileLabels,
             "language" to language,
             "display_mode" to displayMode,
-            "speedrun" to speedrun,
-        ),
+            "speedrun" to (speedrun != null),
+        ) + speedrun?.let { mapOf("speedrun_variant" to it.wire) }.orEmpty(),
     )
 }

@@ -6,10 +6,19 @@ import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.currentTime
 import application.viewmodel.SpeedrunTime
 import web.presentation.Arrow
+import web.presentation.Focus
+import web.presentation.GameMode
+import web.presentation.PickerControl
 
-/** The speedrun switched on at [size] x [size] from the toggle: the explanation, Start speedrun and the size picker (GH-380). */
-internal fun WebHarness.switchSpeedrunOn(size: Int = 5) {
-    game.speedrun.onToggle()
+/** A pick on the mode picker's toggles, with a key unless [byPointer]. */
+internal fun WebHarness.pickMode(mode: GameMode, byPointer: Boolean = false) = game.speedrun.onMode(mode, byPointer = byPointer)
+
+/** The mode picker's [mode] button, as focus. */
+internal fun modeButton(mode: GameMode) = Focus.ModePicker(PickerControl.TOGGLES, mode)
+
+/** The speedrun switched on at [size] x [size] from the mode picker: the explanation, Start speedrun and the size picker (GH-380). */
+internal fun WebHarness.switchSpeedrunOn(size: Int = 5, mode: GameMode = GameMode.SPEEDRUN) {
+    pickMode(mode)
     game.speedrun.onStartAnswered(true)
     game.onSizeChosen(size)
 }

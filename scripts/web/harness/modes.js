@@ -60,7 +60,7 @@ async function startSpeedrun(win, board) {
         (await waitFor(() => win.document.querySelector(`[data-focus="${key}"]`), 2000))?.click();
         await settled(win);
     };
-    await press("speedrun");
+    await press("mode-select");
     await press("dialog-ok");
     await press(`size-${board}`);
 }

@@ -176,7 +176,7 @@ internal fun dialogElement(dialog: WebDialog, game: WebGame, motion: LabelMotion
                     button(texts().dialogs.save) { game.restart.onAnswered(ReplaySaveChoice.SAVE) }.focusKey(Focus.ReplaySaveSave),
                 ),
             )
-            WebDialog.Speedrun -> speedrunExplanation(game)
+            is WebDialog.Speedrun -> speedrunExplanation(dialog, game)
             WebDialog.SpeedrunSave -> speedrunSaveQuestion(game)
             is WebDialog.SpeedrunStats -> speedrunStats(dialog, game)
             WebDialog.GiveUp -> append(
