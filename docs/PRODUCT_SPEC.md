@@ -676,7 +676,7 @@ Web client only.
   player's own labels), skipping the restore prompt and size picker; the status line says `Started a
   shared NxN board.` and the address bar is cleaned. In a tab with unsaved moves, the game is autosaved first (GH-338), and `Open the shared
   board?` asks only if that failed or the board is solved.
-  - **A result in a link (GH-382):** a link with a speedrun's result (`&r=s83.48`: standard or hidden, whole seconds, moves) opens as the speedrun's race on that board, not as a game of the board (Feature 16); the link's labels and progress are ignored. A result the page can't read is ignored, and the link opens as above.
+  - **A result in a link (GH-382):** a link with a speedrun's result (`&r=s83.48`: standard or hidden, whole seconds, moves) opens as the speedrun's race on that board, not as a game of the board (Feature 16); the link's labels and progress are ignored. A result the page can't read is ignored, and the link opens as above. `Solved!`'s `[ Share ]` (Feature 16) makes such a link: the Share dialog titled `Share this result`, with the run's starting board (not the solved one) and its result, no toggles, a note naming the board's size and the time (a hidden start says the board is covered at the start), Copy link and Close.
   - **Tile labels in a link (GH-267):** when a link carries labels that differ from the ones the
     player would otherwise see, the board starts as above and `Use the sender's labels (Pairs)?` asks,
     with Yes focused, `For this game only: your next new game uses your own labels.` and `[ No ] [ Yes ]`.
@@ -821,6 +821,6 @@ A timed way to play in the browser, with a bigger board and nothing to distract.
 - **The clock** starts on the first input: a shift, a select key, or on a computer a press on a tile. It never pauses, for a dialog, a hidden tab or another app.
 - **Cursor steps** count the presses of a select key.
 - **New and Restart** ask nothing. New opens the size picker, where Cancel leaves the clock running. Restart gives the same starting board with the clock and counts at zero, and is live once the clock has started, even if only a selection started it.
-- **Solving** stops the clock and the board and opens `Solved!` with Time (`mm:ss`), Moves, Shifts and, on a computer, Cursor steps, with `[ New ] [ Close ]`. Close, Escape and a cancelled size picker leave the solved board, with focus on Restart, or on New in a hidden run.
+- **Solving** stops the clock and the board and opens `Solved!` with Time (`mm:ss`), Moves, Shifts and, on a computer, Cursor steps, with `[ New ] [ Share ] [ Close ]`. Share opens the result's Share dialog (Feature 12, GH-382); its Close and Escape return to `Solved!` with focus on Share. Close, Escape and a cancelled size picker leave the solved board, with focus on Restart, or on New in a hidden run.
 - **Analytics:** the GH-380 and GH-381 sections of `docs/ANALYTICS_EVENTS.md`.
 

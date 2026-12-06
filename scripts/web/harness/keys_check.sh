@@ -153,6 +153,9 @@ queries=(
   "report=keys&boards=3&mode=speedrun-solved&keys=Tab,Tab,Escape"
   "report=keys&boards=3&mode=speedrun-solved&keys=click:Close,r"
   "report=keys&boards=3&mode=speedrun-solved&keys=focus:dialog-ok,Enter,Escape"
+  # GH-382: Share on the stats opens the result dialog (no toggles); Escape and Close return to the stats with focus on Share; Tab passes New, Share, Close.
+  "report=keys&boards=3&mode=speedrun-solved&keys=Tab,Enter,Escape"
+  "report=keys&boards=3&mode=speedrun-solved&keys=focus:stats-share,Enter,click:Close,Tab,Tab,Tab"
   # GH-382: a result link opens the explanation with focus on Start speedrun; Enter starts the race on the board, Escape cancels to the size picker.
   "report=keys&mode=shared-result&keys=Enter,d"
   "report=keys&mode=shared-result&keys=Escape,Escape"
