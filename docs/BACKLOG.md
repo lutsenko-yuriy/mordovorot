@@ -8,7 +8,7 @@ The `## In Progress` section at the top is the one exception — it is maintaine
 
 ## In Progress
 
-- GH-382: Speedrun mode: share a result from the stats dialog (WU2/3 merged; WU3 pending)
+_(nothing in progress)_
 
 ---
 
