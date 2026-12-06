@@ -75,6 +75,9 @@ data class WebState(
     /** Whether the board is a hidden run's, not yet revealed (GH-381): the page draws a cover in its place. */
     val covered: Boolean get() = speedrun?.covered == true
 
+    /** The cover's words, naming the tap or the click and key that lift it (GH-381); `null` on a board in view. */
+    val coverLine: String? get() = with(texts().page) { if (computer) coverComputer else coverTouch }.takeIf { covered }
+
     /** Whether the page has [button] at all: a speedrun drops most (GH-380). */
     fun offers(button: ToolbarButton): Boolean = speedrun == null || button.inSpeedrun
 

@@ -32,6 +32,10 @@ interface PageTexts {
     val modeNormal: String
     val modeSpeedrun: String
     val modeHidden: String
+
+    /** The line on a hidden run's cover (GH-381), on touch and on a computer. */
+    val coverTouch: String
+    val coverComputer: String
     val replayPrev: String
     val replayNext: String
     val replayRestart: String

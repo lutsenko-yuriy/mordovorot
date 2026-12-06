@@ -25,6 +25,8 @@ object EnglishPageTexts : PageTexts {
     override val modeNormal = "Normal"
     override val modeSpeedrun = "Speedrun"
     override val modeHidden = "Hidden"
+    override val coverTouch = "Tap the board or press any button"
+    override val coverComputer = "Click the board or press any key"
     override val replayPrev = "◀ Prev"
     override val replayNext = "Next ▶"
     override val replayRestart = "↻ Restart"

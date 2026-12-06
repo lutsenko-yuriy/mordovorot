@@ -33,6 +33,7 @@ class WebHiddenStartScenarioTest {
 
         assertEquals("00:00", timer(page))
         assertTrue(page.state.covered)
+        assertEquals(texts().page.coverComputer, page.state.coverLine)
         assertNull(page.state.boardWords)
         assertEquals(emptyList(), page.state.home)
         assertFalse(page.state.arrowsEnabled)
@@ -59,10 +60,12 @@ class WebHiddenStartScenarioTest {
     fun aTapOnTheCoverRevealsAndStartsTheClock() = webTest {
         val page = WebHarness(backgroundScope, touch = true).startOn()
         page.switchSpeedrunOn(mode = GameMode.HIDDEN)
+        assertEquals(texts().page.coverTouch, page.state.coverLine)
 
         page.game.speedrun.onReveal()
 
         assertFalse(page.state.covered)
+        assertNull(page.state.coverLine)
         assertTrue(page.state.arrowsEnabled)
         assertNotNull(page.state.boardWords)
         assertEquals(0, page.state.moves)
