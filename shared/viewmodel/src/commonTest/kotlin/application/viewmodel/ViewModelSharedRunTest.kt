@@ -155,6 +155,18 @@ class ViewModelSharedRunTest {
     }
 
     @Test
+    fun `a board of no size the game offers, or no board, throws and changes nothing`() {
+        viewModel.startSharedSpeedrun(oneAway, SpeedrunVariant.STANDARD)
+
+        assertFailsWith<IllegalArgumentException> { viewModel.startSharedSpeedrun(intArrayOf(0, 1, 2, 3), SpeedrunVariant.HIDDEN) }
+        assertFailsWith<IllegalArgumentException> { viewModel.startSharedSpeedrun(IntArray(100) { it }, SpeedrunVariant.HIDDEN) }
+        assertFailsWith<IllegalArgumentException> { viewModel.startSharedSpeedrun(IntArray(9) { 0 }, SpeedrunVariant.HIDDEN) }
+
+        assertEquals(SpeedrunVariant.STANDARD, viewModel.speedrun()!!.variant)
+        assertEquals(1, events("speedrun_mode_changed").size)
+    }
+
+    @Test
     fun `a mode switch from the picker is not from a shared result`() {
         viewModel.switchSpeedrun(SpeedrunVariant.STANDARD, "mode_picker")
         viewModel.switchSpeedrun(null, "shared_link")

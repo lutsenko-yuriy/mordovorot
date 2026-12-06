@@ -53,8 +53,8 @@ internal class SpeedrunUseCase(
         return SharedResult(state.variant, SpeedrunTime.seconds(state.solvedMs!!), state.moves)
     }
 
-    /** [variant] `null` is Normal. A [trigger] `shared_link` is a link's start (GH-382): it abandons a started run even
-     *  of the same variant, though it changes no mode then. [fromSharedResult] is a result link's start. */
+    /** [variant] `null` is Normal. [fromSharedResult] is a result link's start (GH-382): it abandons a started run
+     *  even of the same variant, though it changes no mode then. */
     fun switch(variant: SpeedrunVariant?, trigger: String, fromSharedResult: Boolean = false) {
         val same = variant == speedrun.variant.takeIf { on }
         if (same && !fromSharedResult) return
