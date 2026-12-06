@@ -417,9 +417,9 @@ mouse play 1200x800 4x4 | Enter native -> focus board role grid name "Board" | d
 mouse play 1200x800 4x4 | Tab native -> focus arrow-right-0 role button name "Row 1 right" | dialog - | ring solid | keyboard yes | inert - | said -
 mouse play 1200x800 4x4 | start - -> focus board role grid name "Board" | dialog - | ring none | keyboard no | inert - | said "New 4x4 game"
 mouse play 1200x800 4x4 | click:Speedrun - -> focus dialog-ok role button name "Start speedrun" | dialog "Speedrun mode" | ring none | keyboard no | inert DIV.speedrun-corner DIV.stage DIV.panel DIV.language-picker FOOTER.footer | said -
-mouse play 1200x800 4x4 | Escape page -> focus speedrun role switch name "Speedrun" | dialog - | ring solid | keyboard yes | inert - | said -
+mouse play 1200x800 4x4 | Escape page -> focus mode-select role switch name "Speedrun" | dialog - | ring solid | keyboard yes | inert - | said -
 mouse play 1200x800 4x4 | start - -> focus board role grid name "Board" | dialog - | ring none | keyboard no | inert - | said "New 4x4 game"
-mouse play 1200x800 4x4 | focus:speedrun - -> focus speedrun role switch name "Speedrun" | dialog - | ring solid | keyboard no | inert - | said -
+mouse play 1200x800 4x4 | focus:mode-select - -> focus mode-select role switch name "Speedrun" | dialog - | ring solid | keyboard no | inert - | said -
 mouse play 1200x800 4x4 | Enter native -> focus dialog-ok role button name "Start speedrun" | dialog "Speedrun mode" | ring solid | keyboard yes | inert DIV.speedrun-corner DIV.stage DIV.panel DIV.language-picker FOOTER.footer | said -
 mouse play 1200x800 4x4 | Enter native -> focus size-4 role button name "4x4" | dialog "New game size" | ring solid | keyboard yes | inert DIV.speedrun-corner DIV.stage DIV.panel DIV.language-picker FOOTER.footer | said -
 mouse play 1200x800 4x4 | focus:size-3 - -> focus size-3 role button name "3x3" | dialog "New game size" | ring solid | keyboard yes | inert DIV.speedrun-corner DIV.stage DIV.panel DIV.language-picker FOOTER.footer | said -
@@ -430,10 +430,10 @@ mouse speedrun 1200x800 3x3 | start - -> focus board role grid name "Board" | di
 mouse speedrun 1200x800 3x3 | mouse:Speedrun - -> focus board role grid name "Board" | dialog - | ring none | keyboard no | inert - | said "New 3x3 game"
 mouse speedrun 1200x800 3x3 | d page -> focus board role grid name "Board" | dialog - | ring solid | keyboard yes | inert - | said -
 mouse speedrun 1200x800 3x3 | start - -> focus board role grid name "Board" | dialog - | ring none | keyboard no | inert - | said "New 3x3 game"
-mouse speedrun 1200x800 3x3 | focus:speedrun - -> focus speedrun role switch name "Speedrun" checked | dialog - | ring solid | keyboard no | inert - | said -
-mouse speedrun 1200x800 3x3 | Space native -> focus speedrun role switch name "Speedrun" | dialog - | ring solid | keyboard yes | inert - | said "New 3x3 game"
+mouse speedrun 1200x800 3x3 | focus:mode-select - -> focus mode-select role switch name "Speedrun" checked | dialog - | ring solid | keyboard no | inert - | said -
+mouse speedrun 1200x800 3x3 | Space native -> focus mode-select role switch name "Speedrun" | dialog - | ring solid | keyboard yes | inert - | said "New 3x3 game"
 mouse speedrun 1200x800 3x3 | Space native -> focus dialog-ok role button name "Start speedrun" | dialog "Speedrun mode" | ring solid | keyboard yes | inert DIV.speedrun-corner DIV.stage DIV.panel DIV.language-picker FOOTER.footer | said -
-mouse speedrun 1200x800 3x3 | Escape page -> focus speedrun role switch name "Speedrun" | dialog - | ring solid | keyboard yes | inert - | said -
+mouse speedrun 1200x800 3x3 | Escape page -> focus mode-select role switch name "Speedrun" | dialog - | ring solid | keyboard yes | inert - | said -
 mouse speedrun 1200x800 3x3 | start - -> focus board role grid name "Board" | dialog - | ring none | keyboard no | inert - | said "New 3x3 game"
 mouse speedrun 1200x800 3x3 | 2 page -> focus board role grid name "Board" | dialog - | ring solid | keyboard yes | inert - | said -
 mouse speedrun 1200x800 3x3 | 3 page -> focus board role grid name "Board" | dialog - | ring solid | keyboard yes | inert - | said -

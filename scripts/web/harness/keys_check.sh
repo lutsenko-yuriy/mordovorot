@@ -125,10 +125,10 @@ queries=(
   # GH-380: the Speedrun switch stands before the game. Its explanation opens on Start speedrun, and Escape returns to the switch.
   "report=keys&keys=click:Speedrun,Escape"
   # GH-380: from the keyboard, Start speedrun and a size leave focus on the board, where a select key works.
-  "report=keys&keys=focus:speedrun,Enter,Enter,focus:size-3,Enter,d,S-Tab"
+  "report=keys&keys=focus:mode-select,Enter,Enter,focus:size-3,Enter,d,S-Tab"
   # GH-380: a mouse click that switches the mode off gives the board focus, so its keys work; Space on the switch keeps focus there, to be pressed again.
   "report=keys&boards=3&mode=speedrun&keys=mouse:Speedrun,d"
-  "report=keys&boards=3&mode=speedrun&keys=focus:speedrun,Space,Space,Escape"
+  "report=keys&boards=3&mode=speedrun&keys=focus:mode-select,Space,Space,Escape"
   # GH-380: in the mode 1 and 4 and R work, the other digits do nothing, and Tab passes only New, Labels and what stands after them.
   "report=keys&boards=3&mode=speedrun&keys=2,3,5,6,7,8,9,1,Escape,4,Escape,r,focus:new,Tab,Tab"
   # GH-380: the stats open on New; Tab stays inside; Escape and Close leave focus on Restart, which R presses too; New opens the size picker.
