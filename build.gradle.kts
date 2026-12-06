@@ -16,5 +16,8 @@ plugins.withType<org.jetbrains.kotlin.gradle.targets.js.yarn.YarnPlugin> {
     the<org.jetbrains.kotlin.gradle.targets.js.yarn.YarnRootExtension>().apply {
         resolution("serialize-javascript", "^7.1.4")
         resolution("diff", "^8.0.4")
+        // GH-404: mocha 11 locks glob 10 and minimatch 9, whose advisories are fixed only in glob 14 and minimatch 11.
+        resolution("glob", "^14.0.6")
+        resolution("minimatch", "^11.0.8")
     }
 }
