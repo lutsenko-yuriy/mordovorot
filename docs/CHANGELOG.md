@@ -13,6 +13,12 @@ A record of all versioned releases. For planned work and known issues, see @docs
 - ...
 -->
 
+## [0.63.2] — 2026-12-06 (PR #401 merged)
+
+### Changed
+
+- GH-382 WU2/3: [wip] [app] opening a speedrun result link: its explanation names the friend's result and Start speedrun begins the link's board in the link's variant, with no size picker; Cancel changes nothing; with the kill switch off, or an unreadable result, the link opens as a plain game (`result_shared`)
+
 ## [0.63.1] — 2026-12-06 (PR #400 merged)
 
 ### Changed
