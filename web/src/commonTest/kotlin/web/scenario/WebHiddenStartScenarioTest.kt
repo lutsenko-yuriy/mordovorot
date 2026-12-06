@@ -1,14 +1,19 @@
 package web.scenario
 
 import application.viewmodel.GiveUpButton
+import kotlinx.coroutines.test.TestScope
 import application.viewmodel.RestartButton
 import web.presentation.Arrow
 import web.presentation.Focus
 import web.presentation.GameMode
+import web.presentation.KeyTarget
+import web.presentation.PickerControl
 import web.presentation.ToolbarButton
+import web.presentation.WebDialog
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertIs
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
@@ -72,39 +77,81 @@ class WebHiddenStartScenarioTest {
 
     @Test
     fun theRevealingKeyDoesNothingElse() = webTest {
-        // TODO: 1. Start a hidden run.
-        // TODO: 2. Press `d`.
-        // TODO: 3. The board shows.
-        // TODO: 4. The selected tile hasn't moved.
-        // TODO: 5. Press `d` again.
-        // TODO: 6. The selected tile moves.
+        val page = covered()
+        val selection = page.state.selection
+
+        assertTrue(page.press("d", Focus.Board))
+
+        assertFalse(page.state.covered)
+        assertEquals(selection, page.state.selection)
+        assertEquals(Focus.Board, page.state.focus)
+
+        // Held, it still does nothing else.
+        assertTrue(page.press("d", Focus.Board, repeat = true))
+        assertEquals(selection, page.state.selection)
+
+        page.press("d", Focus.Board)
+        assertEquals(selection!!.col + 1, page.state.selection!!.col)
+
+        // From nowhere the keys go on to the board; another control keeps focus.
+        val nowhere = covered()
+        nowhere.press("x")
+        assertEquals(Focus.Board, nowhere.state.focus)
+        val onNew = covered()
+        onNew.press("x", Focus.NewButton, target = KeyTarget.BUTTON)
+        assertFalse(onNew.state.covered)
+        assertNull(onNew.state.focus)
     }
 
     @Test
     fun anArrowKeyRevealsWithoutShifting() = webTest {
-        // TODO: 1. Start a hidden run.
-        // TODO: 2. Press an arrow key.
-        // TODO: 3. The board shows its starting tiles with `Moves: 0`.
+        val page = covered()
+        val tiles = page.state.tiles
+
+        page.press("ArrowRight", Focus.Board)
+
+        assertFalse(page.state.covered)
+        assertEquals(tiles, page.state.tiles)
+        assertEquals(0, page.state.moves)
     }
 
     @Test
     fun browserKeysLeaveTheBoardCovered() = webTest {
-        // TODO: 1. Start a hidden run.
-        // TODO: 2. Press Tab.
-        // TODO: 3. Press a Ctrl shortcut.
-        // TODO: 4. Press F5.
-        // TODO: 5. Press Escape.
-        // TODO: 6. The board is still covered.
+        val page = covered()
+
+        assertFalse(page.press("Tab", Focus.Board))
+        assertFalse(page.press("r", Focus.Board, modified = true))
+        assertFalse(page.press("F5", Focus.Board))
+        assertFalse(page.press("Escape", Focus.Board))
+        assertFalse(page.press("Shift", Focus.Board))
+        assertFalse(page.press("Enter", Focus.NewButton, target = KeyTarget.BUTTON))
+        assertFalse(page.press("d", Focus.ModePicker(PickerControl.DROPDOWN, GameMode.HIDDEN), target = KeyTarget.SELECT))
+        assertFalse(page.press("d", Focus.Board, repeat = true))
+
+        assertTrue(page.state.covered)
+        wait(3)
+        assertEquals("00:00", timer(page))
     }
 
     @Test
     fun newAndLabelsWorkUnderTheCover() = webTest {
-        // TODO: 1. Start a hidden run.
-        // TODO: 2. Press `4`.
-        // TODO: 3. The Labels dialog opens.
-        // TODO: 4. Close it.
-        // TODO: 5. Press Enter on the focused `New`.
-        // TODO: 6. The size picker opens over a still covered board.
+        val page = covered()
+
+        page.press("4", Focus.Board)
+        assertIs<WebDialog.Labels>(page.state.dialog)
+        page.game.onEscape()
+        assertTrue(page.state.covered)
+
+        // The browser turns Enter on the focused button into its click.
+        assertFalse(page.press("Enter", Focus.NewButton, target = KeyTarget.BUTTON))
+        page.game.onNew()
+        assertIs<WebDialog.Size>(page.state.dialog)
+        assertTrue(page.state.covered)
+        page.game.onEscape()
+
+        page.press("1", Focus.Board)
+        assertIs<WebDialog.Size>(page.state.dialog)
+        assertTrue(page.state.covered)
     }
 
     @Test
@@ -142,4 +189,6 @@ class WebHiddenStartScenarioTest {
         // TODO: 5. Press `Close`.
         // TODO: 6. Focus is on `New`.
     }
+
+    private fun TestScope.covered() = WebHarness(backgroundScope).startOn().apply { switchSpeedrunOn(mode = GameMode.HIDDEN) }
 }
