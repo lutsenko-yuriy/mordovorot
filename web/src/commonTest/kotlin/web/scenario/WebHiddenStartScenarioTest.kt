@@ -6,8 +6,11 @@ import application.viewmodel.RestartButton
 import web.presentation.Arrow
 import web.presentation.Focus
 import web.presentation.GameMode
+import web.presentation.KeyHint
 import web.presentation.KeyTarget
 import web.presentation.PickerControl
+import web.presentation.RESTART_KEY
+import texts.texts
 import web.presentation.ToolbarButton
 import web.presentation.WebDialog
 import kotlin.test.Test
@@ -156,11 +159,24 @@ class WebHiddenStartScenarioTest {
 
     @Test
     fun aRevealedRunHasNoRestart() = webTest {
-        // TODO: 1. Start a hidden run and reveal it.
-        // TODO: 2. Make one shift.
-        // TODO: 3. Press `R`.
-        // TODO: 4. The board and clock carry on.
-        // TODO: 5. The key hints don't mention `R`.
+        val page = covered()
+        val restartHint = KeyHint(RESTART_KEY, texts().keys.hintRestart)
+        assertFalse(restartHint in page.state.hints.orEmpty())
+        page.game.speedrun.onReveal()
+        page.game.onArrow(Arrow.LEFT, 0)
+        val tiles = page.state.tiles
+        wait(3)
+
+        page.press("r", Focus.Board)
+
+        assertNull(page.state.dialog)
+        assertEquals(tiles, page.state.tiles)
+        assertEquals(1, page.state.moves)
+        assertFalse(page.state.covered)
+        assertEquals("00:03", timer(page))
+        assertEquals(RestartButton.HIDDEN, page.state.restart)
+        assertFalse(restartHint in page.state.hints.orEmpty())
+        assertTrue(page.state.hints.orEmpty().isNotEmpty())
     }
 
     @Test
@@ -182,12 +198,20 @@ class WebHiddenStartScenarioTest {
 
     @Test
     fun closingTheStatsLeavesFocusOnNew() = webTest {
-        // TODO: 1. Reveal a hidden run one shift from solved.
-        // TODO: 2. Wait 3 seconds.
-        // TODO: 3. Make the last shift.
-        // TODO: 4. The stats show `00:03`.
-        // TODO: 5. Press `Close`.
-        // TODO: 6. Focus is on `New`.
+        val page = covered()
+        page.game.onNew()
+        page.game.onSizeChosen(4)
+        page.board.restoreState(ONE_SHIFT_FROM_SOLVED, 0)
+        page.game.speedrun.onReveal()
+        wait(3)
+
+        page.solveByArrow()
+
+        assertEquals("00:03", assertIs<WebDialog.SpeedrunStats>(page.state.dialog).time)
+        page.game.speedrun.onStatsAnswered(false)
+        assertNull(page.state.dialog)
+        assertTrue(page.state.solved)
+        assertEquals(Focus.NewButton, page.state.focus)
     }
 
     private fun TestScope.covered() = WebHarness(backgroundScope).startOn().apply { switchSpeedrunOn(mode = GameMode.HIDDEN) }

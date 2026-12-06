@@ -56,8 +56,8 @@ internal class WebSpeedrunFlows(
     /** The save question's answer. */
     fun onSaveAnswered(choice: ReplaySaveChoice) = modal.answer<WebDialog.SpeedrunSave, ReplaySaveChoice>(choice)
 
-    /** A shift solved the run: its stats, and New's size picker. */
-    fun onSolved() = game.runFlow(Focus.RestartButton) { showStats() }
+    /** A shift solved the run: its stats, and New's size picker. Close leaves focus on Restart, or on New in a hidden run, which has none (GH-381). */
+    fun onSolved() = game.runFlow(if (viewModel.speedrun()?.variant == SpeedrunVariant.HIDDEN) Focus.NewButton else Focus.RestartButton) { showStats() }
 
     /** The stats' answer: `true` is New, `false` Close. */
     fun onStatsAnswered(again: Boolean) = modal.answer<WebDialog.SpeedrunStats, Boolean>(again)
