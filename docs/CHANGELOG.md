@@ -13,6 +13,12 @@ A record of all versioned releases. For planned work and known issues, see @docs
 - ...
 -->
 
+## [0.62.4] — 2026-12-06 (PR #393 merged)
+
+### Changed
+
+- GH-381 WU4/5: [wip] [app] the mode picker (Normal / Speedrun / Hidden, three buttons or a dropdown) replaces the Speedrun switch, and a hidden run's board stays under a cover until it is tapped or a key is pressed
+
 ## [0.62.3] — 2026-12-06 (PR #392 merged)
 
 ### Changed

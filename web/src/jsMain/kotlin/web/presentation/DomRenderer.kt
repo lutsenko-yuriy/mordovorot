@@ -20,7 +20,7 @@ class DomRenderer(
     private val root: HTMLElement,
     private val announcer: DomAnnouncer?,
     pickerHost: HTMLElement? = null,
-    speedrunHost: HTMLElement? = null,
+    modeHost: HTMLElement? = null,
     clock: () -> Long,
 ) : WebRenderer {
 
@@ -40,10 +40,8 @@ class DomRenderer(
     /** The language picker (GH-275), kept across frames like the footer. */
     private val picker = pickerHost?.let { DomLanguagePicker(it) { language, control, byPointer -> game.language.onLanguage(language, control, byPointer) } }
 
-    /** The Speedrun switch (GH-380), kept across frames as the picker is. */
-    private val speedrunToggle = speedrunHost?.let { DomSpeedrunToggle(it) { byPointer ->
-        game.speedrun.onMode(if (game.speedrun.on) GameMode.NORMAL else GameMode.SPEEDRUN, PickerControl.DROPDOWN, byPointer)
-    } }
+    /** The mode picker (GH-381), kept across frames as the language picker is. */
+    private val modePicker = modeHost?.let { DomModePicker(it) { mode, control, byPointer -> game.speedrun.onMode(mode, control, byPointer) } }
 
     private val timer = DomSpeedrunTimer(clock)
 
@@ -56,16 +54,7 @@ class DomRenderer(
 
     private class Slide(val start: LineOffset, val startedAt: Double)
 
-    /** Mordie's line, or its [ending] once solved. */
-    private data class MordieLine(val text: String, val ending: Boolean)
-
-    /** Mordie's lines come and go like chat messages. */
-    private val feed = MessageFeed<MordieLine>(MORDIE_OUT_MS, MORDIE_IN_MS)
-
-    /** This frame's Moves, Mordie's spot and toolbar: the feed measures how far its lines travel. */
-    private var moves: Element? = null
-    private var mordie: Element? = null
-    private var toolbar: Element? = null
+    private val mordie = DomMordie()
 
     init {
         root.className = "app"
@@ -89,21 +78,15 @@ class DomRenderer(
         motion.start(before, state, reducedMotion())
         motion.slideRemainingMs()?.let(::settleAfter)
         val now = window.performance.now()
-        // At once while the system asks for less motion, which can change with the tab open.
-        val still = reducedMotion()
-        feed.outMs = if (still) 0.0 else MORDIE_OUT_MS
-        feed.inMs = if (still) 0.0 else MORDIE_IN_MS
-        val line = state.mordie?.let { MordieLine(it, ending = state.solved) }
-        // The same line in another language is swapped in place, not risen out and in as a new one (GH-275).
-        if (line != null && before != null && state.language != before.language) feed.replace(line) else feed.show(line, now)
+        mordie.show(state, before, now, reducedMotion())
         if (state.language != before?.language) {
             document.documentElement?.setAttribute("lang", state.language.code)
             document.title = texts().page.title
             picker?.show(state.language, texts().page.language)
         }
         // After a change of language, so its word is the new one.
-        speedrunToggle?.show(state.modePicker?.let { it != GameMode.NORMAL }, texts().page.speedrunToggle)
-        if (feed.moving(now)) schedule()
+        modePicker?.show(state.modePicker, texts().page)
+        if (mordie.moving(now)) schedule()
         if (before != null && state.keepsBoardFrom(before)) {
             redrawAroundBoard(state, now)
             return
@@ -113,7 +96,7 @@ class DomRenderer(
         // the Save dialog is open, so typing only updates the warning.
         if (dialog is WebDialog.Save && saveWarning != null) {
             saveWarning?.textContent = dialog.warning ?: ""
-            drawMordie(now)
+            mordie.draw(now)
             return
         }
         saveWarning = null
@@ -141,7 +124,7 @@ class DomRenderer(
         // takes another's place (Load -> Delete 'foo'?, GH-251).
         val reopened = dialog != null && before?.dialog != null
         dialog?.let { root.append(element("div", if (reopened) "overlay shown" else "overlay").apply { append(dialogElement(it, game, motion) { warning -> saveWarning = warning }) }) }
-        drawMordie(now)
+        mordie.draw(now)
         setBehindDialog(root, dialog != null)
         applyFocus(root, state.focus, focused) { fallbackFocus(it, state) }
     }
@@ -155,7 +138,7 @@ class DomRenderer(
         state.solution?.let { root.querySelector(".steps")?.replaceWith(stepList(it)) }
         root.querySelector(".panel")?.replaceWith(panel(state))
         placeSteps(state, stepsScroll)
-        drawMordie(now)
+        mordie.draw(now)
         applyFocus(root, state.focus, focused) { fallbackFocus(it, state) }
     }
 
@@ -169,10 +152,10 @@ class DomRenderer(
                     textContent = if (state.movesShown) texts().page.movesCounter(state.moves) else ""
                     timer.draw(state.speedrun)?.let { append(" ", it) }
                 })
-            }.also { moves = it },
-            element("div", "mordie").apply { append(element("div", "line")) }.also { mordie = it },
+            }.also { mordie.moves = it },
+            element("div", "mordie").apply { append(element("div", "line")) }.also { mordie.spot = it },
             *listOfNotNull(state.solution?.let { replayButtons(it, { game }, dialogOpen) }, giveUpRow(state, { game }, dialogOpen)).toTypedArray(),
-            state.guidance?.let { guidancePanel(it, state) { game }.also { panel -> toolbar = panel } } ?: toolbarRow(state) { game }.also { toolbar = it },
+            state.guidance?.let { guidancePanel(it, state) { game }.also { panel -> mordie.toolbar = panel } } ?: toolbarRow(state) { game }.also { mordie.toolbar = it },
             text("status", state.status ?: ""),
         )
     }
@@ -205,34 +188,6 @@ class DomRenderer(
         val bottom = top + step.offsetHeight
         if (top < steps.scrollTop) steps.scrollTop = top
         if (bottom > steps.scrollTop + steps.clientHeight) steps.scrollTop = bottom - steps.clientHeight
-    }
-
-    /** Mordie's spot as the feed has it at [time]: a leaving line rises towards Moves; an arriving
-     *  one rises from under the toolbar when it is beside Mordie (wide), else from just below. */
-    private fun drawMordie(time: Double) {
-        val spot = mordie ?: return
-        val line = spot.firstElementChild as? HTMLElement ?: return
-        val frame = feed.at(time)
-        val message = frame.message
-        if (line.getAttribute("data-text") != message?.toString()) {
-            line.setAttribute("data-text", message.toString())
-            line.clear()
-            line.className = if (message?.ending == true) "line ending" else "line"
-            when {
-                message == null -> {}
-                message.ending -> line.textContent = message.text
-                else -> line.append(element("span", "name").apply { textContent = texts().page.mordieName }, " ${message.text}")
-            }
-        }
-        val place = spot.getBoundingClientRect()
-        val distance = when {
-            frame.rise < 0 -> moves?.let { place.top - it.getBoundingClientRect().top } ?: 0.0
-            frame.rise > 0 && window.matchMedia("(orientation: landscape)").matches ->
-                toolbar?.let { it.getBoundingClientRect().bottom - place.top } ?: 0.0
-            else -> place.height
-        }
-        line.style.transform = "translateY(${frame.rise * distance}px)"
-        line.style.opacity = frame.alpha.toString()
     }
 
     /** Eases the line a shift moved into place: one tile after an arrow, a key or a replay shift, the rest
@@ -277,8 +232,8 @@ class DomRenderer(
             val state = shown
             if (state != null) board.redrawTiles(state, offset)
         }
-        drawMordie(time)
-        if (slide != null || feed.moving(time)) schedule()
+        mordie.draw(time)
+        if (slide != null || mordie.moving(time)) schedule()
     }
 
     /** The current slide's offset, before its next animation frame. */
@@ -289,7 +244,5 @@ class DomRenderer(
         const val SLIDE_MS = 160.0
         /** Past the slide's end, so that the redraw finds it over. */
         const val SETTLE_MARGIN_MS = 30
-        const val MORDIE_OUT_MS = 220.0
-        const val MORDIE_IN_MS = 340.0
     }
 }

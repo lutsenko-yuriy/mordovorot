@@ -122,13 +122,31 @@ queries=(
   "report=keys&install=prompt&keys=click:Labels,Tab,Escape"
   # GH-360: Enter on the entry fires the prompt; focus is on the board after, and Tab goes on from there.
   "report=keys&install=prompt&keys=focus:install,Enter,Tab"
-  # GH-380: the Speedrun switch stands before the game. Its explanation opens on Start speedrun, and Escape returns to the switch.
+  # GH-380, GH-381: the mode picker stands before the game. Speedrun's explanation opens on Start speedrun, and Escape returns to its toggle.
   "report=keys&keys=click:Speedrun,Escape"
   # GH-380: from the keyboard, Start speedrun and a size leave focus on the board, where a select key works.
-  "report=keys&keys=focus:mode-select,Enter,Enter,focus:size-3,Enter,d,S-Tab"
-  # GH-380: a mouse click that switches the mode off gives the board focus, so its keys work; Space on the switch keeps focus there, to be pressed again.
-  "report=keys&boards=3&mode=speedrun&keys=mouse:Speedrun,d"
-  "report=keys&boards=3&mode=speedrun&keys=focus:mode-select,Space,Space,Escape"
+  "report=keys&keys=focus:mode-speedrun,Enter,Enter,focus:size-3,Enter,d,S-Tab"
+  # GH-380: a mouse click that switches the mode off gives the board focus, so its keys work; Space on a toggle keeps focus there, to be pressed again.
+  "report=keys&boards=3&mode=speedrun&keys=mouse:Normal,d"
+  "report=keys&boards=3&mode=speedrun&keys=focus:mode-normal,Space,focus:mode-speedrun,Space,Escape"
+  # GH-381: on a phone the dropdown is the picker (the toggles are hidden): named Mode.
+  "report=keys&sizes=390x844&keys=focus:mode-select"
+  # GH-381: Hidden: Space on its toggle opens its explanation, and Escape returns to the toggle; Start and a size leave the board covered, focus on the cover.
+  "report=keys&keys=focus:mode-hidden,Space,Escape"
+  "report=keys&keys=focus:mode-hidden,Enter,Enter,focus:size-3,Enter"
+  "report=keys&keys=mouse:Hidden,click:Start speedrun,click:3x3"
+  # GH-381: on the cover Tab goes to New, then Labels; the digits that open a dialog, and Enter on New, leave it covered.
+  "report=keys&boards=3&mode=hidden&keys=Tab,Tab"
+  "report=keys&boards=3&mode=hidden&keys=focus:new,Enter,Escape,4,Escape"
+  # GH-381: a key uncovers the board without moving the selection; the next one moves it; the system's keys leave it covered.
+  "report=keys&boards=3&grid=1&mode=hidden&keys=d,d"
+  "report=keys&boards=3&grid=1&mode=hidden&keys=Enter,Space"
+  "report=keys&boards=3&mode=hidden&keys=MediaPlayPause,F5,Tab"
+  # GH-381: Space on Normal leaves a hidden run with no question, and the board comes back.
+  "report=keys&boards=3&mode=hidden&keys=focus:mode-normal,Space"
+  # GH-381: a hidden run's stats open on New too; Close leaves focus on New, as the run has no Restart.
+  "report=keys&boards=3&mode=hidden-solved&keys=Tab,Escape"
+  "report=keys&boards=3&mode=hidden-solved&keys=click:Close,Tab"
   # GH-380: in the mode 1 and 4 and R work, the other digits do nothing, and Tab passes only New, Labels and what stands after them.
   "report=keys&boards=3&mode=speedrun&keys=2,3,5,6,7,8,9,1,Escape,4,Escape,r,focus:new,Tab,Tab"
   # GH-380: the stats open on New; Tab stays inside; Escape and Close leave focus on Restart, which R presses too; New opens the size picker.
@@ -151,7 +169,7 @@ log="$(cd "$project" && ./gradlew -q :web:jsBrowserDistribution 2>&1)" || {
 # on grid lines (GH-167): the numbers and phonetic letters said and counted, and which of the first
 # row's cells are in place.
 actual="$("$here/measure.sh" "${queries[@]}" | perl -pe '
-  s/Solved in \K\d+ moves?/N moves/ if /^\S+ speedrun/;
+  s/Solved in \K\d+ moves?/N moves/ if /^\S+ (?:speedrun|hidden)/;
   s/said "[^"]*\bNow \K\d+/N/;
   s/(said "[^"]*\bNow )[a-z-]+(?=")/${1}W/;
   s/said "\KRow 1: [^"]*(?=")/BOARD/ unless /\| grid (?:table|grid) /;

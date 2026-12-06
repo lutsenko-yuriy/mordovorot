@@ -20,7 +20,6 @@ object GermanPageTexts : PageTexts {
     override val tutorialControls = "Steuerung"
     override val tutorialLabels = "Beschriftung"
     override val tutorialSkip = "Überspringen"
-    override val speedrunToggle = "Speedrun"
     override val modePicker = "Modus"
     override val modeNormal = "Normal"
     override val modeSpeedrun = "Speedrun"

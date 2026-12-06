@@ -20,7 +20,6 @@ object EnglishPageTexts : PageTexts {
     override val tutorialControls = "Controls"
     override val tutorialLabels = "Labels"
     override val tutorialSkip = "Skip"
-    override val speedrunToggle = "Speedrun"
     override val modePicker = "Mode"
     override val modeNormal = "Normal"
     override val modeSpeedrun = "Speedrun"
