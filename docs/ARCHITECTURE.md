@@ -683,7 +683,9 @@ time rewrites only itself (`DomSpeedrunTimer`), and the app's `speedrun` class s
 with `switchSpeedrun(variant, …)` (`null` is Normal), and `SpeedrunState.covered` until
 `revealSpeedrun()` starts the clock; while covered the viewmodel takes no shift, cursor step or
 tile press, and a hidden run has no Restart. On the web the mode flows, the remembered variant
-(`SpeedrunPreference`) and the events are in. The page part is planned: `DomModePicker`
+(`SpeedrunPreference`) and the events are in, and so is the covered run: `WebState.covered` and
+`coverLine`, `WebGame.playable`, `WebSpeedrunFlows.onReveal`, and `WebKeys.reveals`, which reads
+the focused control's kind from `KeyPress.target` (`DomPlayKeys`). The page part is planned: `DomModePicker`
 replaces `DomSpeedrunToggle`, `DomCover` stands in the board's place with no tiles under it, and
 the Mordie feed's drawing moves from `DomRenderer` to `DomMordie`.
 

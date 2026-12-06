@@ -4,7 +4,7 @@ Web client only: the page, its footer, drag, large boards and the public site. P
 
 | Term | Definition | Code symbol |
 |---|---|---|
-| Cover | Web client only: what hides the whole board in a Hidden start run until it starts; it is also the start control (GH-381) | `SpeedrunState.covered` |
+| Cover | Web client only: what hides the whole board in a Hidden start run until it starts; it is also the start control (GH-381) | `WebState.covered`, `WebState.coverLine` |
 | Cursor steps | Web client only: the Speedrun stat counting the presses that moved the Selected tile; not shown on touch, which has no selection (GH-380) | `SpeedrunRun.cursorSteps` |
 | Drag | Web client only: pressing on a tile and dragging slides its row (horizontal drag) or column (vertical drag) under the pointer, snapping to whole tiles on release. Each tile of distance is one shift; the whole drag is one move (GH-110) | `LineDrag` |
 | Footer | Web client only: one muted line at the bottom of the page with the app version and the Loopover credit (Cary Huang, links to the original and loopover.xyz) (GH-111), and the install entry or update notice when one shows | — |
