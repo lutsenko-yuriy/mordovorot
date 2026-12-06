@@ -26,8 +26,8 @@ object GermanMordieTexts : MordieTexts {
     override fun endingMachine(mine: Int, yours: Int) =
         "Ich habe ${germanMoves(mine)} gebraucht und du ${germanMoves(yours)}! Bist du etwa eine Maschine?"
 
-    override fun solutionSolved(moves: Int) = "Rätsel gelöst in ${germanMoves(moves, dative = true)}."
-    override val solutionNotStarted = "Dieses Rätsel ist noch unberührt."
-    override fun solutionStopped(moves: Int) = "Aufgehört nach ${germanMoves(moves, dative = true)}."
+    override fun solutionSolved(moves: Int) = "Du hast es in ${germanMoves(moves, dative = true)} gelöst."
+    override val solutionNotStarted = "Du hast dieses Brett noch nicht probiert."
+    override fun solutionStopped(moves: Int) = "Du hast nach ${germanMoves(moves, dative = true)} aufgehört."
     override fun solutionHere(length: Int) = "So habe ich es in ${germanMoves(length, dative = true)} gelöst!"
 }

@@ -38,7 +38,7 @@ object RussianStatusTexts : StatusTexts {
         "Имя сохранения не может содержать пробелы, поэтому «$name» не сохранено. Выбери другое имя."
     override val linkCopied = "Ссылка скопирована."
     override val copyFailed = "Не удалось скопировать ссылку. Она выделена, так что можно скопировать её вручную."
-    override fun startedShared(side: Int) = "Открыта общая доска ${side}x$side."
+    override fun startedShared(side: Int) = "Запущена общая доска ${side}x$side."
 
     override fun linkUnsupportedSize(side: Int, min: Int, max: Int) =
         "Доска по этой ссылке ${side}x$side, а игра поддерживает от ${min}x$min до ${max}x$max."

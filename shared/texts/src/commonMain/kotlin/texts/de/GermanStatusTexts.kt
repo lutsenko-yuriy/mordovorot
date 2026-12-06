@@ -6,13 +6,13 @@ object GermanStatusTexts : StatusTexts {
     override fun saved(name: String) = "Gespeichert als „$name“."
     override fun saveFailed(name: String) = "„$name“ konnte nicht gespeichert werden. Vielleicht ist der Browser-Speicher voll oder deaktiviert."
     override fun saveNameRejected(name: String) =
-        "Ein Speichername darf nicht leer sein und weder Schrägstrich noch „..“ enthalten, deshalb wurde „$name“ nicht gespeichert. Wähle einen anderen Namen."
+        "Der Name eines Speicherstands darf nicht leer sein und weder Schrägstrich noch „..“ enthalten, deshalb wurde „$name“ nicht gespeichert. Wähle einen anderen Namen."
     override fun loaded(name: String) = "„$name“ geladen."
     override val backToYourGame = "Zurück zu deinem Spiel."
     override val gameNotReturned = "Dein Spiel ließ sich nicht zurückholen."
     override fun loadFailed(name: String) = "„$name“ konnte nicht geladen werden. Versuche es noch einmal."
     override fun saveDamaged(name: String) = "„$name“ ist beschädigt und lässt sich nicht laden. Du kannst es unter „Laden“ löschen."
-    override val saveFromNewerVersion = "Dieser Spielstand wurde mit einer neueren Version des Spiels erstellt. Bitte lade die Seite neu, um zu aktualisieren."
+    override val saveFromNewerVersion = "Dieser Speicherstand wurde mit einer neueren Version des Spiels erstellt. Bitte lade die Seite neu, um zu aktualisieren."
 
     override fun noSaveNamed(name: String, saves: String) = "Es gibt keinen Speicherstand „$name“. $saves"
     override val couldNotListSaves = "Deine Speicherstände konnten nicht angezeigt werden."
@@ -35,10 +35,10 @@ object GermanStatusTexts : StatusTexts {
     override fun alreadyDeleted(name: String) = "„$name“ ist schon gelöscht."
     override fun couldNotDelete(name: String) = "„$name“ konnte nicht gelöscht werden. Versuche es noch einmal."
     override fun saveNameHasSpaces(name: String) =
-        "Ein Speichername darf keine Leerzeichen enthalten, deshalb wurde „$name“ nicht gespeichert. Wähle einen anderen Namen."
+        "Der Name eines Speicherstands darf keine Leerzeichen enthalten, deshalb wurde „$name“ nicht gespeichert. Wähle einen anderen Namen."
     override val linkCopied = "Link kopiert."
     override val copyFailed = "Der Link konnte nicht kopiert werden. Er ist markiert, du kannst ihn von Hand kopieren."
-    override fun startedShared(side: Int) = "Geteiltes ${side}x$side-Brett geöffnet."
+    override fun startedShared(side: Int) = "Geteiltes ${side}x$side-Brett gestartet."
 
     override fun linkUnsupportedSize(side: Int, min: Int, max: Int) =
         "Das Brett in diesem Link ist ${side}x$side, das Spiel unterstützt ${min}x$min bis ${max}x$max."
