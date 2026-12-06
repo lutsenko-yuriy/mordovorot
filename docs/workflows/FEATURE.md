@@ -105,6 +105,7 @@ behaviour beyond a literal value, it is not trivial — use the full workflow in
    - `docs/PRODUCT_SPEC.md` — functionality added, removed, or changed
    - `docs/ARCHITECTURE.md` — code structure or dependencies changed
    - `docs/VERSIONING.md` — versioning process impacted
+   - **Sweep for what is now untrue.** Grep `docs/` (`PRODUCT_SPEC.md`, `ARCHITECTURE.md`, `glossary/`) for the names and terms of what the change removes, turns off or alters, and fix every line that still describes the old behaviour. Turning something off counts: GH-381's WU5 disabled GH-380's glides and left the spec and architecture text saying they run, until the audit found it.
 7. **Keep the version file in sync with `docs/CHANGELOG.md`.** Before committing, check that the version name in sync with the latest numbered entry in `CHANGELOG.md`. If a new changelog entry was added in this PR/MR and it carries a user-facing/app-changing tag, update the version file accordingly. Do not touch the build number if CI manages it automatically.
 
    **Never commit a CHANGELOG entry with no classification tag if your project's `docs/VERSIONING.md` requires one.**
