@@ -72,6 +72,12 @@ data class WebState(
     /** The change this frame glides into (GH-380), one-time like [focus]. */
     val glide: Glide? = null,
 ) {
+    /** Whether the board is a hidden run's, not yet revealed (GH-381): the page draws a cover in its place. */
+    val covered: Boolean get() = speedrun?.covered == true
+
+    /** The cover's words, naming the tap or the click and key that lift it (GH-381); `null` on a board in view. */
+    val coverLine: String? get() = with(texts().page) { if (computer) coverComputer else coverTouch }.takeIf { covered }
+
     /** Whether the page has [button] at all: a speedrun drops most (GH-380). */
     fun offers(button: ToolbarButton): Boolean = speedrun == null || button.inSpeedrun
 
@@ -91,11 +97,11 @@ data class WebState(
      *  has VoiceOver say the board over the live region, or keep saying the tile just left (GH-171). A new language
      *  rebuilds it, so its `Board` name and Read board text are reworded (GH-275), and so do other labels, so
      *  the board's class for Cyrillic pairs follows them (GH-313: a link or a load can change them with no dialog). So does a speedrun coming or going,
-     *  as the page's own class for it is set with a rebuild (GH-380). */
+     *  as the page's own class for it is set with a rebuild (GH-380). So does a cover coming or going (GH-381). */
     fun keepsBoardFrom(before: WebState): Boolean =
         language == before.language && labels == before.labels && boardFocusable && before.boardFocusable && dialog == null && before.dialog == null &&
             side == before.side && solved == before.solved && (solution == null) == (before.solution == null) &&
-            (guidance == null) == (before.guidance == null) && (speedrun == null) == (before.speedrun == null)
+            (guidance == null) == (before.guidance == null) && (speedrun == null) == (before.speedrun == null) && covered == before.covered
 
     /** Whether this frame's board plays the solve: the frame after [before] that won, and the one that opens a speedrun's stats
      *  straight after it, which rebuilds the board before the solve has played (GH-380). */
@@ -111,7 +117,7 @@ data class WebState(
     /** Read board's words during play (GH-167), `null` off play. */
     val boardWords: String? get() = if (arrowsEnabled) Announcements.board(tileTexts, home, side) else null
 
-    val arrowsEnabled: Boolean get() = !solved && solution == null
+    val arrowsEnabled: Boolean get() = !solved && solution == null && !covered
     val movesShown: Boolean get() = solution == null
 }
 

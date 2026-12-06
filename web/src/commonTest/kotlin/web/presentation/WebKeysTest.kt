@@ -2,6 +2,8 @@ package web.presentation
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 import kotlin.test.assertNull
 import application.viewmodel.BoardKey
 import application.viewmodel.Direction
@@ -29,6 +31,27 @@ class WebKeysTest {
     fun `modifier keys, IME composition and a held digit are nothing`() {
         assertNull(key(KeyPress("1", modified = true)))
         assertNull(key(KeyPress("1", repeat = true)))
+    }
+
+    /** GH-381: which keys uncover a hidden run's board. */
+    @Test
+    fun `any key uncovers a board, but for the browser's, a control's and New's and Labels' digits`() {
+        val revealing = listOf("a", "R", "x", "!", "Enter", " ", "ArrowUp", "Backspace", "Home", "0", "2", "3", "5", "6", "7", "8", "9", "F")
+        for (key in revealing) assertTrue(WebKeys.reveals(KeyPress(key)), key)
+
+        val kept = listOf("Tab", "Escape", "1", "4", "Shift", "Control", "Alt", "AltGraph", "Meta", "CapsLock", "NumLock", "ScrollLock", "F1", "F5", "F12")
+        for (key in kept) assertFalse(WebKeys.reveals(KeyPress(key)), key)
+
+        // Keys the system uses, which Windows and Linux send the page too.
+        val system = listOf("AudioVolumeUp", "AudioVolumeDown", "AudioVolumeMute", "MediaPlayPause", "MediaTrackNext", "BrowserBack",
+            "BrowserSearch", "LaunchMail", "LaunchApplication1", "ContextMenu", "PrintScreen", "Unidentified")
+        for (key in system) assertFalse(WebKeys.reveals(KeyPress(key)), key)
+
+        assertFalse(WebKeys.reveals(KeyPress("d", modified = true)))
+        assertFalse(WebKeys.reveals(KeyPress("d", repeat = true)))
+        for (key in listOf("d", "Enter", "ArrowDown")) assertFalse(WebKeys.reveals(KeyPress(key, target = KeyTarget.SELECT)), key)
+        for (key in listOf("Enter", " ")) assertFalse(WebKeys.reveals(KeyPress(key, target = KeyTarget.BUTTON)), key)
+        assertTrue(WebKeys.reveals(KeyPress("d", target = KeyTarget.BUTTON)))
     }
 
     @Test

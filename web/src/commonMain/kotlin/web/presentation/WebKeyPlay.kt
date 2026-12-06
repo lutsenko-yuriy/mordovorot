@@ -23,10 +23,20 @@ internal class WebKeyPlay(
     /** Whether the outlines show: after a select or shift key, until a press on a tile or an arrow (GH-287). Kept across a new game and a load. */
     private var outlined = false
 
+    /** The key that uncovered a hidden run's board (GH-381), until another press: held, it does nothing else. */
+    private var revealedBy: String? = null
+
     /** A dialog a digit opens gives focus back to the control keyed [from]. */
     fun onKey(press: KeyPress, from: String?): Boolean {
         pressedWith.key()
         if (!game.idle) return false
+        if (press.repeat && press.key == revealedBy) return true
+        revealedBy = null
+        if (viewModel.speedrun()?.covered == true && WebKeys.reveals(press)) {
+            revealedBy = press.key
+            game.speedrun.onReveal(from)
+            return true
+        }
         val boardFocused = from == Focus.Board.key
         val onSolution = boardFocused && viewModel.solution() != null
         when (val key = WebKeys.pageKey(press, computer, game.controls.layout, boardFocused && game.playable, onSolution)) {

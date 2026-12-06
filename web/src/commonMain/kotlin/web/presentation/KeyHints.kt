@@ -19,9 +19,9 @@ internal object KeyHints {
         }
     }
 
-    /** A speedrun's (GH-380): its toolbar's keys, then the board's. */
-    fun speedrun(layout: KeyboardLayout): List<KeyHint> = with(texts().keys) {
-        listOf(KeyHint("${ToolbarButton.NEW.digit}", hintNew), KeyHint("${ToolbarButton.LABELS.digit}", hintLabels), KeyHint(RESTART_KEY, hintRestart))
+    /** A speedrun's (GH-380): its toolbar's keys, then the board's. A hidden run has no [restart] (GH-381). */
+    fun speedrun(layout: KeyboardLayout, restart: Boolean): List<KeyHint> = with(texts().keys) {
+        listOfNotNull(KeyHint("${ToolbarButton.NEW.digit}", hintNew), KeyHint("${ToolbarButton.LABELS.digit}", hintLabels), KeyHint(RESTART_KEY, hintRestart).takeIf { restart })
     } + board(layout)
 
     /** The key that moves the selection [direction] (GH-290), as the tutorial names it: the letter, then the arrow where it works too. */

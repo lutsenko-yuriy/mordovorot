@@ -38,6 +38,15 @@ class WebStateSelectionTest {
         assertTrue(run.copy(speedrun = run.speedrun?.copy(startedAt = 5, shifts = 1)).keepsBoardFrom(run))
     }
 
+    /** GH-381: the cover gives way to the board's own element, which has to be built. */
+    @Test
+    fun `revealing a covered board rebuilds it`() {
+        val covered = shown.copy(speedrun = SpeedrunState(startedAt = null, solvedMs = null, moves = 0, shifts = 0, cursorSteps = 0, variant = SpeedrunVariant.HIDDEN, covered = true))
+        val revealed = covered.copy(speedrun = covered.speedrun?.copy(startedAt = 5, covered = false))
+        assertTrue(covered.keepsBoardFrom(covered))
+        assertFalse(revealed.keepsBoardFrom(covered))
+    }
+
     /** GH-380: the stats open on the frame after the solving one, which rebuilds the board before the solve has played. */
     @Test
     fun `the solving frame plays the solve, and so does the one that opens a speedrun's stats`() {

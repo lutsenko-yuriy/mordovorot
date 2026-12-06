@@ -4,6 +4,7 @@ import texts.texts
 import application.viewmodel.GameViewModel
 import application.viewmodel.GiveUpButton
 import application.viewmodel.RestartButton
+import application.viewmodel.SpeedrunVariant
 import web.presentation.drag.LineOffset
 
 /** What [WebGame] shows now, as a [WebState]. */
@@ -43,7 +44,7 @@ internal class WebFrames(private val game: WebGame, private val viewModel: GameV
             hints = when {
                 !computer -> null
                 viewModel.solution() != null -> KeyHints.SOLUTION
-                speedrun != null -> KeyHints.speedrun(game.controls.layout)
+                speedrun != null -> KeyHints.speedrun(game.controls.layout, restart = speedrun.variant != SpeedrunVariant.HIDDEN)
                 else -> KeyHints.board(game.controls.layout)
             },
             footer = game.install.footer,

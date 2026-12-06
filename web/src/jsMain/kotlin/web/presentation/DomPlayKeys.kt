@@ -19,7 +19,7 @@ internal fun listenForPlayKeys(root: Element, pressedWith: PressedWith, game: ()
             if (key.repeat && key.key == held) key.preventDefault()
             return@addEventListener
         }
-        val press = KeyPress(key.key, key.ctrlKey || key.altKey || key.metaKey || key.composing, key.repeat, key.code)
+        val press = KeyPress(key.key, key.ctrlKey || key.altKey || key.metaKey || key.composing, key.repeat, key.code, focusedTarget())
         if (game().onKey(press, focusedKey())) {
             held = key.key
             key.preventDefault()
@@ -27,4 +27,10 @@ internal fun listenForPlayKeys(root: Element, pressedWith: PressedWith, game: ()
         } else if (key.repeat && key.key == held) key.preventDefault()
     })
     document.addEventListener("keyup", { if ((it as KeyboardEvent).key == held) held = null })
+}
+
+private fun focusedTarget() = when (document.activeElement?.tagName) {
+    "BUTTON", "A" -> KeyTarget.BUTTON
+    "SELECT" -> KeyTarget.SELECT
+    else -> KeyTarget.OTHER
 }

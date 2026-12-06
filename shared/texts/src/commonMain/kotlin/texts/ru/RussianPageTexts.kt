@@ -25,6 +25,8 @@ object RussianPageTexts : PageTexts {
     override val modeNormal = "Обычный"
     override val modeSpeedrun = "Спидран"
     override val modeHidden = "Скрытый"
+    override val coverTouch = "Коснись доски или нажми любую кнопку"
+    override val coverComputer = "Щёлкни по доске или нажми любую клавишу"
     override val replayPrev = "◀ Назад"
     override val replayNext = "Далее ▶"
     override val replayRestart = "↻ Заново"

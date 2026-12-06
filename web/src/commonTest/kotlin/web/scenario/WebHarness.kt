@@ -24,6 +24,7 @@ import web.presentation.Focus
 import web.presentation.LabelMotion
 import web.Host
 import web.presentation.KeyPress
+import web.presentation.KeyTarget
 import web.infrastructure.contracts.AppUpdates
 import web.infrastructure.contracts.Clipboard
 import web.Layout
@@ -149,8 +150,8 @@ internal class WebHarness(
     }
 
     /** A key pressed outside a dialog with focus on [from]; whether the game took it. */
-    fun press(key: String, from: Focus? = null, modified: Boolean = false, repeat: Boolean = false, code: String = ""): Boolean =
-        game.onKey(KeyPress(key, modified, repeat, code), from?.key)
+    fun press(key: String, from: Focus? = null, modified: Boolean = false, repeat: Boolean = false, code: String = "", target: KeyTarget = KeyTarget.OTHER): Boolean =
+        game.onKey(KeyPress(key, modified, repeat, code, target), from?.key)
 
     fun seed(name: String, tiles: IntArray, moves: Int = 0, mordie: SavedMordie? = null): WebHarness {
         saves.save(name, tiles, sideOf(tiles), moves, mordie)
