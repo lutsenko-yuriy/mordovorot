@@ -62,7 +62,8 @@ class DomRenderer(
 
     override fun waveRemainingMs(): Double? = motion.boardRemainingMs()
 
-    private val glides = DomGlide(::reducedMotion, ::draw)
+    // Glides are off for now, GH-380's included: every change is drawn at once. Their return, with the cover's, is GH-394.
+    private val glides = DomGlide({ true }, ::draw)
 
     override fun render(state: WebState) {
         // At once, not with the drawing, which a glide puts off.
