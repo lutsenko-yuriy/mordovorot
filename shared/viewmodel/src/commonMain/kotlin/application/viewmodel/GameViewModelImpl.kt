@@ -2,6 +2,7 @@ package application.viewmodel
 
 import infrastructure.analytics.contracts.AnalyticsService
 import domain.board_model.BoardModel
+import domain.board_model.Solvability
 import kotlin.math.abs
 import kotlinx.coroutines.channels.ReceiveChannel
 import application.viewmodel.usecase.ControlsDialogUseCase
@@ -182,6 +183,14 @@ class GameViewModelImpl internal constructor(
     override fun keepReturnPoint(): ReturnPoint = autosaveUseCase.keepReturnPoint()
 
     override fun switchSpeedrun(variant: SpeedrunVariant?, trigger: String) = speedrunUseCase.switch(variant, trigger)
+
+    override fun solvedRun(): SolvedRun? = speedrunUseCase.solvedResult()?.let { result -> gameStart.arrangement()?.let { SolvedRun(it, result) } }
+
+    override fun startSharedSpeedrun(arrangement: IntArray, variant: SpeedrunVariant) {
+        require(Solvability.isSolvable(arrangement)) { "No sequence of shifts solves this board" }
+        speedrunUseCase.switch(variant, "shared_link", fromSharedResult = true)
+        newGameUseCase.newGameFrom(arrangement, null)
+    }
 
     override suspend fun returnFromSpeedrun(name: String, saveName: String?): Boolean = loadGameUseCase.returnTo(name, saveName) == LoadResult.LOADED
 

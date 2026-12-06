@@ -202,6 +202,16 @@ interface GameViewModel {
      *  reload included), which it takes back from an autosave slot. Returns whether it was restored. */
     suspend fun returnFromSpeedrun(name: String, saveName: String?): Boolean
 
+    /** The solved speedrun for a result link (GH-382): the arrangement it started from and its result; `null` unless a
+     *  speedrun is solved. (A speedrun has no [startingBoard]: Mordie sits it out.) */
+    fun solvedRun(): SolvedRun?
+
+    /** Starts a shared race on [arrangement] in [variant] (GH-382): drops a started run as `speedrun_abandoned` (trigger
+     *  `shared_link`), switches to [variant] (`speedrun_mode_changed`, trigger `shared_link`, `from_shared_result` true),
+     *  then starts the game as [newGameFrom] does, a hidden board covered. Throws, changing nothing, unless it is a
+     *  solvable board. */
+    fun startSharedSpeedrun(arrangement: IntArray, variant: SpeedrunVariant)
+
     /** Uncovers a hidden speedrun's board (GH-381), starting its clock; counts no move or cursor step. Until then the
      *  board takes no shift, [cursorStep] or [tileSelected]. Does nothing on a board that isn't covered. */
     fun revealSpeedrun()

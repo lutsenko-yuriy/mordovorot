@@ -26,7 +26,7 @@ class WebSpeedrunShareScenarioTest {
         assertEquals(shown(ONE_SHIFT_FROM_SOLVED), visit.state.tiles)
         assertNotNull(visit.state.mordie)
         assertEquals(emptyList(), visit.props("screen_size_dialog"))
-        assertEquals(listOf(mapOf<String, Any>("enabled" to false, "trigger" to "shared_link")), visit.ownProps("speedrun_mode_changed"))
+        assertEquals(listOf(mapOf<String, Any>("enabled" to false, "trigger" to "shared_link", "from_shared_result" to false)), visit.ownProps("speedrun_mode_changed"))
         assertEquals("off", visit.preferences.get("speedrun"))
     }
 

@@ -55,7 +55,7 @@ class ViewModelSpeedrunTest {
         viewModel.switchSpeedrun(null, "mode_picker")
 
         assertEquals(
-            listOf(mapOf<String, Any>("enabled" to true, "trigger" to "mode_picker", "speedrun_variant" to "standard"), mapOf("enabled" to false, "trigger" to "shared_link")),
+            listOf(mapOf<String, Any>("enabled" to true, "trigger" to "mode_picker", "from_shared_result" to false, "speedrun_variant" to "standard"), mapOf("enabled" to false, "trigger" to "shared_link", "from_shared_result" to false)),
             events("speedrun_mode_changed"),
         )
     }
