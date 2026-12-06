@@ -18,6 +18,9 @@ class TranslationsTest {
 
     private val translated = Language.entries - Language.EN
 
+    /** Texts whose English count or name is said another way in a translation (GH-397): none yet. */
+    private val countsOrNamesReworded = emptySet<String>()
+
     @Test
     fun `no translated text equals the English one, but the listed ones`() {
         translated.forEach { language ->
@@ -38,6 +41,34 @@ class TranslationsTest {
     fun `a Russian text is in Cyrillic, but the listed ones`() {
         val latinOnly = texts(Language.RU).filter { (key, value) -> value.none { it in 'А'..'я' || it == 'ё' || it == 'Ё' } && key !in sameAsEnglish }.keys
         assertEquals(emptySet(), latinOnly)
+    }
+
+    @Test
+    fun `a translation keeps the name and the count its English text carries`() {
+        translated.forEach { language ->
+            val lost = texts(language).filter { (key, value) ->
+                key !in countsOrNamesReworded && listOf("foo", "5").any { it in english.getValue(key) && it !in value }
+            }.keys
+            assertEquals(emptySet(), lost, "${language.code} drops a name or count")
+        }
+    }
+
+    /** English quotes with `'foo'`, German with `„foo“`, Russian with `«foo»` (GH-397); a quote of another language never appears. */
+    @Test
+    fun `every language quotes in its own style`() {
+        val foreign = mapOf(
+            Language.EN to listOf("„", "“", "«", "»"),
+            Language.DE to listOf("'", "\"", "«", "»"),
+            Language.RU to listOf("'", "\"", "„", "“"),
+        )
+        Language.entries.forEach { language ->
+            val wrong = texts(language).filter { (_, value) ->
+                // A quote inside a Russian «…» is a German one (`«На экран „Домой“»`).
+                val outside = if (language == Language.RU) value.replace(Regex("«[^»]*»"), "") else value
+                foreign.getValue(language).any { it in outside }
+            }.keys
+            assertEquals(emptySet(), wrong, "${language.code} quotes in another style")
+        }
     }
 
     private val english by lazy { texts(Language.EN) }

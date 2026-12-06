@@ -7,7 +7,7 @@ import kotlin.test.assertTrue
 
 /**
  * No English text uses a word from the "Known aliases to avoid" table of `docs/GLOSSARY.md` (GH-274).
- * It reads the rendered texts from the committed `english.txt`, which [EnglishSnapshotTest] keeps current.
+ * It reads the rendered texts from the committed `english.txt`, which [TextsSnapshotTest] keeps current.
  */
 class AvoidWordsTest {
 
@@ -20,6 +20,20 @@ class AvoidWordsTest {
         val hits = texts.flatMap { line ->
             val text = line.substringAfter(" = ")
             avoid.filter { contains(text, it) }.map { "'$it' in: $line" }
+        }
+        assertEquals(emptyList(), hits)
+    }
+
+    /** German and Russian speak to the player as `du` and `ты`, never `Sie` or `вы` (GH-274, GH-397). */
+    @Test
+    fun `no German or Russian text addresses the player formally`() {
+        val formal = mapOf(
+            "german" to Regex("(?<![\\p{L}])(Sie|Ihnen|Ihr|Ihre|Ihren|Ihrem|Ihres)(?![\\p{L}])"),
+            "russian" to Regex("(?<![\\p{L}])(вы|вас|вам|вами|ваш|ваша|ваше|ваши|вашего|вашей|вашу|вашим)(?![\\p{L}])", RegexOption.IGNORE_CASE),
+        )
+        val hits = formal.flatMap { (name, pattern) ->
+            checkNotNull(javaClass.getResourceAsStream("/$name.txt")) { "$name.txt is missing" }
+                .reader().readLines().filter { it.isNotBlank() && pattern.containsMatchIn(it.substringAfter(" = ")) }.map { "$name: $it" }
         }
         assertEquals(emptyList(), hits)
     }
