@@ -20,7 +20,6 @@ object RussianPageTexts : PageTexts {
     override val tutorialControls = "Управление"
     override val tutorialLabels = "Метки"
     override val tutorialSkip = "Пропустить"
-    override val speedrunToggle = "Спидран"
     override val modePicker = "Режим"
     override val modeNormal = "Обычный"
     override val modeSpeedrun = "Спидран"

@@ -8,8 +8,8 @@ import kotlinx.coroutines.MainScope
 import domain.mordie.Mordie
 import org.w3c.dom.HTMLElement
 import web.presentation.DomLanguagePicker
+import web.presentation.DomModePicker
 import web.presentation.DomRenderer
-import web.presentation.DomSpeedrunToggle
 import web.presentation.Focus
 import web.presentation.PressedWith
 import web.presentation.a11y.DomAnnouncer
@@ -43,12 +43,12 @@ fun main() {
     // The language picker (GH-275) stands before it, so Tab reaches it after the game's controls and before the credits.
     val picker = DomLanguagePicker.create()
     document.body?.append(picker, element("footer", "footer"))
-    // The Speedrun switch (GH-380) stands first, so Tab reaches it before the game.
-    val speedrunCorner = DomSpeedrunToggle.create()
-    document.body?.prepend(speedrunCorner)
+    // The mode picker (GH-381) stands first, so Tab reaches it before the game.
+    val modeCorner = DomModePicker.create()
+    document.body?.prepend(modeCorner)
     // The speedrun's clock: the time of day, which keeps counting while a phone has the page suspended.
     val clock = { Date.now().toLong() }
-    val renderer = DomRenderer(root, document.getElementById("announcer")?.let(::DomAnnouncer), picker, speedrunCorner, clock)
+    val renderer = DomRenderer(root, document.getElementById("announcer")?.let(::DomAnnouncer), picker, modeCorner, clock)
     val pressedWith = PressedWith()
     val game = startWebGame(
         webBoard(),

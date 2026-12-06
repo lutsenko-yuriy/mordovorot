@@ -20,7 +20,7 @@ class DomRenderer(
     private val root: HTMLElement,
     private val announcer: DomAnnouncer?,
     pickerHost: HTMLElement? = null,
-    speedrunHost: HTMLElement? = null,
+    modeHost: HTMLElement? = null,
     clock: () -> Long,
 ) : WebRenderer {
 
@@ -40,10 +40,8 @@ class DomRenderer(
     /** The language picker (GH-275), kept across frames like the footer. */
     private val picker = pickerHost?.let { DomLanguagePicker(it) { language, control, byPointer -> game.language.onLanguage(language, control, byPointer) } }
 
-    /** The Speedrun switch (GH-380), kept across frames as the picker is. */
-    private val speedrunToggle = speedrunHost?.let { DomSpeedrunToggle(it) { byPointer ->
-        game.speedrun.onMode(if (game.speedrun.on) GameMode.NORMAL else GameMode.SPEEDRUN, PickerControl.DROPDOWN, byPointer)
-    } }
+    /** The mode picker (GH-381), kept across frames as the language picker is. */
+    private val modePicker = modeHost?.let { DomModePicker(it) { mode, control, byPointer -> game.speedrun.onMode(mode, control, byPointer) } }
 
     private val timer = DomSpeedrunTimer(clock)
 
@@ -87,7 +85,7 @@ class DomRenderer(
             picker?.show(state.language, texts().page.language)
         }
         // After a change of language, so its word is the new one.
-        speedrunToggle?.show(state.modePicker?.let { it != GameMode.NORMAL }, texts().page.speedrunToggle)
+        modePicker?.show(state.modePicker, texts().page)
         if (mordie.moving(now)) schedule()
         if (before != null && state.keepsBoardFrom(before)) {
             redrawAroundBoard(state, now)

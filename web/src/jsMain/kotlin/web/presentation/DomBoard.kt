@@ -64,6 +64,7 @@ internal class DomBoard(private val root: HTMLElement, private val motion: Label
         fun arrows(arrow: Arrow, label: String, axis: String) =
             element("div", "arrows $axis").apply { repeat(side) { append(arrow(label, arrow, it)) } }
 
+        if (state.covered) return drawCovered(state)
         val layer = asTable(element("div", "tiles"), state.arrowsEnabled, state.selection, Focus.Board)
         state.boardName?.let { asSolutionBoard(layer, it, Focus.Board) }
         tiles = layer
@@ -86,8 +87,26 @@ internal class DomBoard(private val root: HTMLElement, private val motion: Label
         }.also { markAsked(asked) }
     }
 
+    /** A hidden run's board before it is uncovered (GH-381): the cover alone in the tiles' place, the arrows' room kept, and no tile, arrow or
+     *  cell in the page for anything to read or press. */
+    private fun drawCovered(state: WebState): Element {
+        arrowButtons.clear()
+        tiles = null
+        outlines = null
+        highlight = null
+        rows = emptyList()
+        cells = emptyList()
+        copies.clear()
+        return element("div", "board covered").apply {
+            repeat(4) { append(element("span")) }
+            append(cover(state.coverLine.orEmpty()) { game().speedrun.onReveal() })
+            repeat(4) { append(element("span")) }
+        }
+    }
+
     /** The kept board brought up to [state], for a frame that doesn't rebuild it (GH-171). */
     fun update(state: WebState, offset: LineOffset?) {
+        if (state.covered) return
         redrawTiles(state, offset)
         val asked = state.guidance?.highlight
         highlight?.let { placeHighlight(it, asked) }
@@ -123,6 +142,7 @@ internal class DomBoard(private val root: HTMLElement, private val motion: Label
     /** Puts [state]'s tiles in the cells, also for a slide's next animation frame, the line [offset]
      *  names moved by it: a tile pushed past one end shows at the other as well, and the layer clips both. */
     fun redrawTiles(state: WebState, offset: LineOffset?) {
+        if (state.covered) return
         val side = state.side
         val wrapped = offset?.let { WrapPositions.of(side, it.tiles) }
         val texts = state.tileTexts
