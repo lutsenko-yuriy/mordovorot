@@ -47,7 +47,7 @@ class TranslationsTest {
     fun `a translation keeps the name and the count its English text carries`() {
         translated.forEach { language ->
             val lost = texts(language).filter { (key, value) ->
-                key !in countsOrNamesReworded && listOf("foo", "5").any { it in english.getValue(key) && it !in value }
+                key !in countsOrNamesReworded && listOf("foo", "5", "7", "9").any { it in english.getValue(key).words() && it !in value.words() }
             }.keys
             assertEquals(emptySet(), lost, "${language.code} drops a name or count")
         }
@@ -71,6 +71,9 @@ class TranslationsTest {
         }
     }
 
+    /** The words and whole numbers of a text: `5x5` holds `5` twice, and `15` is not `5`. */
+    private fun String.words() = Regex("\\d+|[\\p{L}]+").findAll(this).map { it.value }.toSet()
+
     private val english by lazy { texts(Language.EN) }
 
     /** Every key's text with sample arguments, as `group.name` to the text (lists joined). */
@@ -87,11 +90,13 @@ class TranslationsTest {
         if (method.parameterCount == 0 && method.name.startsWith("get")) method.name.removePrefix("get").replaceFirstChar { it.lowercase() } else method.name
 
     private fun call(target: Any, method: Method): String {
+        // Each number gets a sample of its own (5, 7, 9), so a text that drops one of two counts is found.
+        val numbers = listOf(5, 7, 9).iterator()
         val args: List<Any> = method.parameterTypes.map { type ->
             when (type) {
                 String::class.java -> "foo"
                 Boolean::class.java -> true
-                else -> 5
+                else -> numbers.next()
             }
         }
         val value = method.invoke(target, *args.toTypedArray())
