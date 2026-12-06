@@ -51,6 +51,8 @@ sealed class Focus(override val key: String) : FocusTarget {
     data object ShareLabels : Focus("share-labels")
     /** The Share dialog's `Include my progress` toggle (GH-272). */
     data object ShareProgress : Focus("share-progress")
+    /** `Solved!`'s Share (GH-382). */
+    data object StatsShare : Focus("stats-share")
     data class Label(val labels: TileLabels) : Focus("label-${labels.name.lowercase()}")
     /** A Tile labels group's header, which opens it (GH-323). */
     data class LabelGroup(val group: TileLabelGroup) : Focus("label-group-${group.name.lowercase()}")
@@ -117,7 +119,7 @@ fun defaultFocus(dialog: WebDialog): Focus = when (dialog) {
     WebDialog.ReplaySave, WebDialog.RestartSave -> Focus.DialogCancel
     is WebDialog.Speedrun -> Focus.DialogOk
     WebDialog.SpeedrunSave -> Focus.ReplaySaveSave
-    is WebDialog.SpeedrunStats -> Focus.DialogOk
+    is WebDialog.SpeedrunStats -> dialog.focus
     is WebDialog.AlphabetHint -> Focus.DialogOk
     is WebDialog.Install -> Focus.DialogCancel
 }
@@ -147,7 +149,7 @@ val WebDialog.title: String get() = with(texts().dialogs) {
         is WebDialog.LinkRejected -> linkRejectedTitle
         is WebDialog.OpenShared -> openSharedTitle
         is WebDialog.SharedLabels -> sharedLabelsTitle(labels.title)
-        is WebDialog.Share -> shareTitle
+        is WebDialog.Share -> if (result == null) shareTitle else shareResultTitle
         WebDialog.Update -> updateTitle
         WebDialog.ReplaySave, WebDialog.RestartSave, WebDialog.SpeedrunSave -> replaySaveTitle
         is WebDialog.Speedrun -> if (variant == SpeedrunVariant.HIDDEN) speedrunHiddenTitle else speedrunTitle

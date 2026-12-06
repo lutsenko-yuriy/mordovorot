@@ -20,6 +20,7 @@ object RussianDialogTexts : DialogTexts {
     override val openSharedTitle = "Открыть доску по ссылке?"
     override fun sharedLabelsTitle(labels: String) = "Использовать метки отправителя ($labels)?"
     override val shareTitle = "Поделиться доской"
+    override val shareResultTitle = "Поделиться результатом"
     override val updateTitle = "Обновиться до новой версии?"
     override val installTitle = "Установить игру"
     override val installStepsPhone = "В Safari нажми «Поделиться» (в меню ⋯, если кнопки не видно), затем «На экран „Домой“»."
@@ -68,6 +69,8 @@ object RussianDialogTexts : DialogTexts {
 
     override fun shareNoteSame(side: Int) = "Каждый, кто откроет эту ссылку, начнёт с той же доски ${side}x$side."
     override fun shareNoteNow(side: Int) = "Каждый, кто откроет эту ссылку, начнёт с этой доски ${side}x$side в её нынешнем виде."
+    override fun shareResultNote(side: Int, time: String) = "Каждый, кто откроет эту ссылку, сможет попробовать побить твоё время $time на той же доске ${side}x$side."
+    override fun shareResultNoteHidden(side: Int, time: String) = "Каждый, кто откроет эту ссылку, сможет попробовать побить твоё время $time на той же доске ${side}x$side, закрытой в начале."
     override fun shareLabels(labels: String) = "Добавить мои метки ($labels)"
     override val shareProgress = "Добавить мой прогресс"
     override fun shareProgressSolving(moves: Int) = "Добавить мой прогресс (${russianMoves(moves)}, не решено)"

@@ -21,6 +21,7 @@ interface DialogTexts {
     val openSharedTitle: String
     fun sharedLabelsTitle(labels: String): String
     val shareTitle: String
+    val shareResultTitle: String
     val updateTitle: String
     /** The Install dialog (GH-360): its title is [PageTexts.footerInstall]'s wording. */
     val installTitle: String
@@ -81,6 +82,9 @@ interface DialogTexts {
     /** The Share dialog's note, the link starting from the same board or from the board as it is now. */
     fun shareNoteSame(side: Int): String
     fun shareNoteNow(side: Int): String
+    /** The result Share dialog's note (GH-382): the link races [time] on the same [side] x [side] board, in the standard or the hidden start. */
+    fun shareResultNote(side: Int, time: String): String
+    fun shareResultNoteHidden(side: Int, time: String): String
     fun shareLabels(labels: String): String
     val shareProgress: String
     fun shareProgressSolving(moves: Int): String

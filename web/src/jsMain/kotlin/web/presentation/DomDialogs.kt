@@ -115,8 +115,10 @@ internal fun dialogElement(dialog: WebDialog, game: WebGame, motion: LabelMotion
                     text("message", dialog.note),
                     field,
                     *listOfNotNull(dialog.qr?.let(::qrElement)).toTypedArray(),
-                    toggle(dialog.labelsToggle, dialog.includeLabels, enabled = true, Focus.ShareLabels) { game.share.onLabelsToggled() },
-                    toggle(dialog.progressToggle, dialog.includeProgress, dialog.progressAvailable, Focus.ShareProgress) { game.share.onProgressToggled() },
+                    *(if (dialog.hasToggles) arrayOf(
+                        toggle(dialog.labelsToggle, dialog.includeLabels, enabled = true, Focus.ShareLabels) { game.share.onLabelsToggled() },
+                        toggle(dialog.progressToggle, dialog.includeProgress, dialog.progressAvailable, Focus.ShareProgress) { game.share.onProgressToggled() },
+                    ) else emptyArray()),
                     actions(
                         // A click with no pointer is the keyboard's Enter or Space.
                         (button(if (dialog.copied) texts().dialogs.copied else texts().dialogs.copyLink) {}).apply {

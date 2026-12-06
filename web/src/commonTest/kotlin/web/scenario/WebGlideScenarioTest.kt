@@ -4,6 +4,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlinx.coroutines.test.TestScope
+import web.presentation.StatsChoice
 import web.presentation.Arrow
 import web.presentation.GameMode
 import web.presentation.Glide
@@ -58,7 +59,7 @@ class WebGlideScenarioTest {
         page.speedrunOneShiftFromSolved()
         page.solveByArrow()
 
-        assertEquals(listOf(Glide.NEW_SIZE to 3), page.glides { game.speedrun.onStatsAnswered(true); game.onSizeChosen(3) })
+        assertEquals(listOf(Glide.NEW_SIZE to 3), page.glides { game.speedrun.onStatsAnswered(StatsChoice.NEW); game.onSizeChosen(3) })
     }
 
     @Test

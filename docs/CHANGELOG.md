@@ -13,6 +13,12 @@ A record of all versioned releases. For planned work and known issues, see @docs
 - ...
 -->
 
+## [0.64.0] — 2026-12-06 (PR #402 merged)
+
+### Added
+
+- GH-382: [user] Speedrun mode: share a result. `Solved!` of a speedrun has a Share button that makes a link with the run's starting board and its result (`&r=`, time and moves); opening it shows the friend's result and starts the same board as a race in the same variant (standard or hidden). Kill switch `speedrun` off opens such links as plain boards.
+
 ## [0.63.2] — 2026-12-06 (PR #401 merged)
 
 ### Changed

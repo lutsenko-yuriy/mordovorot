@@ -4,6 +4,7 @@ import infrastructure.analytics.contracts.AnalyticsService
 import domain.board_model.BoardSize
 import texts.texts
 import application.viewmodel.GameViewModel
+import application.viewmodel.SolvedRun
 import application.viewmodel.TileLabels
 import web.application.LinkBoard
 import web.application.LinkLabels
@@ -95,9 +96,26 @@ internal class WebShareFlows(
         val progress = viewModel.sharedProgress()?.takeIf(ShareLink::carries)
         val sent = progress.takeIf { includeProgress }
         val link = ShareLink.of(address.base(), side, start ?: viewModel.boardState(), labels.takeIf { includeLabels }, sent)
-        // Too long for the largest code (a fork's long address): the link alone.
-        val qr = try { QrCode.encode(link) } catch (e: IllegalArgumentException) { null }
-        return WebDialog.Share(link, side, start != null, qr, copied, labels, includeLabels, progress, sent != null)
+        return WebDialog.Share(link, side, start != null, qrOf(link), copied, labels, includeLabels, progress, sent != null)
+    }
+
+    /** The link as a code; `null` when it is too long for the largest (a fork's long address): the link alone. */
+    private fun qrOf(link: String) = try { QrCode.encode(link) } catch (e: IllegalArgumentException) { null }
+
+    /** `Solved!`'s Share (GH-382): the dialog with the link to the [run]'s starting board and its result, no toggles. Close, or Escape,
+     *  returns to `Solved!` as the caller draws it. */
+    suspend fun askResult(run: SolvedRun) {
+        val side = viewModel.squareSide()
+        // A result the link can't carry (ShareLink.carries) is left out of it, and of what the dialog says.
+        val result = run.result.takeIf(ShareLink::carries)
+        val link = ShareLink.of(address.base(), side, run.start, result = result)
+        val dialog = WebDialog.Share(link, side, startKnown = true, qr = qrOf(link), result = result)
+        analytics.track(
+            "screen_share_dialog",
+            mapOf("board_size" to side, "start_known" to true, "include_labels" to false, "include_progress" to false, "opened_from" to "speedrun_stats", "speedrun_variant" to run.result.variant.wire),
+        )
+        modal.ask<Unit>(dialog, leadsOn = { true })
+        game.cancelled("share")
     }
 
     /** The toggle, flipped: the link and its code are rebuilt, and Copied! no longer holds, as the link copied is the
@@ -140,7 +158,7 @@ internal class WebShareFlows(
                     "board_share_link_copied",
                     mapOf(
                         "board_size" to open.side, "start_known" to open.startKnown, "includes_labels" to open.includeLabels,
-                        "includes_progress" to open.includeProgress,
+                        "includes_progress" to open.includeProgress, "includes_result" to (open.result != null),
                         "via" to if (fromKeyboard) "enter_key" else "button",
                     ),
                 )

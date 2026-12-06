@@ -65,8 +65,8 @@ internal class WebSpeedrunFlows(
     /** A shift solved the run: its stats, and New's size picker. Close leaves focus on Restart, or on New in a hidden run, which has none (GH-381). */
     fun onSolved() = game.runFlow(if (viewModel.speedrun()?.variant == SpeedrunVariant.HIDDEN) Focus.NewButton else Focus.RestartButton) { showStats() }
 
-    /** The stats' answer: `true` is New, `false` Close. */
-    fun onStatsAnswered(again: Boolean) = modal.answer<WebDialog.SpeedrunStats, Boolean>(again)
+    /** The stats' answer. */
+    fun onStatsAnswered(choice: StatsChoice) = modal.answer<WebDialog.SpeedrunStats, StatsChoice>(choice)
 
     /** A launch in the mode: the size picker, and no restore offer. */
     suspend fun startup() {
@@ -146,8 +146,18 @@ internal class WebSpeedrunFlows(
     private suspend fun showStats() {
         val run = viewModel.speedrun() ?: return
         analytics.track("screen_speedrun_stats_dialog", mapOf("board_size" to viewModel.squareSide(), "speedrun_variant" to run.variant.wire))
-        val stats = WebDialog.SpeedrunStats(SpeedrunTime.format(run.solvedMs ?: 0), run.moves, run.shifts, run.cursorSteps)
-        if (!modal.ask<Boolean>(stats, leadsOn = { it })) return game.cancelled("speedrun_stats")
+        var stats = WebDialog.SpeedrunStats(SpeedrunTime.format(run.solvedMs ?: 0), run.moves, run.shifts, run.cursorSteps)
+        while (true) {
+            when (modal.ask<StatsChoice>(stats, leadsOn = { it != StatsChoice.CLOSE })) {
+                StatsChoice.NEW -> break
+                StatsChoice.CLOSE -> return game.cancelled("speedrun_stats")
+                // The Share dialog's Close comes back here, with focus on Share (GH-382).
+                StatsChoice.SHARE -> {
+                    game.share.askResult(viewModel.solvedRun() ?: return game.cancelled("speedrun_stats"))
+                    stats = stats.copy(focus = Focus.StatsShare)
+                }
+            }
+        }
         // Cancel in the picker leaves the solved board, as Close does.
         val size = game.dialogs.chooseSize("speedrun_stats") ?: return
         val from = viewModel.squareSide()
