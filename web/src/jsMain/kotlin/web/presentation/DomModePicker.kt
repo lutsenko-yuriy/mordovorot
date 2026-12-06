@@ -33,6 +33,9 @@ internal class DomModePicker(private val host: HTMLElement, private val onPick: 
         addEventListener("change", { GameMode.entries.firstOrNull { it.name == value }?.let { onPick(it, PickerControl.DROPDOWN, false) } })
     }
 
+    /** The words the picker has now. */
+    private var worded: Map<GameMode, String>? = null
+
     init {
         host.append(
             element("div", "mode-toggles").apply { toggles.values.forEach { append(it) } },
@@ -49,11 +52,13 @@ internal class DomModePicker(private val host: HTMLElement, private val onPick: 
         asPickerGroup(host, page.modePicker)
         named(select, page.modePicker)
         val words = GameMode.entries.associateWith { page.wordFor(it) }
-        toggles.forEach { (each, button) ->
-            button.textContent = words.getValue(each)
-            asToggle(button, each == mode)
+        // Only when the language changed: a native list open on a phone is not to be rebuilt under the player's finger.
+        if (words != worded) {
+            worded = words
+            toggles.forEach { (each, button) -> button.textContent = words.getValue(each) }
+            select.options.let { options -> GameMode.entries.forEachIndexed { i, each -> options.item(i)?.textContent = words.getValue(each) } }
         }
-        select.options.let { options -> GameMode.entries.forEachIndexed { i, each -> options.item(i)?.textContent = words.getValue(each) } }
+        toggles.forEach { (each, button) -> asToggle(button, each == mode) }
         select.value = mode.name
         current.textContent = "${words.getValue(mode)} ▾"
     }
