@@ -440,7 +440,7 @@ web/                     # :web - the browser client (GH-110): `jvm()` + `js { b
 ├── src/jsMain/kotlin/web/presentation/DomModePicker.kt # GH-381 (GH-380's Speedrun switch before it): the mode picker in the top left corner, outside #app and first in <body>, as the language picker is: three toggles or a dropdown; marks `body.speedrun-offered` while it shows
 ├── src/jsMain/kotlin/web/presentation/DomCover.kt # GH-381: a hidden run's cover, a focusable non-button keyed `board`, whose pointerdown reveals
 ├── src/jsMain/kotlin/web/presentation/DomMordie.kt # GH-381: Mordie's spot and message feed, split from DomRenderer
-├── src/jsMain/kotlin/web/presentation/DomGlide.kt # GH-380: draws a frame that carries a Glide through View Transitions: staged and bent on a computer, with the edge cells' rules
+├── src/jsMain/kotlin/web/presentation/DomGlide.kt # GH-380: draws a frame that carries a Glide through View Transitions: staged and bent on a computer, with the edge cells' rules (off until GH-394: DomRenderer passes `still` as always true)
 ├── src/jsMain/kotlin/web/presentation/DomSpeedrunTimer.kt # GH-380: the time beside Moves, rewritten on a 250 ms interval while the clock runs
 ├── src/jsMain/kotlin/web/presentation/DomToolbar.kt # The toolbar's buttons, those WebState.offers (GH-380), split from DomRenderer
 ├── src/jsMain/kotlin/web/presentation/DomAlphabetHint.kt # GH-332: the alphabet hint dialog's grid of letters (the board's in an outline, the rest greyed)
