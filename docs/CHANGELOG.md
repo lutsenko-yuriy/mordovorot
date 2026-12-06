@@ -13,6 +13,12 @@ A record of all versioned releases. For planned work and known issues, see @docs
 - ...
 -->
 
+## [0.62.3] — 2026-12-06 (PR #392 merged)
+
+### Changed
+
+- [wip] [app] (PR #392) GH-381: WU3 of 5, the hidden run in the web flows: a hidden run's board stays covered and takes no input until a key or the cover reveals it. A key reveals without doing anything else, except the toolbar's digits, Tab, Escape, modifier, function and system keys (volume, media, browser, launch, menu, PrintScreen), which leave it covered. A hidden run has no Restart; after solving, focus goes to New. The cover's line is in English, German and Russian. The page still has no way to start a hidden run; WU4 and WU5 add the picker, the cover on the page and the animations.
+
 ## [0.62.2] — 2026-12-06 (PR #391 merged)
 
 ### Changed
