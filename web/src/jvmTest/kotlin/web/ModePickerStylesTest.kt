@@ -29,9 +29,9 @@ class ModePickerStylesTest {
     }
 
     @Test
-    fun `the cover fills the board's frame and its line is sized from the tile and clipped`() {
+    fun `the cover fills the board's frame and its line is one size for every board and clipped`() {
         assertTrue(Regex("""\.cover \{[^}]*width: calc\(var\(--side\) \* var\(--pitch\)\);[^}]*height: calc\(var\(--side\) \* var\(--pitch\)\);""").containsMatchIn(sheet), sheet)
-        assertTrue(Regex("""\.cover \{[^}]*overflow: hidden;[^}]*font-size: min\(1\.1rem, calc\(var\(--tile\) \* 0\.3\)\);""").containsMatchIn(sheet), sheet)
+        assertTrue(Regex("""\.cover \{[^}]*overflow: hidden;[^}]*font-size: min\(1\.1rem, calc\(var\(--side\) \* var\(--pitch\) \* 0\.1\)\);""").containsMatchIn(sheet), sheet)
     }
 
     @Test

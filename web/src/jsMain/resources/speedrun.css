@@ -89,8 +89,8 @@
     border-radius: calc(var(--tile) * 0.2);
     background: var(--frame);
     color: var(--muted);
-    /* From the tile, so the line shrinks with a small board instead of running past it. */
-    font-size: min(1.1rem, calc(var(--tile) * 0.3));
+    /* The same for every board size; only a board too small for it shrinks the line, rather than let it run past. */
+    font-size: min(1.1rem, calc(var(--side) * var(--pitch) * 0.1));
     font-weight: 600;
     text-align: center;
     cursor: pointer;

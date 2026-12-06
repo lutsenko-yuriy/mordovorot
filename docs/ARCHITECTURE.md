@@ -440,7 +440,7 @@ web/                     # :web - the browser client (GH-110): `jvm()` + `js { b
 ├── src/jsMain/kotlin/web/presentation/DomModePicker.kt # GH-381 (GH-380's Speedrun switch before it): the mode picker in the top left corner, outside #app and first in <body>, as the language picker is: three toggles or a dropdown; marks `body.speedrun-offered` while it shows
 ├── src/jsMain/kotlin/web/presentation/DomCover.kt # GH-381: a hidden run's cover, a focusable non-button keyed `board`, whose pointerdown reveals
 ├── src/jsMain/kotlin/web/presentation/DomMordie.kt # GH-381: Mordie's spot and message feed, split from DomRenderer
-├── src/jsMain/kotlin/web/presentation/DomGlide.kt # GH-380: draws a frame that carries a Glide through View Transitions: staged and bent on a computer, with the edge cells' rules
+├── src/jsMain/kotlin/web/presentation/DomGlide.kt # GH-380: draws a frame that carries a Glide through View Transitions: staged and bent on a computer, with the edge cells' rules (off until GH-394: DomRenderer passes `still` as always true)
 ├── src/jsMain/kotlin/web/presentation/DomSpeedrunTimer.kt # GH-380: the time beside Moves, rewritten on a 250 ms interval while the clock runs
 ├── src/jsMain/kotlin/web/presentation/DomToolbar.kt # The toolbar's buttons, those WebState.offers (GH-380), split from DomRenderer
 ├── src/jsMain/kotlin/web/presentation/DomAlphabetHint.kt # GH-332: the alphabet hint dialog's grid of letters (the board's in an outline, the rest greyed)
@@ -678,7 +678,7 @@ On the web `WebSpeedrunFlows` switches between the modes (`GameMode`, which the 
 Give Up row and the tutorial, and `WebState.offers` says which toolbar buttons the mode keeps
 (`ToolbarButton.inSpeedrun`). On the page the mode picker stands outside `#app` (`DomModePicker`), the
 time rewrites only itself (`DomSpeedrunTimer`), and the app's `speedrun` class sizes the board
-(`speedrun.css`, which also stacks a computer's wide window around the board), so a speedrun coming or going rebuilds a computer's board (`WebState.keepsBoardFrom`). `WebState.glide`, one-time like `focus`, marks the frame after a switch of mode or a New of another size; `DomGlide` draws that frame inside `document.startViewTransition`, so it lands a frame later, and frames arriving meanwhile replace it; one arriving after it has drawn rebuilds the named elements, which ends the animation early.
+(`speedrun.css`, which also stacks a computer's wide window around the board), so a speedrun coming or going rebuilds a computer's board (`WebState.keepsBoardFrom`). `WebState.glide`, one-time like `focus`, marks the frame after a switch of mode or a New of another size; (Off until GH-394: every change is drawn at once.) `DomGlide` draws that frame inside `document.startViewTransition`, so it lands a frame later, and frames arriving meanwhile replace it; one arriving after it has drawn rebuilds the named elements, which ends the animation early.
 
 **Hidden start (GH-381).** A variant of Speedrun mode: `SpeedrunVariant` on `Speedrun`, switched
 with `switchSpeedrun(variant, …)` (`null` is Normal), and `SpeedrunState.covered` until
