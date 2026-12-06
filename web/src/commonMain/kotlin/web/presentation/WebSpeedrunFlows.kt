@@ -41,11 +41,13 @@ internal class WebSpeedrunFlows(
         }
     }
 
-    /** Uncovers a hidden run's board, which starts its clock (GH-381). */
-    fun onReveal() {
-        if (!game.idle) return
+    /** Uncovers a hidden run's board, which starts its clock (GH-381): by a click or tap on the cover, or by a key with focus on the
+     *  control keyed [from]. On a computer focus goes to the board, unless another control has it. */
+    fun onReveal(from: String? = Focus.Board.key) {
+        if (!game.idle || viewModel.speedrun()?.covered != true) return
+        game.status = null
         viewModel.revealSpeedrun()
-        game.render()
+        game.render(focus = game.onBoard.takeIf { from == null || from == Focus.Board.key })
     }
 
     /** The explanation's answer: `true` is Start speedrun. */

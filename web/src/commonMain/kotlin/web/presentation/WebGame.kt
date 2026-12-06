@@ -80,8 +80,8 @@ class WebGame internal constructor(
     /** What the next frame says (GH-166); [render] hands it on once. */
     internal var saying: String? = null
     internal val idle get() = modal.shown == null && flow?.isActive != true && !dragging.active
-    /** Mordie's solution screen (GH-126): the board is the replay's, not the player's. */
-    internal val playable get() = idle && !viewModel.isSolved() && viewModel.solution() == null
+    /** Mordie's solution screen (GH-126): the board is the replay's, not the player's. A covered board takes nothing either (GH-381). */
+    internal val playable get() = idle && !viewModel.isSolved() && viewModel.solution() == null && viewModel.speedrun()?.covered != true
 
     /** Answers the viewModel's requests, then starts the tutorial on a first launch, else runs the startup restore. */
     internal fun start() {
