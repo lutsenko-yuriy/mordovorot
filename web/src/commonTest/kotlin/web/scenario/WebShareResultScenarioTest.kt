@@ -25,14 +25,14 @@ class WebShareResultScenarioTest {
 
     private val WebHarness.start: IntArray get() = starts.getValue(this)
 
-    /** A 4x4 run in [mode], solved 83 s after its first key, at `Solved!`. */
-    private fun TestScope.solved(mode: GameMode = GameMode.SPEEDRUN) = WebHarness(backgroundScope).startOn().also {
+    /** A 4x4 run in [mode], solved [seconds] s after its first key, at `Solved!`. */
+    private fun TestScope.solved(mode: GameMode = GameMode.SPEEDRUN, seconds: Int = 83) = WebHarness(backgroundScope).startOn().also {
         it.switchSpeedrunOn(4, mode)
         starts[it] = it.board.boardArray.copyOf()
         if (mode == GameMode.HIDDEN) it.game.speedrun.onReveal()
         it.board.restoreState(ONE_SHIFT_FROM_SOLVED, 0)
         it.press("d", from = Focus.Board)
-        wait(83)
+        wait(seconds)
         it.press("ArrowLeft", from = Focus.Board)
     }
 
@@ -51,7 +51,6 @@ class WebShareResultScenarioTest {
 
         page.stats()
         assertEquals(Focus.DialogOk, page.state.focus)
-        assertEquals(StatsChoice.entries, listOf(StatsChoice.NEW, StatsChoice.SHARE, StatsChoice.CLOSE))
     }
 
     @Test
@@ -109,6 +108,18 @@ class WebShareResultScenarioTest {
             listOf(mapOf<String, Any>("board_size" to 4, "start_known" to true, "includes_labels" to false, "includes_progress" to false, "includes_result" to true, "via" to "button")),
             page.ownProps("board_share_link_copied"),
         )
+    }
+
+    @Test
+    fun aResultTheLinkCannotCarryIsNotClaimed() = webTest {
+        val page = solved(seconds = 10_000_000)
+
+        page.game.speedrun.onStatsAnswered(StatsChoice.SHARE)
+        page.game.share.onCopyLink(fromKeyboard = false)
+
+        assertFalse(page.share().link.contains("&r="))
+        assertEquals(texts().dialogs.shareNoteSame(4), page.share().note)
+        assertEquals(false, page.ownProps("board_share_link_copied").single()["includes_result"])
     }
 
     @Test

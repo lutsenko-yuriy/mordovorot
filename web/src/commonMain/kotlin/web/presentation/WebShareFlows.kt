@@ -106,8 +106,10 @@ internal class WebShareFlows(
      *  returns to `Solved!` as the caller draws it. */
     suspend fun askResult(run: SolvedRun) {
         val side = viewModel.squareSide()
-        val link = ShareLink.of(address.base(), side, run.start, result = run.result)
-        val dialog = WebDialog.Share(link, side, startKnown = true, qr = qrOf(link), result = run.result)
+        // A result the link can't carry (ShareLink.carries) is left out of it, and of what the dialog says.
+        val result = run.result.takeIf(ShareLink::carries)
+        val link = ShareLink.of(address.base(), side, run.start, result = result)
+        val dialog = WebDialog.Share(link, side, startKnown = true, qr = qrOf(link), result = result)
         analytics.track(
             "screen_share_dialog",
             mapOf("board_size" to side, "start_known" to true, "include_labels" to false, "include_progress" to false, "opened_from" to "speedrun_stats", "speedrun_variant" to run.result.variant.wire),
