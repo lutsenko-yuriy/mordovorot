@@ -9,9 +9,15 @@ const modeFragment = mode => ({ "shared-labels": "#b=TBEQERBJAA&l=pairs", "share
 /** Gets the page to the screen [mode] names: the solution screen, a dialog, or neither. */
 async function setUpMode(win, mode, step, board) {
     // GH-380: a speedrun on a board of the case's size; speedrun-solved solves it too, so its stats are open (3x3 only).
-    if (mode.startsWith("speedrun")) {
-        await startSpeedrun(win, board);
-        if (mode === "speedrun-solved") await solve3x3(win);
+    // GH-381: mode=hidden starts a Hidden one, its board covered.
+    if (mode.startsWith("speedrun") || mode.startsWith("hidden")) {
+        await startSpeedrun(win, board, mode.startsWith("hidden") ? "hidden" : "speedrun");
+        if (mode === "hidden-solved") {
+            // The board is under its cover until it is pressed.
+            win.document.querySelector(".cover")?.dispatchEvent(new win.PointerEvent("pointerdown", { bubbles: true, cancelable: true }));
+            await settled(win);
+        }
+        if (mode.endsWith("-solved")) await solve3x3(win);
     }
     if (mode === "tutorial") {
         // GH-288: plays the shifts the steps before [step] ask: row 1 left, column 2 up, row 3 right twice, column 4 down.
@@ -54,13 +60,13 @@ async function setUpMode(win, mode, step, board) {
     }
 }
 
-/** GH-380: flips the Speedrun switch on, starts the speedrun and picks a [board]x[board] one. */
-async function startSpeedrun(win, board) {
+/** GH-380: picks [mode] (`speedrun` or `hidden`, GH-381) in the mode picker, starts the speedrun and picks a [board]x[board] one. */
+async function startSpeedrun(win, board, mode) {
     const press = async key => {
         (await waitFor(() => win.document.querySelector(`[data-focus="${key}"]`), 2000))?.click();
         await settled(win);
     };
-    await press("mode-select");
+    await press(`mode-${mode}`);
     await press("dialog-ok");
     await press(`size-${board}`);
 }

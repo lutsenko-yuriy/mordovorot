@@ -26,7 +26,7 @@ const sizeList = q.get("sizes") || (keys ? "1200x800" : "portrait");
 const sizes = (PRESETS[sizeList] || sizeList).split(",");
 // mode=tutorial (GH-288) opens the fixed 4x4 tutorial board, so measures it only. mode=shared-labels (GH-267) and mode=shared-progress (GH-272) open a fixed 4x4 link, so they measure 4x4 only.
 const boards = (q.get("boards") || (keys || q.get("mode")?.startsWith("shared-") || q.get("mode") === "tutorial" ? "4" : "3,4,5")).split(",").map(Number);
-const mode = q.get("mode") || "play"; // play | dialog | share | solution | offline | shared-labels | shared-progress | tutorial | speedrun | speedrun-solved
+const mode = q.get("mode") || "play"; // play | dialog | share | solution | offline | shared-labels | shared-progress | tutorial | speedrun | speedrun-solved | hidden | hidden-solved
 // GH-262: update=ready has the page find a new version, which it takes a worker for.
 // update=uncontrolled (GH-262): the page the worker never took control of (a first visit), where nothing but the worker's
 // own state says an Update is done.
