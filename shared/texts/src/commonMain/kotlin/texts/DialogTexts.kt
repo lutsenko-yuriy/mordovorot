@@ -40,6 +40,8 @@ interface DialogTexts {
     /** The hidden start's explanation (GH-381), under [speedrunStart]'s button too. */
     val speedrunHiddenTitle: String
     val speedrunHiddenMessage: String
+    /** The line naming a shared result (GH-382), above the explanation: a friend's [side] x [side] board, [time] as the clock shows it and [moves]. */
+    fun speedrunSharedResult(side: Int, time: String, moves: Int): String
 
     /** A solved speedrun's stats: the dialog's title and its rows' names. */
     val speedrunStatsTitle: String

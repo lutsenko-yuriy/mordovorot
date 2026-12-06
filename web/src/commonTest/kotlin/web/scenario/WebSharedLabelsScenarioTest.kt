@@ -41,7 +41,7 @@ class WebSharedLabelsScenarioTest {
             page.ownProps("screen_shared_labels_dialog"),
         )
         assertEquals(
-            listOf(mapOf("result" to "started", "board_size" to 4, "labels" to "differs", "progress" to "none")),
+            listOf(mapOf("result" to "started", "board_size" to 4, "labels" to "differs", "progress" to "none", "result_shared" to "none")),
             page.ownProps("shared_board_opened"),
         )
     }

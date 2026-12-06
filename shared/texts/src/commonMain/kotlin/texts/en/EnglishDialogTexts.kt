@@ -32,6 +32,7 @@ object EnglishDialogTexts : DialogTexts {
     override val speedrunSaveMessage = "Your game couldn't be saved automatically, and the speedrun replaces it."
     override val speedrunHiddenTitle = "Hidden speedrun"
     override val speedrunHiddenMessage = "Solve a bigger board against the clock without seeing it first. The board stays covered until you start, which starts the clock. The clock never pauses. A speedrun is not saved. Your current game comes back when you switch back to Normal."
+    override fun speedrunSharedResult(side: Int, time: String, moves: Int) = "A friend did this ${side}x$side board in $time with ${englishMoves(moves)}."
     override val speedrunStatsTitle = "Solved!"
     override val speedrunTime = "Time"
     override val speedrunMoves = "Moves"

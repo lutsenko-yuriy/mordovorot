@@ -290,7 +290,7 @@ web/                     # :web - the browser client (GH-110): `jvm()` + `js { b
 │   ├── presentation/WebControlsDialog.kt # The Controls dialog's flow over WebGame's modal and the session's mode (GH-171)
 │   ├── presentation/WebAlphabetHint.kt # GH-332: the alphabet hint's flow (`[ Hint 8 ]`, `WebDialog.AlphabetHint`), shaped like WebControlsDialog; its spoken letters
 │   ├── application/ShareTogglePreference.kt # GH-267, GH-272: a Share dialog toggle (`Include my tile labels` under `share_labels`, `Include my progress` under `share_progress`), on or off, read once per session
-│   ├── presentation/WebSpeedrunFlows.kt # GH-380: Speedrun mode's flows: the explanation, `keepReturnPoint` and its save question, the size picker, switching off and the return, a launch in the mode, a share link leaving it, and a solved run's stats (`WebDialog.SpeedrunStats`, opened by `WebShifts`)
+│   ├── presentation/WebSpeedrunFlows.kt # GH-380: Speedrun mode's flows: the explanation, `keepReturnPoint` and its save question, the size picker, switching off and the return, a launch in the mode, a share link leaving it, a result link's explanation and race (`openShared`, GH-382), and a solved run's stats (`WebDialog.SpeedrunStats`, opened by `WebShifts`)
 │   ├── application/SpeedrunPreference.kt # GH-380: the remembered mode (`speedrun` = `on`/`off`), the save to come back to (`speedrun_return`) and the save name it had (`speedrun_return_name`)
 │   ├── presentation/WebFrames.kt     # `WebFrames`: what `WebGame` shows now, as a WebState (GH-380, split out of WebGame)
 │   ├── presentation/WebRestartFlows.kt # GH-349: `[ Restart ]` and R: a won board restarts at once, else the `RestartSave` question (Cancel / Don't save / Save through `saveFlow("restart")`), then `viewModel.restartGame`
@@ -316,7 +316,7 @@ web/                     # :web - the browser client (GH-110): `jvm()` + `js { b
 │   ├── presentation/KeyHints.kt      # The web's Controls key list and the hints under the board, in play and on
 │   │                    # the solution screen (GH-171); selectKeys/shiftKeys name a key for the
 │   │                    # tutorial's ways lines (GH-290)
-│   ├── presentation/WebDialog.kt     # GH-382 (planned): the WebDialog types, moved out of WebState.kt
+│   ├── presentation/WebDialog.kt     # GH-382: the WebDialog types and their helpers, moved out of WebState.kt
 │   ├── presentation/WebState.kt      # One frame: tiles (1-based), Moves, Mordie's spot, solved, status, WebDialog,
 │   │                    # the dragged line's live offset; the Give Up row, the solution screen and
 │   │                    # the replay shift to slide (GH-126); the tile labels and tileTexts (GH-139);
@@ -439,7 +439,7 @@ web/                     # :web - the browser client (GH-110): `jvm()` + `js { b
 ├── src/jsMain/kotlin/web/presentation/DomPlayKeys.kt # GH-171: keys outside dialogs -> WebGame.onKey, and PressedWith from
 │                                       # every keydown and pointerdown, in the capture phase
 ├── src/jsMain/kotlin/web/presentation/DomSolution.kt # The step list, Prev/Next/Restart and the Give Up row (GH-126), with its `[ Tutorial ]` button (GH-289); GH-332: `[ Hint ]` between them, `[ Tutorial 9 ]`
-├── src/jsMain/kotlin/web/presentation/DomSpeedrunDialogs.kt # GH-380: the speedrun explanation, save question and stats
+├── src/jsMain/kotlin/web/presentation/DomSpeedrunDialogs.kt # GH-380: the speedrun explanation (GH-382: a result link's friend line above it), save question and stats
 ├── src/jsMain/kotlin/web/presentation/DomModePicker.kt # GH-381 (GH-380's Speedrun switch before it): the mode picker in the top left corner, outside #app and first in <body>, as the language picker is: three toggles or a dropdown; marks `body.speedrun-offered` while it shows
 ├── src/jsMain/kotlin/web/presentation/DomCover.kt # GH-381: a hidden run's cover, a focusable non-button keyed `board`, whose pointerdown reveals
 ├── src/jsMain/kotlin/web/presentation/DomMordie.kt # GH-381: Mordie's spot and message feed, split from DomRenderer

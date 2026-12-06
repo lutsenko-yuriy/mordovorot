@@ -3,8 +3,14 @@
 
 /** The fragment the page opens with. mode=shared-labels is a visit to a share link (GH-267) to a 4x4 board that
  *  carries Pairs, which the default Numbers differ from, so the page asks about them. mode=shared-progress (GH-272)
- *  is one that carries the sender's progress, `n12`: no prompt, Mordie's opening line says it. */
-const modeFragment = mode => ({ "shared-labels": "#b=TBEQERBJAA&l=pairs", "shared-progress": "#b=TBEQERBJAA&p=n12" })[mode] ?? "";
+ *  is one that carries the sender's progress, `n12`: no prompt, Mordie's opening line says it. mode=shared-result and
+ *  shared-result-hidden (GH-382) carry a speedrun result, `s83.48` or `h83.48`: the page opens that variant's explanation, naming it. */
+const modeFragment = mode => ({
+    "shared-labels": "#b=TBEQERBJAA&l=pairs",
+    "shared-progress": "#b=TBEQERBJAA&p=n12",
+    "shared-result": "#b=TBEQERBJAA&r=s83.48",
+    "shared-result-hidden": "#b=TBEQERBJAA&r=h83.48",
+})[mode] ?? "";
 
 /** Gets the page to the screen [mode] names: the solution screen, a dialog, or neither. */
 async function setUpMode(win, mode, step, board) {

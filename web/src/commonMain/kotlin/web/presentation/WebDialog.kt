@@ -3,6 +3,7 @@ package web.presentation
 import texts.texts
 import application.viewmodel.KeyboardLayout
 import application.viewmodel.SharedProgress
+import application.viewmodel.SharedResult
 import application.viewmodel.SpeedrunVariant
 import application.viewmodel.TileLabelGroup
 import application.viewmodel.TileLabels
@@ -115,8 +116,11 @@ sealed interface WebDialog {
         val message: String get() = texts().dialogs.restartSaveMessage
     }
 
-    /** The explanation of a speedrun in [variant] (GH-380, GH-381), every time the mode picker asks for it: Cancel or Start speedrun, where focus starts. */
-    data class Speedrun(val variant: SpeedrunVariant) : WebDialog {
+    /** The explanation of a speedrun in [variant] (GH-380, GH-381), every time the mode picker asks for it: Cancel or Start speedrun, where focus starts.
+     *  A link's [shared] result adds the line naming it, for its [side] (GH-382). */
+    data class Speedrun(val variant: SpeedrunVariant, val shared: SharedResult? = null, val side: Int = 0) : WebDialog {
+        /** The line about a friend's result, above the explanation; `null` off a result link. */
+        val friendLine: String? get() = shared?.let { texts().dialogs.speedrunSharedResult(side, it.time, it.moves) }
         val message: String get() = with(texts().dialogs) { if (variant == SpeedrunVariant.HIDDEN) speedrunHiddenMessage else speedrunMessage }
     }
 

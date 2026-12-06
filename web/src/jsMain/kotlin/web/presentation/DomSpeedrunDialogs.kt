@@ -5,13 +5,16 @@ import texts.texts
 import web.presentation.a11y.focusKey
 
 /** The explanation of Speedrun mode (GH-380). */
-internal fun Element.speedrunExplanation(dialog: WebDialog.Speedrun, game: WebGame) = append(
-    text("message", dialog.message),
-    actions(
-        button(texts().dialogs.cancel, "secondary") { game.speedrun.onStartAnswered(false) }.focusKey(Focus.DialogCancel),
-        button(texts().dialogs.speedrunStart) { game.speedrun.onStartAnswered(true) }.focusKey(Focus.DialogOk),
-    ),
-)
+internal fun Element.speedrunExplanation(dialog: WebDialog.Speedrun, game: WebGame) {
+    dialog.friendLine?.let { append(text("message friend", it)) }
+    append(
+        text("message", dialog.message),
+        actions(
+            button(texts().dialogs.cancel, "secondary") { game.speedrun.onStartAnswered(false) }.focusKey(Focus.DialogCancel),
+            button(texts().dialogs.speedrunStart) { game.speedrun.onStartAnswered(true) }.focusKey(Focus.DialogOk),
+        ),
+    )
+}
 
 /** A solved speedrun's stats (GH-380). */
 internal fun Element.speedrunStats(dialog: WebDialog.SpeedrunStats, game: WebGame) = append(

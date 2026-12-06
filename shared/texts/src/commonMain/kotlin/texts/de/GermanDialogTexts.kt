@@ -32,6 +32,7 @@ object GermanDialogTexts : DialogTexts {
     override val speedrunSaveMessage = "Dein Spiel ließ sich nicht automatisch speichern, und der Speedrun ersetzt es."
     override val speedrunHiddenTitle = "Verdeckter Speedrun"
     override val speedrunHiddenMessage = "Löse ein größeres Brett gegen die Uhr, ohne es vorher zu sehen. Das Brett bleibt verdeckt, bis du startest, und damit startet die Uhr. Die Uhr pausiert nie. Ein Speedrun wird nicht gespeichert. Dein aktuelles Spiel kommt zurück, wenn du wieder zu Normal wechselst."
+    override fun speedrunSharedResult(side: Int, time: String, moves: Int) = "Ein Freund hat dieses ${side}x$side-Brett in $time mit ${germanMoves(moves, dative = true)} gelöst."
     override val speedrunStatsTitle = "Gelöst!"
     override val speedrunTime = "Zeit"
     override val speedrunMoves = "Züge"

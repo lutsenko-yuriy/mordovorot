@@ -5,6 +5,9 @@ import application.viewmodel.SpeedrunVariant
 import application.viewmodel.GameViewModel
 import application.viewmodel.ReturnPoint
 import application.viewmodel.SpeedrunTime
+import application.viewmodel.SharedResult
+import texts.texts
+import web.application.LinkBoard
 import web.application.SpeedrunPreference
 import web.presentation.a11y.Announcements
 
@@ -26,6 +29,9 @@ internal class WebSpeedrunFlows(
     private var returnSaveName = preference.returnSaveName()
 
     val on: Boolean get() = viewModel.speedrun() != null
+
+    /** Whether the `speedrun` kill switch is on (GH-382). */
+    val available: Boolean get() = enabled
 
     /** The mode the picker shows; `null` hides it: the kill switch is off, or the tutorial is yet to end. */
     fun picker(): GameMode? = GameMode.of(viewModel.speedrun()?.variant).takeIf { enabled && game.tutorial.done && !game.tutorial.running }
@@ -78,21 +84,10 @@ internal class WebSpeedrunFlows(
         val named = mapOf("speedrun_variant" to variant.wire)
         // The moves a speedrun would put away are the normal game's (GH-381).
         val moves = if (fromNormal) mapOf("move_count" to viewModel.moveCount()) else emptyMap()
-        analytics.track("screen_speedrun_dialog", mapOf("board_size" to side) + moves + named)
-        if (!modal.ask<Boolean>(WebDialog.Speedrun(variant), leadsOn = { it })) return game.cancelled("speedrun", named)
+        analytics.track("screen_speedrun_dialog", mapOf("board_size" to side) + moves + named + SHARED_NO)
+        if (!modal.ask<Boolean>(WebDialog.Speedrun(variant), leadsOn = { it })) return game.cancelled("speedrun", named + SHARED_NO)
         // Only the normal game is kept: from a speedrun the one kept stays.
-        var kept: String? = null
-        if (fromNormal) {
-            kept = when (val point = viewModel.keepReturnPoint()) {
-                is ReturnPoint.Saved -> point.name
-                ReturnPoint.None -> null
-                ReturnPoint.Failed -> when (askToSave()) {
-                    ReplaySaveChoice.CANCEL -> return
-                    ReplaySaveChoice.SAVE -> if (game.saveFlow("speedrun")) viewModel.currentSaveName() else return
-                    ReplaySaveChoice.DONT_SAVE -> null
-                }
-            }
-        }
+        val kept = if (fromNormal) (keepNormalGame() ?: return) else null
         val size = game.dialogs.chooseSize("mode_picker", variant)
         if (size == null) {
             // A save just made moved it to the board.
@@ -100,13 +95,51 @@ internal class WebSpeedrunFlows(
             return
         }
         // The name the game has now, a save just made included.
-        if (fromNormal) keep(kept, viewModel.currentSaveName())
+        if (kept != null) keep(kept.name, viewModel.currentSaveName())
         preference.rememberVariant(variant)
         viewModel.switchSpeedrun(variant, "mode_picker")
         newGame(size, "mode_picker")
         if (fromNormal) game.gliding = Glide.SPEEDRUN_ON else game.glideFrom(side)
         game.closing = game.onBoard ?: Focus.PageStart
     }
+
+    /** A share link with a result is about to open (GH-382): the explanation of its variant, naming the result, and Start speedrun
+     *  begins the link's board in that variant, with no size picker. Whether it began; a Cancel leaves everything as it was. */
+    suspend fun openShared(link: LinkBoard.Playable, result: SharedResult): Boolean {
+        val variant = result.variant
+        val side = link.side
+        val fromNormal = !on
+        val named = mapOf("speedrun_variant" to variant.wire, "from_shared_result" to true)
+        val moves = if (fromNormal) mapOf("move_count" to viewModel.moveCount()) else emptyMap()
+        analytics.track("screen_speedrun_dialog", mapOf("board_size" to viewModel.squareSide()) + moves + named)
+        if (!modal.ask<Boolean>(WebDialog.Speedrun(variant, result, side), leadsOn = { it })) {
+            game.cancelled("speedrun", named)
+            return false
+        }
+        val kept = if (fromNormal) (keepNormalGame() ?: return false) else null
+        if (kept != null) keep(kept.name, viewModel.currentSaveName())
+        val from = viewModel.squareSide()
+        preference.rememberVariant(variant)
+        viewModel.startSharedSpeedrun(link.tiles, variant)
+        analytics.track("shared_board_opened", mapOf("result" to "started", "board_size" to side, "labels" to "none", "progress" to "none", "result_shared" to variant.wire))
+        game.showStatus(texts().status.startedShared(side))
+        if (fromNormal) game.gliding = Glide.SPEEDRUN_ON else game.glideFrom(from)
+        return true
+    }
+
+    /** The normal game kept before a speedrun replaces it, asking about a save when it can't be autosaved; `null` when the player cancelled. */
+    private suspend fun keepNormalGame(): Kept? = when (val point = viewModel.keepReturnPoint()) {
+        is ReturnPoint.Saved -> Kept(point.name)
+        ReturnPoint.None -> Kept(null)
+        ReturnPoint.Failed -> when (askToSave()) {
+            ReplaySaveChoice.CANCEL -> null
+            ReplaySaveChoice.SAVE -> if (game.saveFlow("speedrun")) Kept(viewModel.currentSaveName()) else null
+            ReplaySaveChoice.DONT_SAVE -> Kept(null)
+        }
+    }
+
+    /** The save the normal game was kept as, `null` for none. */
+    private class Kept(val name: String?)
 
     private suspend fun showStats() {
         val run = viewModel.speedrun() ?: return
@@ -158,5 +191,9 @@ internal class WebSpeedrunFlows(
     private fun newGame(size: Int, trigger: String) {
         viewModel.newGame(size, trigger)
         game.saying = Announcements.newGame(size)
+    }
+
+    private companion object {
+        val SHARED_NO = mapOf("from_shared_result" to false)
     }
 }
