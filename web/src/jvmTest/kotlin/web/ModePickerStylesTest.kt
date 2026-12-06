@@ -29,8 +29,14 @@ class ModePickerStylesTest {
     }
 
     @Test
-    fun `the cover fills the board's frame and shows a ring for keyboard focus`() {
+    fun `the cover fills the board's frame and its line is sized from the tile and clipped`() {
         assertTrue(Regex("""\.cover \{[^}]*width: calc\(var\(--side\) \* var\(--pitch\)\);[^}]*height: calc\(var\(--side\) \* var\(--pitch\)\);""").containsMatchIn(sheet), sheet)
-        assertTrue(Regex("""\.cover:focus-visible \{[^}]*outline: 3px solid""").containsMatchIn(sheet), sheet)
+        assertTrue(Regex("""\.cover \{[^}]*overflow: hidden;[^}]*font-size: min\(1\.1rem, calc\(var\(--tile\) \* 0\.3\)\);""").containsMatchIn(sheet), sheet)
+    }
+
+    @Test
+    fun `the cover rings for keyboard focus only once a key was pressed`() {
+        assertTrue(Regex("""\.cover:focus-visible \{[^}]*outline: none;""").containsMatchIn(sheet), sheet)
+        assertTrue(Regex("""\.app\.keyboard \.cover:focus-visible \{[^}]*outline: 3px solid""").containsMatchIn(sheet), sheet)
     }
 }

@@ -450,27 +450,27 @@ mouse play 1200x800 4x4 | Enter native -> focus board role button name "Click th
 mouse play 1200x800 4x4 | start - -> focus board role grid name "Board" | dialog - | ring none | keyboard no | inert - | said "New 4x4 game"
 mouse play 1200x800 4x4 | mouse:Hidden - -> focus dialog-ok role button name "Start speedrun" | dialog "Hidden speedrun" | ring none | keyboard no | inert DIV.mode-picker DIV.stage DIV.panel DIV.language-picker FOOTER.footer | said -
 mouse play 1200x800 4x4 | click:Start speedrun - -> focus size-4 role button name "4x4" | dialog "New game size" | ring none | keyboard no | inert DIV.mode-picker DIV.stage DIV.panel DIV.language-picker FOOTER.footer | said -
-mouse play 1200x800 4x4 | click:3x3 - -> focus board role button name "Click the board or press any key" | dialog - | ring solid | keyboard no | inert - | said "New 3x3 game"
-mouse hidden 1200x800 3x3 | start - -> focus board role button name "Click the board or press any key" | dialog - | ring solid | keyboard no | inert - | said "New 3x3 game"
+mouse play 1200x800 4x4 | click:3x3 - -> focus board role button name "Click the board or press any key" | dialog - | ring none | keyboard no | inert - | said "New 3x3 game"
+mouse hidden 1200x800 3x3 | start - -> focus board role button name "Click the board or press any key" | dialog - | ring none | keyboard no | inert - | said "New 3x3 game"
 mouse hidden 1200x800 3x3 | Tab native -> focus new role button name "New" shortcut 1 | dialog - | ring solid | keyboard yes | inert - | said -
 mouse hidden 1200x800 3x3 | Tab native -> focus labels role button name "Labels" shortcut 4 | dialog - | ring solid | keyboard yes | inert - | said -
-mouse hidden 1200x800 3x3 | start - -> focus board role button name "Click the board or press any key" | dialog - | ring solid | keyboard no | inert - | said "New 3x3 game"
+mouse hidden 1200x800 3x3 | start - -> focus board role button name "Click the board or press any key" | dialog - | ring none | keyboard no | inert - | said "New 3x3 game"
 mouse hidden 1200x800 3x3 | focus:new - -> focus new role button name "New" shortcut 1 | dialog - | ring none | keyboard no | inert - | said -
 mouse hidden 1200x800 3x3 | Enter native -> focus size-3 role button name "3x3" | dialog "New game size" | ring solid | keyboard yes | inert DIV.mode-picker DIV.stage DIV.panel DIV.language-picker FOOTER.footer | said -
 mouse hidden 1200x800 3x3 | Escape page -> focus new role button name "New" shortcut 1 | dialog - | ring solid | keyboard yes | inert - | said -
 mouse hidden 1200x800 3x3 | 4 page -> focus label-numbers role radio name "Numbers" checked | dialog "Tile labels" | ring solid | keyboard yes | inert DIV.mode-picker DIV.stage DIV.panel DIV.language-picker FOOTER.footer | said -
 mouse hidden 1200x800 3x3 | Escape page -> focus new role button name "New" shortcut 1 | dialog - | ring solid | keyboard yes | inert - | said -
-mouse hidden 1200x800 3x3 | start - -> focus board role button name "Click the board or press any key" | dialog - | ring solid | keyboard no | inert - | said "New 3x3 game" | grid - | read-board -
+mouse hidden 1200x800 3x3 | start - -> focus board role button name "Click the board or press any key" | dialog - | ring none | keyboard no | inert - | said "New 3x3 game" | grid - | read-board -
 mouse hidden 1200x800 3x3 | d page -> focus board role grid name "Board" | dialog - | ring solid | keyboard yes | inert - | said - | grid grid "Board" rows 3 cells 9 unread-copies 0 in-place N row1 "N / N / N" active 0,0 outlined 0,0 new | read-board enabled
 mouse hidden 1200x800 3x3 | d page -> focus board role grid name "Board" | dialog - | ring solid | keyboard yes | inert - | said - | grid grid "Board" rows 3 cells 9 unread-copies 0 in-place N row1 "N / N / N" active 0,1 outlined 0,1 kept | read-board enabled
-mouse hidden 1200x800 3x3 | start - -> focus board role button name "Click the board or press any key" | dialog - | ring solid | keyboard no | inert - | said "New 3x3 game" | grid - | read-board -
+mouse hidden 1200x800 3x3 | start - -> focus board role button name "Click the board or press any key" | dialog - | ring none | keyboard no | inert - | said "New 3x3 game" | grid - | read-board -
 mouse hidden 1200x800 3x3 | Enter page -> focus board role grid name "Board" | dialog - | ring solid | keyboard yes | inert - | said - | grid grid "Board" rows 3 cells 9 unread-copies 0 in-place N row1 "N / N / N" active 0,0 outlined 0,0 new | read-board enabled
 mouse hidden 1200x800 3x3 | Space - -> focus board role grid name "Board" | dialog - | ring solid | keyboard yes | inert - | said - | grid grid "Board" rows 3 cells 9 unread-copies 0 in-place N row1 "N / N / N" active 0,0 outlined 0,0 kept | read-board enabled
-mouse hidden 1200x800 3x3 | start - -> focus board role button name "Click the board or press any key" | dialog - | ring solid | keyboard no | inert - | said "New 3x3 game"
+mouse hidden 1200x800 3x3 | start - -> focus board role button name "Click the board or press any key" | dialog - | ring none | keyboard no | inert - | said "New 3x3 game"
 mouse hidden 1200x800 3x3 | MediaPlayPause - -> focus board role button name "Click the board or press any key" | dialog - | ring solid | keyboard yes | inert - | said -
 mouse hidden 1200x800 3x3 | F5 - -> focus board role button name "Click the board or press any key" | dialog - | ring solid | keyboard yes | inert - | said -
 mouse hidden 1200x800 3x3 | Tab native -> focus new role button name "New" shortcut 1 | dialog - | ring solid | keyboard yes | inert - | said -
-mouse hidden 1200x800 3x3 | start - -> focus board role button name "Click the board or press any key" | dialog - | ring solid | keyboard no | inert - | said "New 3x3 game"
+mouse hidden 1200x800 3x3 | start - -> focus board role button name "Click the board or press any key" | dialog - | ring none | keyboard no | inert - | said "New 3x3 game"
 mouse hidden 1200x800 3x3 | focus:mode-normal - -> focus mode-normal role button name "Normal" | dialog - | ring solid | keyboard no | inert - | said -
 mouse hidden 1200x800 3x3 | Space native -> focus mode-normal role button name "Normal" | dialog - | ring solid | keyboard yes | inert - | said "New 3x3 game"
 mouse hidden-solved 1200x800 3x3 | start - -> focus dialog-ok role button name "New" | dialog "Solved!" | ring none | keyboard no | inert DIV.mode-picker DIV.stage DIV.panel DIV.language-picker FOOTER.footer | said "Solved in N moves"

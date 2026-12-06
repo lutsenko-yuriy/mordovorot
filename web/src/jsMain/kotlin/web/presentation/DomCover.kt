@@ -12,5 +12,7 @@ internal fun cover(line: String, onReveal: () -> Unit): Element = element("div",
     setAttribute("tabindex", "0")
     asCover(this, line)
     textContent = line
-    addEventListener("pointerdown", { (it as MouseEvent).preventDefault(); onReveal() })
+    // The primary button only. A click too, for what presses a control without a pointerdown (Voice Control, a reader's activate): a second reveal does nothing.
+    addEventListener("pointerdown", { event -> (event as MouseEvent).takeIf { it.button.toInt() == 0 }?.let { it.preventDefault(); onReveal() } })
+    addEventListener("click", { onReveal() })
 }

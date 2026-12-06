@@ -84,11 +84,13 @@
     box-sizing: border-box;
     width: calc(var(--side) * var(--pitch));
     height: calc(var(--side) * var(--pitch));
-    padding: 1em;
+    padding: calc(var(--tile) * 0.2);
+    overflow: hidden;
     border-radius: calc(var(--tile) * 0.2);
     background: var(--frame);
     color: var(--muted);
-    font-size: 1.1rem;
+    /* From the tile, so the line shrinks with a small board instead of running past it. */
+    font-size: min(1.1rem, calc(var(--tile) * 0.3));
     font-weight: 600;
     text-align: center;
     cursor: pointer;
@@ -100,7 +102,12 @@
     color: var(--ink);
 }
 
+/* Focused by the script, so the ring waits for a key press, as the buttons' and the board's do (GH-163). */
 .cover:focus-visible {
+    outline: none;
+}
+
+.app.keyboard .cover:focus-visible {
     outline: 3px solid var(--warning);
     outline-offset: 2px;
 }

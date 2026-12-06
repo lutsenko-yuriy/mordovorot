@@ -93,18 +93,21 @@ function measure(win, label) {
     const dialog = doc.querySelector(".dialog");
     const labelsOut = [...doc.querySelectorAll(".tile")]
         .filter(t => t.scrollWidth > t.clientWidth || t.scrollHeight > t.clientHeight).length;
+    // GH-381: a cover's line must fit in it.
+    const coverOut = [...doc.querySelectorAll(".cover")].filter(c => c.scrollWidth > c.clientWidth || c.scrollHeight > c.clientHeight).length;
     const fits = fit === "scroll"
         ? labelsOut === 0 && (tile?.width >= 16 || doc.querySelector(".cover"))
         : de.scrollHeight <= win.innerHeight && toolbar && button
             && toolbar.height < button.height * (toolbarRows + 0.5) && footer && footer.height < 30;
     // clientWidth, not innerWidth: a classic scrollbar, once the page scrolls, takes from the window (GH-168).
-    const ok = fits && de.scrollWidth <= de.clientWidth && overflow <= 0.5 && sideways <= 0;
+    const ok = fits && de.scrollWidth <= de.clientWidth && overflow <= 0.5 && sideways <= 0 && coverOut === 0;
     return `${ok ? "OK  " : "BAD "}${label} page ${de.scrollWidth}x${de.scrollHeight} win ${win.innerWidth}x${win.innerHeight} `
         + `toolbar h${Math.round(toolbar?.height)} w${Math.round(toolbar?.width)}@${round(toolbar)} `
         + `${bubble ? `bubble h${Math.round(bubble.height)} ` : ""}footer h${Math.round(footer?.height)} tiles@${round(tiles)} tile ${Math.round(tile?.width)} `
         + `mordie h${Math.round(mordie?.height)}${panel?.height ? ` panel h${Math.round(panel.height)}` : ""}`
         + `${steps ? ` steps sideways ${sideways}` : ""}${dialog ? ` dialog h${dialog.clientHeight}/${dialog.scrollHeight}` : ""} `
-        + `${fit === "scroll" ? `labels out ${labelsOut} ${scrolled ? `scrolled ${Math.round(scrolled)} ` : ""}` : ""}overflow ${Math.round(overflow)} ${culprit}`;
+        + `${fit === "scroll" ? `labels out ${labelsOut} ${scrolled ? `scrolled ${Math.round(scrolled)} ` : ""}` : ""}overflow ${Math.round(overflow)} ${culprit}`
+        + (doc.querySelector(".cover") ? ` cover ${doc.querySelector(".cover").clientWidth}x${doc.querySelector(".cover").clientHeight} text ${doc.querySelector(".cover").scrollWidth}x${doc.querySelector(".cover").scrollHeight}` : "");
 }
 
 /** GH-243: draws the open Share dialog's QR code to a canvas, in the colours the page paints it, and
