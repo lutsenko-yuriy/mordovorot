@@ -111,7 +111,7 @@ internal class WebSpeedrunFlows(
         val fromNormal = !on
         val named = mapOf("speedrun_variant" to variant.wire, "from_shared_result" to true)
         val moves = if (fromNormal) mapOf("move_count" to viewModel.moveCount()) else emptyMap()
-        analytics.track("screen_speedrun_dialog", mapOf("board_size" to viewModel.squareSide()) + moves + named)
+        analytics.track("screen_speedrun_dialog", mapOf("board_size" to side) + moves + named)
         if (!modal.ask<Boolean>(WebDialog.Speedrun(variant, result, side), leadsOn = { it })) {
             game.cancelled("speedrun", named)
             return false
@@ -124,6 +124,8 @@ internal class WebSpeedrunFlows(
         analytics.track("shared_board_opened", mapOf("result" to "started", "board_size" to side, "labels" to "none", "progress" to "none", "result_shared" to variant.wire))
         game.showStatus(texts().status.startedShared(side))
         if (fromNormal) game.gliding = Glide.SPEEDRUN_ON else game.glideFrom(from)
+        // The control that opened a dialog the link waited for may not be drawn in the mode.
+        game.closing = game.onBoard ?: Focus.PageStart
         return true
     }
 

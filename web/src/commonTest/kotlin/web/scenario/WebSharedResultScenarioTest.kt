@@ -45,6 +45,20 @@ class WebSharedResultScenarioTest {
     }
 
     @Test
+    fun startLeavesFocusOnTheBoardAndNamesTheLinksSize() = webTest {
+        val page = mid()
+        val five = rotatedRow(5)
+        page.game.onSave()
+        page.changeFragment(resultLink(side = 5, tiles = five))
+        page.game.onEscape()
+
+        page.game.speedrun.onStartAnswered(true)
+
+        assertEquals(Focus.Board, page.state.focus)
+        assertEquals(5, page.ownProps("screen_speedrun_dialog").single()["board_size"])
+    }
+
+    @Test
     fun theFriendLineIsOnlyOnAResultLink() = webTest {
         val page = mid()
 
