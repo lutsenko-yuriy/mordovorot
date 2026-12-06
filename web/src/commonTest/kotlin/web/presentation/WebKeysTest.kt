@@ -42,6 +42,11 @@ class WebKeysTest {
         val kept = listOf("Tab", "Escape", "1", "4", "Shift", "Control", "Alt", "AltGraph", "Meta", "CapsLock", "NumLock", "ScrollLock", "F1", "F5", "F12")
         for (key in kept) assertFalse(WebKeys.reveals(KeyPress(key)), key)
 
+        // Keys the system uses, which Windows and Linux send the page too.
+        val system = listOf("AudioVolumeUp", "AudioVolumeDown", "AudioVolumeMute", "MediaPlayPause", "MediaTrackNext", "BrowserBack",
+            "BrowserSearch", "LaunchMail", "LaunchApplication1", "ContextMenu", "PrintScreen", "Unidentified")
+        for (key in system) assertFalse(WebKeys.reveals(KeyPress(key)), key)
+
         assertFalse(WebKeys.reveals(KeyPress("d", modified = true)))
         assertFalse(WebKeys.reveals(KeyPress("d", repeat = true)))
         for (key in listOf("d", "Enter", "ArrowDown")) assertFalse(WebKeys.reveals(KeyPress(key, target = KeyTarget.SELECT)), key)

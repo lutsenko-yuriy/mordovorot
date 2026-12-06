@@ -48,17 +48,19 @@ internal object WebKeys {
         return ToolbarButton.entries.firstOrNull { it.digit.toString() == press.key && live(it, computer) }?.let { PageKey.Digit(it) }
     }
 
-    /** Whether [press] uncovers a hidden run's board (GH-381): any key but those the browser or a focused control needs, and the
+    /** Whether [press] uncovers a hidden run's board (GH-381): any key but those the system, the browser or a focused control uses, and the
      *  digits of the buttons a speedrun keeps. A held key never does. */
-    fun reveals(press: KeyPress): Boolean = !press.modified && !press.repeat && press.key !in BROWSER_KEYS && !FUNCTION_KEY.matches(press.key) &&
+    fun reveals(press: KeyPress): Boolean = !press.modified && !press.repeat && press.key !in KEPT_KEYS && !KEPT_FAMILIES.matches(press.key) &&
         ToolbarButton.entries.none { it.inSpeedrun && it.digit.toString() == press.key } && when (press.target) {
             KeyTarget.OTHER -> true
             KeyTarget.BUTTON -> press.key != "Enter" && press.key != " "
             KeyTarget.SELECT -> false
         }
 
-    private val BROWSER_KEYS = setOf("Tab", "Escape", "Shift", "Control", "Alt", "AltGraph", "Meta", "OS", "CapsLock", "NumLock", "ScrollLock", "Fn", "FnLock")
-    private val FUNCTION_KEY = Regex("F\\d+")
+    private val KEPT_KEYS = setOf("Tab", "Escape", "Shift", "Control", "Alt", "AltGraph", "Meta", "OS", "CapsLock", "NumLock", "ScrollLock", "Fn", "FnLock",
+        "ContextMenu", "PrintScreen", "Unidentified")
+    /** The function keys, and the volume, media, browser and launch keys. */
+    private val KEPT_FAMILIES = Regex("F\\d+|(Audio|Media|Browser|Launch)[A-Z0-9]\\w*")
 
     /** The letter [press] counts as: what it types, or on a non-Latin layout, the Latin letter at its
      *  position (GH-200). A key typing ASCII punctuation there, like Hebrew's W, can't be told from Dvorak's. */
