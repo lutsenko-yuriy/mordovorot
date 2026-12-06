@@ -678,7 +678,7 @@ On the web `WebSpeedrunFlows` switches between the modes (`GameMode`, which the 
 Give Up row and the tutorial, and `WebState.offers` says which toolbar buttons the mode keeps
 (`ToolbarButton.inSpeedrun`). On the page the mode picker stands outside `#app` (`DomModePicker`), the
 time rewrites only itself (`DomSpeedrunTimer`), and the app's `speedrun` class sizes the board
-(`speedrun.css`, which also stacks a computer's wide window around the board), so a speedrun coming or going rebuilds a computer's board (`WebState.keepsBoardFrom`). `WebState.glide`, one-time like `focus`, marks the frame after a switch of mode or a New of another size; `DomGlide` draws that frame inside `document.startViewTransition`, so it lands a frame later, and frames arriving meanwhile replace it; one arriving after it has drawn rebuilds the named elements, which ends the animation early.
+(`speedrun.css`, which also stacks a computer's wide window around the board), so a speedrun coming or going rebuilds a computer's board (`WebState.keepsBoardFrom`). `WebState.glide`, one-time like `focus`, marks the frame after a switch of mode or a New of another size; (Off until GH-394: every change is drawn at once.) `DomGlide` draws that frame inside `document.startViewTransition`, so it lands a frame later, and frames arriving meanwhile replace it; one arriving after it has drawn rebuilds the named elements, which ends the animation early.
 
 **Hidden start (GH-381).** A variant of Speedrun mode: `SpeedrunVariant` on `Speedrun`, switched
 with `switchSpeedrun(variant, …)` (`null` is Normal), and `SpeedrunState.covered` until
