@@ -40,7 +40,7 @@ class WebShareLinkScenarioTest {
         assertContentEquals(SHARED_5X5, page.mordieSearches.latest.original)
         assertEquals(statusTexts.startedShared(5), page.state.status)
         assertEquals(listOf("app_launched", "shared_board_opened"), page.analytics.events.map { it.name })
-        assertEquals(listOf(mapOf("result" to "started", "board_size" to 5, "labels" to "none", "progress" to "none")), page.ownProps("shared_board_opened"))
+        assertEquals(listOf(mapOf("result" to "started", "board_size" to 5, "labels" to "none", "progress" to "none", "result_shared" to "none")), page.ownProps("shared_board_opened"))
     }
 
     @Test
@@ -100,7 +100,7 @@ class WebShareLinkScenarioTest {
         assertNull(page.state.dialog)
         assertEquals(shown(SHARED_4X4), page.state.tiles)
         assertEquals(statusTexts.startedShared(4), page.state.status)
-        assertEquals(listOf(mapOf("result" to "started", "board_size" to 4, "labels" to "none", "progress" to "none")), page.ownProps("shared_board_opened"))
+        assertEquals(listOf(mapOf("result" to "started", "board_size" to 4, "labels" to "none", "progress" to "none", "result_shared" to "none")), page.ownProps("shared_board_opened"))
     }
 
     @Test

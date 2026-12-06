@@ -16,7 +16,7 @@ class WebSpeedrunAnalyticsScenarioTest {
         val page = WebHarness(backgroundScope).startOn()
 
         page.pickMode(GameMode.SPEEDRUN)
-        assertEquals(listOf(mapOf<String, Any>("board_size" to 4, "move_count" to 0, "speedrun_variant" to "standard")), page.ownProps("screen_speedrun_dialog"))
+        assertEquals(listOf(mapOf<String, Any>("board_size" to 4, "move_count" to 0, "speedrun_variant" to "standard", "from_shared_result" to false)), page.ownProps("screen_speedrun_dialog"))
         page.game.speedrun.onStartAnswered(true)
         page.game.onSizeChosen(4)
         assertEquals(listOf(mapOf<String, Any>("enabled" to true, "trigger" to "mode_picker", "from_shared_result" to false, "speedrun_variant" to "standard")), page.ownProps("speedrun_mode_changed"))
@@ -75,7 +75,7 @@ class WebSpeedrunAnalyticsScenarioTest {
         page.store.setException = IllegalStateException("quota")
 
         page.pickMode(GameMode.SPEEDRUN)
-        assertEquals(listOf(mapOf<String, Any>("board_size" to 4, "move_count" to 3, "speedrun_variant" to "standard")), page.ownProps("screen_speedrun_dialog"))
+        assertEquals(listOf(mapOf<String, Any>("board_size" to 4, "move_count" to 3, "speedrun_variant" to "standard", "from_shared_result" to false)), page.ownProps("screen_speedrun_dialog"))
         page.game.speedrun.onStartAnswered(false)
         assertEquals("speedrun", page.props("dialog_cancelled").last()["dialog"])
         assertEquals("standard", page.props("dialog_cancelled").last()["speedrun_variant"])
@@ -111,7 +111,7 @@ class WebSpeedrunAnalyticsScenarioTest {
         val page = WebHarness(backgroundScope).startOn()
 
         page.switchSpeedrunOn(4, GameMode.HIDDEN)
-        assertEquals(listOf(mapOf<String, Any>("board_size" to 4, "move_count" to 0, "speedrun_variant" to "hidden")), page.ownProps("screen_speedrun_dialog"))
+        assertEquals(listOf(mapOf<String, Any>("board_size" to 4, "move_count" to 0, "speedrun_variant" to "hidden", "from_shared_result" to false)), page.ownProps("screen_speedrun_dialog"))
         assertEquals(listOf(mapOf<String, Any>("opened_from" to "mode_picker", "speedrun" to true, "speedrun_variant" to "hidden")), page.ownProps("screen_size_dialog"))
         assertEquals(listOf(mapOf<String, Any>("enabled" to true, "trigger" to "mode_picker", "from_shared_result" to false, "speedrun_variant" to "hidden")), page.ownProps("speedrun_mode_changed"))
         assertEquals(listOf(mapOf<String, Any>("size" to 4, "trigger" to "mode_picker", "speedrun" to true, "speedrun_variant" to "hidden")), page.ownProps("new_game_size_selected"))
@@ -135,7 +135,7 @@ class WebSpeedrunAnalyticsScenarioTest {
 
         page.switchSpeedrunOn(4, GameMode.SPEEDRUN)
 
-        assertEquals(mapOf<String, Any>("board_size" to 4, "speedrun_variant" to "standard"), page.ownProps("screen_speedrun_dialog").last())
+        assertEquals(mapOf<String, Any>("board_size" to 4, "speedrun_variant" to "standard", "from_shared_result" to false), page.ownProps("screen_speedrun_dialog").last())
         assertEquals(
             listOf(mapOf<String, Any>("trigger" to "variant_switch", "board_size" to 4, "duration_seconds" to 2L, "move_count" to 0, "shift_count" to 0, "speedrun_variant" to "hidden")),
             page.ownProps("speedrun_abandoned"),
@@ -150,7 +150,7 @@ class WebSpeedrunAnalyticsScenarioTest {
         page.pickMode(GameMode.HIDDEN)
         page.game.speedrun.onStartAnswered(false)
 
-        assertEquals(listOf(mapOf<String, Any>("dialog" to "speedrun", "via" to "button", "speedrun_variant" to "hidden")), page.ownProps("dialog_cancelled"))
+        assertEquals(listOf(mapOf<String, Any>("dialog" to "speedrun", "via" to "button", "speedrun_variant" to "hidden", "from_shared_result" to false)), page.ownProps("dialog_cancelled"))
     }
 
     @Test

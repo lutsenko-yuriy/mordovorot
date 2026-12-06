@@ -8,6 +8,7 @@ import application.viewmodel.TileLabels
 import web.application.LinkBoard
 import web.application.LinkLabels
 import web.application.LinkProgress
+import web.application.LinkResult
 import web.application.ShareLink
 import web.application.ShareTogglePreference
 import web.infrastructure.contracts.Clipboard
@@ -175,6 +176,9 @@ internal class WebShareFlows(
             }
             is LinkBoard.Playable -> {
                 val side = link.side
+                // A race on the link's board, when the speedrun is on (GH-382); otherwise its result is ignored and the board opens plain.
+                val sent = (link.result as? LinkResult.Sent)?.result
+                if (sent != null && game.speedrun.available) return game.speedrun.openShared(link, sent)
                 val carried = (link.labels as? LinkLabels.Scheme)?.labels
                 // The link's board is a normal game (GH-380).
                 game.speedrun.leaveForLink()
@@ -182,8 +186,8 @@ internal class WebShareFlows(
                 // Straight to the viewModel, not WebGame.autosave: a link opened mid-tutorial asks as before.
                 viewModel.autosave("shared_link")
                 if (viewModel.hasUnsavedProgress() && !modal.ask<Boolean>(WebDialog.OpenShared(side), leadsOn = { it && carried != null })) return false
-                val sent = (link.progress as? LinkProgress.Sent)?.progress
-                viewModel.newGameFrom(link.tiles, sent)
+                val sentProgress = (link.progress as? LinkProgress.Sent)?.progress
+                viewModel.newGameFrom(link.tiles, sentProgress)
                 val own = viewModel.tileLabels()
                 val labels = when {
                     link.labels is LinkLabels.None -> "none"
@@ -196,7 +200,7 @@ internal class WebShareFlows(
                     LinkProgress.Unreadable -> "unreadable"
                     is LinkProgress.Sent -> link.progress.progress.analyticsName
                 }
-                analytics.track("shared_board_opened", mapOf("result" to "started", "board_size" to side, "labels" to labels, "progress" to progress))
+                analytics.track("shared_board_opened", mapOf("result" to "started", "board_size" to side, "labels" to labels, "progress" to progress, "result_shared" to if (link.result == LinkResult.None) "none" else "unreadable"))
                 val started = texts().status.startedShared(side)
                 if (labels == "differs") {
                     // Not drawn on its own: the prompt's frame shows it, so a prompt that follows another doesn't blink.

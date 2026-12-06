@@ -153,6 +153,11 @@ queries=(
   "report=keys&boards=3&mode=speedrun-solved&keys=Tab,Tab,Escape"
   "report=keys&boards=3&mode=speedrun-solved&keys=click:Close,r"
   "report=keys&boards=3&mode=speedrun-solved&keys=focus:dialog-ok,Enter,Escape"
+  # GH-382: a result link opens the explanation with focus on Start speedrun; Enter starts the race on the board, Escape cancels to the size picker.
+  "report=keys&mode=shared-result&keys=Enter,d"
+  "report=keys&mode=shared-result&keys=Escape,Escape"
+  "report=keys&mode=shared-result-hidden&keys=Enter,Enter"
+  "report=keys&mode=shared-result&keys=Tab,Tab,Enter"
   # GH-380: a New of another size glides, and the board still has focus after it, for a select key, in the game and in a speedrun.
   "report=keys&keys=focus:new,Enter,focus:size-5,Enter,d,S-Tab"
   "report=keys&boards=3&mode=speedrun&keys=focus:new,Enter,focus:size-4,Enter,d"

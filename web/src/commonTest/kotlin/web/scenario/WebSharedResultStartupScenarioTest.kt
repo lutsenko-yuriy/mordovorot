@@ -1,55 +1,86 @@
 package web.scenario
 
+import application.viewmodel.SharedResult
+import application.viewmodel.SpeedrunVariant
+import web.application.ShareLink
+import web.presentation.WebDialog
 import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertIs
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+
+private val LINK_TILES = ONE_SHIFT_FROM_SOLVED
+private val LINK = ShareLink.of("", 4, LINK_TILES, result = SharedResult(SpeedrunVariant.STANDARD, 83, 48))
 
 /** GH-382: a result link met at launch, and during the first-launch tutorial (docs/ANALYTICS_EVENTS.md, section GH-382). */
 class WebSharedResultStartupScenarioTest {
 
     @Test
     fun aVisitWithAResultLinkStartsTheRace() = webTest {
-        // A launch with a result link opens the explanation and Start begins the race.
-        // TODO: 1. Launch with a result link.
-        // TODO: 2. The explanation opens, and no restore prompt appears.
-        // TODO: 3. Press Start speedrun: the race begins.
+        val page = WebHarness(backgroundScope).seed("foo", solved(4)).startWithFragment(LINK)
+
+        assertIs<WebDialog.Speedrun>(page.state.dialog)
+        page.game.speedrun.onStartAnswered(true)
+
+        assertNull(page.state.dialog)
+        assertEquals(SpeedrunVariant.STANDARD, page.state.speedrun?.variant)
+        assertEquals(shown(LINK_TILES), page.state.tiles)
+        assertEquals("", page.address.fragment)
     }
 
     @Test
     fun cancelAtLaunchGoesOnToTheRestoreOffer() = webTest {
-        // Cancel at launch lets the usual startup go on to the restore offer.
-        // TODO: 1. Launch with a result link and saves.
-        // TODO: 2. Cancel in the explanation.
-        // TODO: 3. `Restore a saved game?` opens.
+        val page = WebHarness(backgroundScope).seed("foo", solved(4)).startWithFragment(LINK)
+
+        page.game.speedrun.onStartAnswered(false)
+
+        assertIs<WebDialog.Load>(page.state.dialog)
     }
 
     @Test
     fun cancelAtLaunchWithoutSavesOpensThePicker() = webTest {
-        // Cancel at launch with no saves opens the size picker.
-        // TODO: 1. Launch with a result link and no saves.
-        // TODO: 2. Cancel in the explanation.
-        // TODO: 3. The size picker opens.
+        val page = WebHarness(backgroundScope).startWithFragment(LINK)
+
+        page.game.speedrun.onStartAnswered(false)
+
+        assertIs<WebDialog.Size>(page.state.dialog)
     }
 
     @Test
     fun aFirstLaunchShowsTheTutorialFirst() = webTest {
-        // On a first launch the tutorial runs first and the link waits.
-        // TODO: 1. Launch for the first time with a result link.
-        // TODO: 2. The tutorial runs, and the link stays in the address.
-        // TODO: 3. Skip the tutorial: the explanation opens.
+        val page = WebHarness(backgroundScope, firstLaunch = true).startWithFragment(LINK)
+
+        assertNotNull(page.state.guidance)
+        assertTrue(page.address.fragment.isNotEmpty())
+
+        page.game.tutorial.onSkip()
+
+        assertIs<WebDialog.Speedrun>(page.state.dialog)
     }
 
     @Test
     fun theLinkWaitsThroughTheTutorialsEnd() = webTest {
-        // Completing the tutorial opens the waiting link's explanation.
-        // TODO: 1. Launch for the first time with a result link.
-        // TODO: 2. Complete the tutorial.
-        // TODO: 3. The explanation opens after step 6.
+        val page = WebHarness(backgroundScope, firstLaunch = true).startWithFragment(LINK)
+        page.playSteps()
+        assertNull(page.state.dialog)
+
+        waitPause()
+
+        assertIs<WebDialog.Speedrun>(page.state.dialog)
     }
 
     @Test
     fun skipThenCancelKeepsTheTutorialBoard() = webTest {
-        // Cancel after Skip keeps the tutorial's board as the game.
-        // TODO: 1. Skip the tutorial.
-        // TODO: 2. Cancel in the explanation.
-        // TODO: 3. The tutorial board stays the game.
+        val page = WebHarness(backgroundScope, firstLaunch = true).startWithFragment(LINK)
+        page.game.tutorial.onSkip()
+        val tiles = page.state.tiles
+
+        page.game.speedrun.onStartAnswered(false)
+
+        assertNull(page.state.dialog)
+        assertEquals(tiles, page.state.tiles)
+        assertNull(page.state.speedrun)
     }
 }

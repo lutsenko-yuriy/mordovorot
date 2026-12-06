@@ -54,6 +54,11 @@
     color: var(--muted);
 }
 
+/* A friend's result above the explanation (GH-382): the text colour, not the muted one. */
+.dialog .message.friend {
+    color: inherit;
+}
+
 .dialog .warning {
     min-height: 1.4em;
     color: var(--warning);
