@@ -38,7 +38,7 @@ class WebSharedResultScenarioTest {
 
         val dialog = assertIs<WebDialog.Speedrun>(page.state.dialog)
         assertEquals(SpeedrunVariant.STANDARD, dialog.variant)
-        assertEquals("A friend did this 4x4 board in 01:23 with 48 moves.", dialog.friendLine)
+        assertEquals("A friend solved this 4x4 board in 01:23 with 48 moves.", dialog.friendLine)
         assertEquals(Focus.DialogOk, page.state.focus)
         assertEquals(listOf(mapOf<String, Any>("board_size" to 4, "move_count" to 3, "speedrun_variant" to "standard", "from_shared_result" to true)), page.ownProps("screen_speedrun_dialog"))
         assertEquals(emptyList(), page.ownProps("shared_board_opened"))

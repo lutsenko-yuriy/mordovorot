@@ -15,7 +15,7 @@ Every text the player reads lives in `:shared:texts` under a key, English first,
 number or a name is a function that takes it, so each language can inflect it, and a move count is never preformatted.
 
 **Mordie** is cheerful and chatty: first person, a friendly rival who counts moves aloud and is glad to be beaten. He opens
-with `Alright!` or `Okay, so…`, and a friend's progress always opens `Okay, so…`. He has one challenge, `Can you beat it?`.
+with `Alright!` or `Okay, so` (the ellipsis only marks the opener), and a friend's progress always opens `Okay, so`. His challenge is `Can you beat it?`; the tutorial's last step asks `Can you beat my results?`, and German and Russian word the first as "faster" (`Schaffst du es schneller?`).
 A count of the player's moves always carries its unit (`vs your 12 moves`), and `You beat me!` is only for the plain win.
 
 **Every other text** follows four rules:
@@ -24,12 +24,13 @@ A count of the player's moves always carries its unit (`vs your 12 moves`), and 
 - one wording per meaning (`No saves yet.` everywhere, `Your saves`, one sentence for a board that can't be solved);
 - an error says what happened and what to do next, and never blames the player or shows a developer's reason (a damaged save
   reads `'foo' is damaged and can't be loaded. You can delete it in Load.`).
+  English asks with `Please` (`Please try again`); German and Russian keep to a plain informal imperative (`Versuche es noch einmal`), which is polite enough in `du` and `ты`, and use `bitte` and `пожалуйста` sparingly.
 
 **German** and **Russian** keep Mordie's voice: informal (`du`, `ты`), short and warm, with the same four rules. A count is
 inflected by its own language (`1 Zug, 2 Züge`, `1 ход, 2 хода, 5 ходов`), and quotes are the language's own (`„foo“`, `«foo»`).
-Letters and Letter pairs stay Latin on the tiles, and screen readers keep the NATO words. The two Cyrillic schemes and the two Greek ones show in every language; screen readers say Cyrillic with the Russian spelling words and Greek with the letters' names, in the game's language (Feature 11).
+A player's own result lines on the solution screen say `Du hast …` in German and stay impersonal in Russian, whose past tense would have to pick a gender. The board is `Brett` and `доска`; `Rätsel` and `головоломка` appear only in Mordie's chatter, not in the lines that report a result. A save is a `Speicherstand` in German, everywhere. Letters and Letter pairs stay Latin on the tiles, and screen readers keep the NATO words. The two Cyrillic schemes and the two Greek ones show in every language; screen readers say Cyrillic with the Russian spelling words and Greek with the letters' names, in the game's language (Feature 11).
 
-The words the glossary lists under "Known aliases to avoid" never appear in a text; a test enforces it. Screen-reader texts
+The words the glossary lists under "Known aliases to avoid" never appear in a text, and no German or Russian text says `Sie` or `вы`; tests enforce both, and that a translation keeps the name and the count its English text carries and quotes in its own style (GH-397). Screen-reader texts
 keep their terse wording while `docs/CONSTRAINTS.md` freezes screen readers.
 
 ## Features
@@ -816,7 +817,7 @@ A timed way to play in the browser, with a bigger board and nothing to distract.
 - **Switching off** asks nothing and drops an unfinished run. The kept game, the same after any switches between the variants, comes back with its moves and its save name, a reload in between included, saying `Back to your game.` With none kept, a fresh game of the same size starts. A kept save that is gone or can't be read says `Couldn't bring your game back.` and starts a fresh game too.
 - **A launch in the mode** opens the size picker, with no restore offer, in the remembered variant.
 - **A share link** that opens a board switches either variant off first and opens as a normal game; a link that can't be opened leaves the mode on.
-- **A result link** (GH-382, `&r=` in the link, Feature 12) opens that variant's explanation instead, with the line `A friend did this 5x5 board in 01:23 with 48 moves.` above its text (`Ein Freund hat dieses 5x5-Brett in 01:23 mit 48 Zügen gelöst.`, `Друг решил эту доску 5x5 за 01:23, сделав 48 ходов.`), and `[ Cancel ] [ Start speedrun ]` with focus on Start speedrun. Start speedrun begins the link's board in the link's variant with no size picker (a hidden one covered), keeping the normal game first as the mode picker does, and the status line says `Started a shared NxN board.` From a running speedrun the run is dropped, of the same variant too, and the link's board starts. Cancel and Escape change nothing. With the `speedrun` kill switch off the link opens as a plain game, as one with an unreadable result does. At launch the explanation comes before the restore offer or the size picker, which Cancel goes on to; on a first launch the tutorial runs first and the link waits for its end or its Skip.
+- **A result link** (GH-382, `&r=` in the link, Feature 12) opens that variant's explanation instead, with the line `A friend solved this 5x5 board in 01:23 with 48 moves.` above its text (`Ein Freund hat dieses 5x5-Brett in 01:23 mit 48 Zügen gelöst.`, `Друг решил эту доску 5x5 за 01:23, сделав 48 ходов.`), and `[ Cancel ] [ Start speedrun ]` with focus on Start speedrun. Start speedrun begins the link's board in the link's variant with no size picker (a hidden one covered), keeping the normal game first as the mode picker does, and the status line says `Started a shared NxN board.` From a running speedrun the run is dropped, of the same variant too, and the link's board starts. Cancel and Escape change nothing. With the `speedrun` kill switch off the link opens as a plain game, as one with an unreadable result does. At launch the explanation comes before the restore offer or the size picker, which Cancel goes on to; on a first launch the tutorial runs first and the link waits for its end or its Skip.
 - **What stays:** `New`, `Restart` and `Labels`, with their keys, and the board's keys; a computer's key hints list `1 new`, `4 labels`, `R restart` and the board keys. Save, Load, Share, Controls, Give Up, Hint, Tutorial and Mordie are gone, and their digits do nothing.
 - **The clock** starts on the first input: a shift, a select key, or on a computer a press on a tile. It never pauses, for a dialog, a hidden tab or another app.
 - **Cursor steps** count the presses of a select key.

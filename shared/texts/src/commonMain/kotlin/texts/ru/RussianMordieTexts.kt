@@ -26,8 +26,8 @@ object RussianMordieTexts : MordieTexts {
     override fun endingMachine(mine: Int, yours: Int) =
         "Я сделал ${russianMoves(mine)}, а ты ${russianMoves(yours)}! Ты, случайно, не машина?"
 
-    override fun solutionSolved(moves: Int) = "Головоломка решена за ${russianMoves(moves)}."
-    override val solutionNotStarted = "Эта головоломка ещё не тронута."
+    override fun solutionSolved(moves: Int) = "Доска решена за ${russianMoves(moves)}."
+    override val solutionNotStarted = "Эта доска ещё не тронута."
     override fun solutionStopped(moves: Int) = "Остановка после ${russianMovesGenitive(moves)}."
     override fun solutionHere(length: Int) = "Вот как я решил её за ${russianMoves(length)}!"
 }

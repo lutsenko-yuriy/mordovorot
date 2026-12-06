@@ -23,8 +23,9 @@ class GermanPluralsTest {
             listOf("0 Zügen", "1 Zug", "2 Zügen", "21 Zügen"),
             listOf(0, 1, 2, 21).map { texts.dialogs.shareProgressGaveUpAfter(it).substringAfter("nach ").removeSuffix(")") },
         )
-        assertEquals("Rätsel gelöst in 1 Zug.", texts.mordie.solutionSolved(1))
-        assertEquals("Rätsel gelöst in 3 Zügen.", texts.mordie.solutionSolved(3))
+        assertEquals("Du hast es in 1 Zug gelöst.", texts.mordie.solutionSolved(1))
+        assertEquals("Du hast es in 3 Zügen gelöst.", texts.mordie.solutionSolved(3))
+        assertEquals("Du hast nach 1 Zug aufgehört.", texts.mordie.solutionStopped(1))
     }
 
     @Test

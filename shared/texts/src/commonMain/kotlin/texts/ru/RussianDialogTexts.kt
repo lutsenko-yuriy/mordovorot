@@ -34,7 +34,7 @@ object RussianDialogTexts : DialogTexts {
     override val speedrunHiddenTitle = "Скрытый спидран"
     override val speedrunHiddenMessage = "Собери доску побольше на время, не видя её заранее. Доска скрыта, пока ты не начнёшь, и тогда же запускаются часы. Часы не останавливаются. Спидран не сохраняется. Текущая игра вернётся, когда ты снова выберешь «Обычный»."
     override fun speedrunSharedResult(side: Int, time: String, moves: Int) = "Друг решил эту доску ${side}x$side за $time, сделав ${russianMoves(moves)}."
-    override val speedrunStatsTitle = "Собрано!"
+    override val speedrunStatsTitle = "Решено!"
     override val speedrunTime = "Время"
     override val speedrunMoves = "Ходы"
     override val speedrunShifts = "Сдвиги"

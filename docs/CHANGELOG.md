@@ -13,6 +13,12 @@ A record of all versioned releases. For planned work and known issues, see @docs
 - ...
 -->
 
+## [0.65.0] — 2026-12-07
+
+### Changed
+
+- GH-397: [user] The German, Russian and English texts agree with each other: one word for each thing across the game (German `Speicherstand` everywhere, `Du` on the German solution screen, `Решено!` and `доска` in the Russian result lines, `A friend solved this board` in English, and the German Labels button reads `Beschriftungen`). Three new text checks keep them that way.
+
 ## [0.64.0] — 2026-12-06 (PR #402 merged)
 
 ### Added

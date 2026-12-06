@@ -129,6 +129,7 @@ Generated from `bookmarks:` frontmatter in `docs/knowledge/notes/*.md`. Run `pyt
 - [GH-380: Speedrun mode: a standard speedrun with a timer and final stats](GH-380.md)
 - [GH-381: Speedrun mode: hidden start variant](GH-381.md)
 - [GH-382: Speedrun mode: share a result from the stats dialog](GH-382.md)
+- [GH-397: Revisit the string resources for consistency](GH-397.md)
 - [GH-41: Kotlin Multiplatform shared modules: Core, Analytics, Mordie, Storage, ViewModel](GH-41.md)
 - [GH-6: Save and load game state to/from local files](GH-6.md)
 - [GH-62: Move counter](GH-62.md)
