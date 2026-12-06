@@ -988,3 +988,16 @@ Changes to existing entries:
 Not tracked: the time a board stays covered before it is revealed (the clock hasn't started), leaving a covered board that was never revealed (no run started), and opening the phone's dropdown (the switch is tracked). `input_method` on `speedrun_started` already tells how the cover was revealed.
 
 PII: none; only fixed words are added.
+
+## GH-382 (Speedrun mode: share a result)
+
+Planned in `/analyze`; the web client uses `NoopAnalyticsService` until an SDK is wired up (GH-256). No new events or screen views: sharing a result is the Share dialog (GH-243) opened from the speedrun `Solved!` dialog, and opening the link is the speedrun explanation (GH-380, GH-381).
+
+- `screen_share_dialog` gains `opened_from` (`string`, only from the speedrun stats dialog: `speedrun_stats`) and `speedrun_variant` (`standard` or `hidden`, sent with it).
+- `board_share_link_copied` gains `includes_result` (`boolean`): whether the copied link carries a result, which it does when the dialog was opened from `Solved!`.
+- `shared_board_opened` gains `result_shared` (`string`, only when `result` is `started`): `none`, `standard`, `hidden`, or `unreadable` (the result was ignored and the link opens as a plain share).
+- `screen_speedrun_dialog` gains `from_shared_result` (`boolean`): the explanation was opened by a link that carries a result.
+- `speedrun_mode_changed` gains `from_shared_result` (`boolean`): Start speedrun was taken after such a link.
+- `dialog_cancelled` with `dialog` `speedrun` gains `from_shared_result` (`boolean`). `dialog` `share` is unchanged.
+
+Not tracked: the time and moves in the link (the link and its contents are never sent; `board_solved` reports the sender's own run), whether the receiver finishes the race (`board_solved` covers it, as in GH-267 and GH-272), the Share button on `Solved!` (the dialog's opening is the signal), QR scans (indistinguishable from a typed link), and time buckets.

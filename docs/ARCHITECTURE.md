@@ -194,6 +194,7 @@ shared/                  # GH-41: the platform-independent game as Kotlin Multip
 │       │                             # and the PlayerResult it was reached with. One per session (GH-126, GH-273)
 │       ├── PlayerResult.kt        # How the player's game ended (gave up or solved) and its moves (GH-273)
 │       ├── SharedProgress.kt      # What a share link says about the sender's game: Solving, Solved or GaveUp (GH-272)
+│       ├── SharedResult.kt        # GH-382 (planned): what a result link says (variant, seconds, moves) and SolvedRun, a solved speedrun's start and result
 │       ├── TileLabels.kt          # The twelve label schemes (GH-354 adds the pre-reform Russian two, PREREFORM_ALPHABET, 36 labels, up to 6x6, the І written as an escape; GH-313 adds the Cyrillic two, CYRILLIC_ALPHABET; GH-322 the Greek two and GREEK_ALPHABET, 25 labels, the last one U+037E, written as an escape since every normalisation turns it into a semicolon): wireName (analytics, saves, the
 │       │                             # preference), title, maxSide, fits(side), label(tile, side), sampleRow.
 │       │                             # NUMBERS is the default (GH-139)
@@ -302,6 +303,7 @@ web/                     # :web - the browser client (GH-110): `jvm()` + `js { b
 │   │                      # as invalid / unsupported_size / unsolvable. infrastructure.storage.BoardLinkFormat (ADR-0005) holds the board's bits.
 │   │                      # GH-267: an optional `&l=<TileLabels.wireName>` part, read as LinkLabels (None, Unreadable or Scheme)
 │   │                      # GH-272: an optional `&p=<letter><moves>` part (SharedProgress), read as LinkProgress (None, Unreadable or Sent)
+│   │                      # GH-382 (planned): an optional `&r=<s|h><seconds>.<moves>` part (SharedResult), read as LinkResult (None, Unreadable or Sent)
 │   ├── presentation/qr/              # GH-243 (WU1): a DOM-free QR encoder (byte mode, ECC M, versions 1-10: QrCode, ReedSolomon, QrTables, QrMasks) and its SVG path (QrSvg);
 │   │                      # imports only the standard library, a boundary test checks it (as web.presentation.a11y)
 │   ├── infrastructure/contracts/Clipboard.kt     # GH-243 (WU3): copy(text, done), which may be refused; DomClipboard (jsMain) tries the async API, then the old copy command on the selected link field
@@ -314,6 +316,7 @@ web/                     # :web - the browser client (GH-110): `jvm()` + `js { b
 │   ├── presentation/KeyHints.kt      # The web's Controls key list and the hints under the board, in play and on
 │   │                    # the solution screen (GH-171); selectKeys/shiftKeys name a key for the
 │   │                    # tutorial's ways lines (GH-290)
+│   ├── presentation/WebDialog.kt     # GH-382 (planned): the WebDialog types, moved out of WebState.kt
 │   ├── presentation/WebState.kt      # One frame: tiles (1-based), Moves, Mordie's spot, solved, status, WebDialog,
 │   │                    # the dragged line's live offset; the Give Up row, the solution screen and
 │   │                    # the replay shift to slide (GH-126); the tile labels and tileTexts (GH-139);
