@@ -70,26 +70,31 @@ function measure(win, label) {
     const rect = selector => doc.querySelector(selector)?.getBoundingClientRect();
     // GH-288: the tutorial's buttons stand where the toolbar does, under the bubble.
     const toolbar = rect(".toolbar, .guidance-buttons"), button = rect(".toolbar button, .guidance-buttons button"), bubble = rect(".bubble"), footer = rect(".footer");
-    const tiles = rect(".tiles"), tile = rect(".tile"), mordie = rect(".mordie"), panel = rect(".panel");
+    // GH-381: a hidden run's cover stands where its tiles would.
+    const tiles = rect(".tiles, .cover"), tile = rect(".tile"), mordie = rect(".mordie"), panel = rect(".panel");
     // Past any of the window's four edges (GH-148). The arrows hidden on touch screens are 1px boxes
     // wherever they land, and a dialog's buttons scroll inside it, so neither counts; the dialog does.
     // With fit=scroll the top is the page's, not the window's: a page scrolled down isn't past it.
     const scrolled = fit === "scroll" ? win.scrollY : 0;
     let overflow = 0, culprit = "";
-    for (const el of doc.querySelectorAll(".app button:not(.arrow):not(.dialog *), .footer, .status, .tiles, .steps, .dialog")) {
+    for (const el of doc.querySelectorAll(".app button:not(.arrow):not(.dialog *), .footer, .status, .tiles, .cover, .steps, .dialog")) {
         const r = el.getBoundingClientRect();
         if (r.width === 0) continue;
         const bottom = fit === "scroll" ? -Infinity : r.bottom - win.innerHeight;
         const past = Math.max(bottom, r.right - de.clientWidth, -r.left, -(r.top + scrolled));
         if (past > overflow) { overflow = past; culprit = el.className || el.textContent; }
     }
+    // GH-381: the mode picker and the language picker share the page's top row: where larger text widens them, one must not cover the other.
+    const modes = doc.querySelector(".mode-picker")?.getBoundingClientRect(), languages = doc.querySelector(".language-picker")?.getBoundingClientRect();
+    const covering = modes && languages && modes.left < languages.right && languages.left < modes.right && modes.top < languages.bottom && languages.top < modes.bottom;
+    if (covering) { overflow = Math.max(overflow, 1); culprit = culprit || "pickers overlap"; }
     const steps = doc.querySelector(".steps");
     const sideways = steps ? steps.scrollWidth - steps.clientWidth : 0;
     const dialog = doc.querySelector(".dialog");
     const labelsOut = [...doc.querySelectorAll(".tile")]
         .filter(t => t.scrollWidth > t.clientWidth || t.scrollHeight > t.clientHeight).length;
     const fits = fit === "scroll"
-        ? labelsOut === 0 && tile?.width >= 16
+        ? labelsOut === 0 && (tile?.width >= 16 || doc.querySelector(".cover"))
         : de.scrollHeight <= win.innerHeight && toolbar && button
             && toolbar.height < button.height * (toolbarRows + 0.5) && footer && footer.height < 30;
     // clientWidth, not innerWidth: a classic scrollbar, once the page scrolls, takes from the window (GH-168).
