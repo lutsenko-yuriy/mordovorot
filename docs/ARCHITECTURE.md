@@ -437,8 +437,9 @@ web/                     # :web - the browser client (GH-110): `jvm()` + `js { b
 │                                       # every keydown and pointerdown, in the capture phase
 ├── src/jsMain/kotlin/web/presentation/DomSolution.kt # The step list, Prev/Next/Restart and the Give Up row (GH-126), with its `[ Tutorial ]` button (GH-289); GH-332: `[ Hint ]` between them, `[ Tutorial 9 ]`
 ├── src/jsMain/kotlin/web/presentation/DomSpeedrunDialogs.kt # GH-380: the speedrun explanation, save question and stats
-├── src/jsMain/kotlin/web/presentation/DomSpeedrunToggle.kt # GH-380: the `Speedrun` switch in the top left corner, outside #app and first in <body>;
-│                                       # marks `body.speedrun-offered` while it shows
+├── src/jsMain/kotlin/web/presentation/DomModePicker.kt # GH-381 (GH-380's Speedrun switch before it): the mode picker in the top left corner, outside #app and first in <body>, as the language picker is: three toggles or a dropdown; marks `body.speedrun-offered` while it shows
+├── src/jsMain/kotlin/web/presentation/DomCover.kt # GH-381: a hidden run's cover, a focusable non-button keyed `board`, whose pointerdown reveals
+├── src/jsMain/kotlin/web/presentation/DomMordie.kt # GH-381: Mordie's spot and message feed, split from DomRenderer
 ├── src/jsMain/kotlin/web/presentation/DomGlide.kt # GH-380: draws a frame that carries a Glide through View Transitions: staged and bent on a computer, with the edge cells' rules
 ├── src/jsMain/kotlin/web/presentation/DomSpeedrunTimer.kt # GH-380: the time beside Moves, rewritten on a 250 ms interval while the clock runs
 ├── src/jsMain/kotlin/web/presentation/DomToolbar.kt # The toolbar's buttons, those WebState.offers (GH-380), split from DomRenderer
@@ -675,7 +676,7 @@ switches with `switchSpeedrun`, reports `cursorStep()` and `tileSelected()`, and
 On the web `WebSpeedrunFlows` switches between the modes (`GameMode`, which the picker shows as
 `WebState.modePicker` and asks for with `onMode`) and shows the stats; `WebFrames` leaves out Mordie, the
 Give Up row and the tutorial, and `WebState.offers` says which toolbar buttons the mode keeps
-(`ToolbarButton.inSpeedrun`). On the page the switch stands outside `#app` (`DomSpeedrunToggle`), the
+(`ToolbarButton.inSpeedrun`). On the page the mode picker stands outside `#app` (`DomModePicker`), the
 time rewrites only itself (`DomSpeedrunTimer`), and the app's `speedrun` class sizes the board
 (`speedrun.css`, which also stacks a computer's wide window around the board), so a speedrun coming or going rebuilds a computer's board (`WebState.keepsBoardFrom`). `WebState.glide`, one-time like `focus`, marks the frame after a switch of mode or a New of another size; `DomGlide` draws that frame inside `document.startViewTransition`, so it lands a frame later, and frames arriving meanwhile replace it; one arriving after it has drawn rebuilds the named elements, which ends the animation early.
 
@@ -685,9 +686,10 @@ with `switchSpeedrun(variant, …)` (`null` is Normal), and `SpeedrunState.cover
 tile press, and a hidden run has no Restart. On the web the mode flows, the remembered variant
 (`SpeedrunPreference`) and the events are in, and so is the covered run: `WebState.covered` and
 `coverLine`, `WebGame.playable`, `WebSpeedrunFlows.onReveal`, and `WebKeys.reveals`, which reads
-the focused control's kind from `KeyPress.target` (`DomPlayKeys`). The page part is planned: `DomModePicker`
-replaces `DomSpeedrunToggle`, `DomCover` stands in the board's place with no tiles under it, and
-the Mordie feed's drawing moves from `DomRenderer` to `DomMordie`.
+the focused control's kind from `KeyPress.target` (`DomPlayKeys`). On the page `DomCover` stands in the board's place
+(`DomBoard` draws no tile, arrow or cell while covered, and keeps nothing of the last board; it is a
+focusable non-button, as Enter and Space on a button would not reach the reveal), and `DomModePicker`
+replaces the Speedrun switch.
 
 ### view (presentation layer: `web.presentation`)
 UI only: `web.presentation.WebGame` drives the page, renders the board and
