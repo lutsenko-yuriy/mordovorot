@@ -20,6 +20,7 @@ object EnglishDialogTexts : DialogTexts {
     override val openSharedTitle = "Open the shared board?"
     override fun sharedLabelsTitle(labels: String) = "Use the sender's labels ($labels)?"
     override val shareTitle = "Share this board"
+    override val shareResultTitle = "Share this result"
     override val updateTitle = "Update to the new version?"
     override val installTitle = "Install the game"
     override val installStepsPhone = "In Safari, tap Share (in the ⋯ menu if you don't see it), then Add to Home Screen."
@@ -68,6 +69,8 @@ object EnglishDialogTexts : DialogTexts {
 
     override fun shareNoteSame(side: Int) = "Anyone who opens this link starts from the same ${side}x$side board."
     override fun shareNoteNow(side: Int) = "Anyone who opens this link starts from this ${side}x$side board as it is now."
+    override fun shareResultNote(side: Int, time: String) = "Anyone who opens this link can try to beat your $time on the same ${side}x$side board."
+    override fun shareResultNoteHidden(side: Int, time: String) = "Anyone who opens this link can try to beat your $time on the same ${side}x$side board, covered at the start."
     override fun shareLabels(labels: String) = "Include my tile labels ($labels)"
     override val shareProgress = "Include my progress"
     override fun shareProgressSolving(moves: Int) = "Include my progress (${englishMoves(moves)}, not solved)"

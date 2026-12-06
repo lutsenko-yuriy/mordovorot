@@ -110,7 +110,7 @@ class WebShareDialogScenarioTest {
         assertEquals(listOf(link), page.clipboard.copied)
         assertTrue(page.share.copied)
         assertEquals(statusTexts.linkCopied, page.state.status)
-        assertEquals(listOf(mapOf("board_size" to 4, "start_known" to true, "includes_labels" to false, "includes_progress" to false, "via" to "button")), page.ownProps("board_share_link_copied"))
+        assertEquals(listOf(mapOf("board_size" to 4, "start_known" to true, "includes_labels" to false, "includes_progress" to false, "includes_result" to false, "via" to "button")), page.ownProps("board_share_link_copied"))
 
         page.game.share.onCopyLink(fromKeyboard = true)
         assertEquals("enter_key", page.props("board_share_link_copied").last()["via"])

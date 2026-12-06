@@ -8,6 +8,7 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlinx.coroutines.test.TestScope
 import application.viewmodel.RestartButton
+import web.presentation.StatsChoice
 import web.presentation.Arrow
 import web.presentation.Focus
 import web.presentation.WebDialog
@@ -184,7 +185,7 @@ class WebSpeedrunRunScenarioTest {
         page.solveByArrow()
         val solvedTiles = page.state.tiles
 
-        page.game.speedrun.onStatsAnswered(false)
+        page.game.speedrun.onStatsAnswered(StatsChoice.CLOSE)
 
         assertNull(page.state.dialog)
         assertEquals(solvedTiles, page.state.tiles)
@@ -201,7 +202,7 @@ class WebSpeedrunRunScenarioTest {
         val page = nearlySolved()
         page.solveByArrow()
 
-        page.game.speedrun.onStatsAnswered(true)
+        page.game.speedrun.onStatsAnswered(StatsChoice.NEW)
         assertIs<WebDialog.Size>(page.state.dialog)
         page.game.onSizeChosen(null)
         assertTrue(page.state.solved)
@@ -210,7 +211,7 @@ class WebSpeedrunRunScenarioTest {
         page.game.restart.onRestart("button")
         page.board.restoreState(ONE_SHIFT_FROM_SOLVED, 0)
         page.solveByArrow()
-        page.game.speedrun.onStatsAnswered(true)
+        page.game.speedrun.onStatsAnswered(StatsChoice.NEW)
         page.game.onSizeChosen(5)
 
         assertNull(page.state.dialog)

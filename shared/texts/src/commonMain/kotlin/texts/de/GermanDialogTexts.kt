@@ -20,6 +20,7 @@ object GermanDialogTexts : DialogTexts {
     override val openSharedTitle = "Brett aus dem Link öffnen?"
     override fun sharedLabelsTitle(labels: String) = "Beschriftungen des Absenders verwenden ($labels)?"
     override val shareTitle = "Brett teilen"
+    override val shareResultTitle = "Ergebnis teilen"
     override val updateTitle = "Auf die neue Version aktualisieren?"
     override val installTitle = "Spiel installieren"
     override val installStepsPhone = "Tippe in Safari auf „Teilen“ (im Menü ⋯, falls du es nicht siehst), dann auf „Zum Home-Bildschirm“."
@@ -68,6 +69,8 @@ object GermanDialogTexts : DialogTexts {
 
     override fun shareNoteSame(side: Int) = "Wer diesen Link öffnet, startet mit demselben ${side}x$side-Brett."
     override fun shareNoteNow(side: Int) = "Wer diesen Link öffnet, startet mit diesem ${side}x$side-Brett, so wie es jetzt ist."
+    override fun shareResultNote(side: Int, time: String) = "Wer diesen Link öffnet, kann versuchen, deine Zeit von $time auf demselben ${side}x$side-Brett zu schlagen."
+    override fun shareResultNoteHidden(side: Int, time: String) = "Wer diesen Link öffnet, kann versuchen, deine Zeit von $time auf demselben ${side}x$side-Brett zu schlagen, das zu Beginn verdeckt ist."
     override fun shareLabels(labels: String) = "Meine Beschriftungen hinzufügen ($labels)"
     override val shareProgress = "Meinen Fortschritt hinzufügen"
     override fun shareProgressSolving(moves: Int) = "Meinen Fortschritt hinzufügen (${germanMoves(moves)}, nicht gelöst)"

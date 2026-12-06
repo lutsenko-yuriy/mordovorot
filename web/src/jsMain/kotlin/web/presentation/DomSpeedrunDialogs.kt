@@ -16,14 +16,15 @@ internal fun Element.speedrunExplanation(dialog: WebDialog.Speedrun, game: WebGa
     )
 }
 
-/** A solved speedrun's stats (GH-380). */
+/** A solved speedrun's stats (GH-380), with Share for its result (GH-382). */
 internal fun Element.speedrunStats(dialog: WebDialog.SpeedrunStats, game: WebGame) = append(
     element("div", "stats").apply {
         for ((name, value) in dialog.rows) append(element("div", "stat").apply { append(text("stat-name", name), text("stat-value", value)) })
     },
     actions(
-        button(texts().page.toolbarNew) { game.speedrun.onStatsAnswered(true) }.focusKey(Focus.DialogOk),
-        button(texts().dialogs.close, "secondary") { game.speedrun.onStatsAnswered(false) }.focusKey(Focus.DialogCancel),
+        button(texts().page.toolbarNew) { game.speedrun.onStatsAnswered(StatsChoice.NEW) }.focusKey(Focus.DialogOk),
+        button(texts().page.toolbarShare, "secondary") { game.speedrun.onStatsAnswered(StatsChoice.SHARE) }.focusKey(Focus.StatsShare),
+        button(texts().dialogs.close, "secondary") { game.speedrun.onStatsAnswered(StatsChoice.CLOSE) }.focusKey(Focus.DialogCancel),
     ),
 )
 

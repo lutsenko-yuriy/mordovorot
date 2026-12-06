@@ -3,6 +3,7 @@ package web.scenario
 import application.viewmodel.GiveUpButton
 import kotlinx.coroutines.test.TestScope
 import application.viewmodel.RestartButton
+import web.presentation.StatsChoice
 import web.presentation.Arrow
 import web.presentation.Focus
 import web.presentation.GameMode
@@ -211,7 +212,7 @@ class WebHiddenStartScenarioTest {
         page.solveByArrow()
 
         assertEquals("00:03", assertIs<WebDialog.SpeedrunStats>(page.state.dialog).time)
-        page.game.speedrun.onStatsAnswered(false)
+        page.game.speedrun.onStatsAnswered(StatsChoice.CLOSE)
         assertNull(page.state.dialog)
         assertTrue(page.state.solved)
         assertEquals(Focus.NewButton, page.state.focus)

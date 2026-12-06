@@ -74,7 +74,12 @@ sealed interface WebDialog {
         /** What the sender's game says now, which the link carries when [includeProgress] is on; `null` at 0 moves (GH-272). */
         val progress: SharedProgress? = null,
         val includeProgress: Boolean = false,
+        /** A solved speedrun's result, which the link carries and which stands in for the toggles (GH-382); `null` off `Solved!`. */
+        val result: SharedResult? = null,
     ) : WebDialog {
+        /** The toggles are shown: a result link carries the board and the result alone. */
+        val hasToggles: Boolean get() = result == null
+
         /** The toggle's text, which also names it for readers. */
         val labelsToggle: String get() = texts().dialogs.shareLabels(labels.title)
 
@@ -91,7 +96,13 @@ sealed interface WebDialog {
         /** The progress toggle can be flipped: there is progress to send. */
         val progressAvailable: Boolean get() = progress != null
 
-        val note: String get() = with(texts().dialogs) { if (startKnown) shareNoteSame(side) else shareNoteNow(side) }
+        val note: String get() = with(texts().dialogs) {
+            when {
+                result == null -> if (startKnown) shareNoteSame(side) else shareNoteNow(side)
+                result.variant == SpeedrunVariant.HIDDEN -> shareResultNoteHidden(side, result.time)
+                else -> shareResultNote(side, result.time)
+            }
+        }
     }
 
     /** A share link's board can't be opened (GH-243): [message] says why; OK. */
@@ -129,8 +140,9 @@ sealed interface WebDialog {
         val message: String get() = texts().dialogs.speedrunSaveMessage
     }
 
-    /** A solved speedrun's stats (GH-380): New, where focus starts, or Close. [cursorSteps] is `null` where there is no selection to step. */
-    data class SpeedrunStats(val time: String, val moves: Int, val shifts: Int, val cursorSteps: Int?) : WebDialog {
+    /** A solved speedrun's stats (GH-380): New, where focus starts, Share (GH-382) or Close. [cursorSteps] is `null` where there is no selection to step.
+     *  Back from the Share dialog, focus starts on [focus]. */
+    data class SpeedrunStats(val time: String, val moves: Int, val shifts: Int, val cursorSteps: Int?, val focus: Focus = Focus.DialogOk) : WebDialog {
         /** The dialog's rows, each a name and its value. */
         val rows: List<Pair<String, String>> get() = with(texts().dialogs) {
             listOfNotNull(speedrunTime to time, speedrunMoves to "$moves", speedrunShifts to "$shifts", cursorSteps?.let { speedrunCursorSteps to "$it" })
@@ -181,3 +193,6 @@ const val PREVIEW_LENGTH = 3
 data class LabelOption(val labels: TileLabels, val title: String, val limit: String? = null) {
     val available: Boolean get() = limit == null
 }
+
+/** The answer to a solved speedrun's stats (GH-382): New opens the size picker, Share the result's Share dialog, Close leaves the board. */
+enum class StatsChoice { NEW, SHARE, CLOSE }

@@ -1,5 +1,6 @@
 package web.scenario
 
+import web.presentation.StatsChoice
 import web.presentation.GameMode
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -48,7 +49,7 @@ class WebSpeedrunAnalyticsScenarioTest {
         assertEquals(listOf(mapOf<String, Any>("board_size" to 4, "speedrun_variant" to "standard")), page.ownProps("screen_speedrun_stats_dialog"))
         assertEquals(emptyList(), page.ownProps("screen_congratulations"))
 
-        page.game.speedrun.onStatsAnswered(false)
+        page.game.speedrun.onStatsAnswered(StatsChoice.CLOSE)
         assertEquals("speedrun_stats", page.props("dialog_cancelled").last()["dialog"])
         assertEquals("button", page.props("dialog_cancelled").last()["via"])
 
@@ -62,7 +63,7 @@ class WebSpeedrunAnalyticsScenarioTest {
         page.press("r")
         page.board.restoreState(ONE_SHIFT_FROM_SOLVED, 0)
         page.solveByArrow()
-        page.game.speedrun.onStatsAnswered(true)
+        page.game.speedrun.onStatsAnswered(StatsChoice.NEW)
         assertEquals(mapOf<String, Any>("opened_from" to "speedrun_stats", "speedrun" to true, "speedrun_variant" to "standard"), page.ownProps("screen_size_dialog").last())
         page.game.onSizeChosen(5)
         assertEquals(mapOf<String, Any>("size" to 5, "trigger" to "toolbar", "speedrun" to true, "speedrun_variant" to "standard"), page.ownProps("new_game_size_selected").last())
