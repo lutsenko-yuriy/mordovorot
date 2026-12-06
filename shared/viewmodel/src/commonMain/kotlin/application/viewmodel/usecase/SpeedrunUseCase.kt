@@ -3,6 +3,7 @@ package application.viewmodel.usecase
 import infrastructure.analytics.contracts.AnalyticsService
 import domain.board_model.BoardModel
 import application.viewmodel.GameStart
+import application.viewmodel.SharedResult
 import application.viewmodel.Speedrun
 import application.viewmodel.SpeedrunRun
 import application.viewmodel.SpeedrunState
@@ -46,19 +47,29 @@ internal class SpeedrunUseCase(
         )
     }
 
-    /** [variant] `null` is Normal. */
-    fun switch(variant: SpeedrunVariant?, trigger: String) {
-        if (variant == speedrun.variant.takeIf { on }) return
+    /** The solved run's result for a link (GH-382); `null` unless the run is solved. */
+    fun solvedResult(): SharedResult? {
+        val state = state()?.takeIf { it.solved } ?: return null
+        return SharedResult(state.variant, SpeedrunTime.seconds(state.solvedMs!!), state.moves)
+    }
+
+    /** [variant] `null` is Normal. [fromSharedResult] is a result link's start (GH-382): it abandons a started run
+     *  even of the same variant, though it changes no mode then. */
+    fun switch(variant: SpeedrunVariant?, trigger: String, fromSharedResult: Boolean = false) {
+        val same = variant == speedrun.variant.takeIf { on }
+        if (same && !fromSharedResult) return
         val reason = when {
+            variant != null && trigger == "shared_link" -> trigger
             variant != null -> "variant_switch"
             trigger == "mode_picker" -> "toggle_off"
             else -> trigger
         }
         trackAbandoned(abandonment(reason))
+        if (same) return
         speedrun.on = variant != null
         if (variant != null) speedrun.variant = variant
         reset()
-        analytics.track("speedrun_mode_changed", mapOf("enabled" to on, "trigger" to trigger) + variantProperty())
+        analytics.track("speedrun_mode_changed", mapOf("enabled" to on, "trigger" to trigger, "from_shared_result" to fromSharedResult) + variantProperty())
     }
 
     /** `speedrun_variant`, in a speedrun only (GH-381). */

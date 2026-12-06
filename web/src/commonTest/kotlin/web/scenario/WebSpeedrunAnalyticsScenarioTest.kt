@@ -19,7 +19,7 @@ class WebSpeedrunAnalyticsScenarioTest {
         assertEquals(listOf(mapOf<String, Any>("board_size" to 4, "move_count" to 0, "speedrun_variant" to "standard")), page.ownProps("screen_speedrun_dialog"))
         page.game.speedrun.onStartAnswered(true)
         page.game.onSizeChosen(4)
-        assertEquals(listOf(mapOf<String, Any>("enabled" to true, "trigger" to "mode_picker", "speedrun_variant" to "standard")), page.ownProps("speedrun_mode_changed"))
+        assertEquals(listOf(mapOf<String, Any>("enabled" to true, "trigger" to "mode_picker", "from_shared_result" to false, "speedrun_variant" to "standard")), page.ownProps("speedrun_mode_changed"))
         assertEquals(emptyList(), page.ownProps("speedrun_started"))
 
         page.game.onArrow(Arrow.RIGHT, 1)
@@ -101,7 +101,7 @@ class WebSpeedrunAnalyticsScenarioTest {
 
         page.game.onSizeChosen(5)
         assertEquals(listOf(mapOf<String, Any>("size" to 5, "trigger" to "mode_picker", "speedrun" to true, "speedrun_variant" to "standard")), page.ownProps("new_game_size_selected"))
-        assertEquals(listOf(mapOf<String, Any>("enabled" to true, "trigger" to "mode_picker", "speedrun_variant" to "standard")), page.ownProps("speedrun_mode_changed"))
+        assertEquals(listOf(mapOf<String, Any>("enabled" to true, "trigger" to "mode_picker", "from_shared_result" to false, "speedrun_variant" to "standard")), page.ownProps("speedrun_mode_changed"))
     }
 
     // GH-381: the hidden start.
@@ -113,7 +113,7 @@ class WebSpeedrunAnalyticsScenarioTest {
         page.switchSpeedrunOn(4, GameMode.HIDDEN)
         assertEquals(listOf(mapOf<String, Any>("board_size" to 4, "move_count" to 0, "speedrun_variant" to "hidden")), page.ownProps("screen_speedrun_dialog"))
         assertEquals(listOf(mapOf<String, Any>("opened_from" to "mode_picker", "speedrun" to true, "speedrun_variant" to "hidden")), page.ownProps("screen_size_dialog"))
-        assertEquals(listOf(mapOf<String, Any>("enabled" to true, "trigger" to "mode_picker", "speedrun_variant" to "hidden")), page.ownProps("speedrun_mode_changed"))
+        assertEquals(listOf(mapOf<String, Any>("enabled" to true, "trigger" to "mode_picker", "from_shared_result" to false, "speedrun_variant" to "hidden")), page.ownProps("speedrun_mode_changed"))
         assertEquals(listOf(mapOf<String, Any>("size" to 4, "trigger" to "mode_picker", "speedrun" to true, "speedrun_variant" to "hidden")), page.ownProps("new_game_size_selected"))
         assertEquals(emptyList(), page.ownProps("speedrun_started"))
 
@@ -140,7 +140,7 @@ class WebSpeedrunAnalyticsScenarioTest {
             listOf(mapOf<String, Any>("trigger" to "variant_switch", "board_size" to 4, "duration_seconds" to 2L, "move_count" to 0, "shift_count" to 0, "speedrun_variant" to "hidden")),
             page.ownProps("speedrun_abandoned"),
         )
-        assertEquals(mapOf<String, Any>("enabled" to true, "trigger" to "mode_picker", "speedrun_variant" to "standard"), page.ownProps("speedrun_mode_changed").last())
+        assertEquals(mapOf<String, Any>("enabled" to true, "trigger" to "mode_picker", "from_shared_result" to false, "speedrun_variant" to "standard"), page.ownProps("speedrun_mode_changed").last())
     }
 
     @Test

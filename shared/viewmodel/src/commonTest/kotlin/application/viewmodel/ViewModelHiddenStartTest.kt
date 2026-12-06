@@ -34,9 +34,9 @@ class ViewModelHiddenStartTest {
 
         assertEquals(
             listOf(
-                mapOf<String, Any>("enabled" to true, "trigger" to "mode_picker", "speedrun_variant" to "standard"),
-                mapOf<String, Any>("enabled" to true, "trigger" to "mode_picker", "speedrun_variant" to "hidden"),
-                mapOf<String, Any>("enabled" to false, "trigger" to "mode_picker"),
+                mapOf<String, Any>("enabled" to true, "trigger" to "mode_picker", "from_shared_result" to false, "speedrun_variant" to "standard"),
+                mapOf<String, Any>("enabled" to true, "trigger" to "mode_picker", "from_shared_result" to false, "speedrun_variant" to "hidden"),
+                mapOf<String, Any>("enabled" to false, "trigger" to "mode_picker", "from_shared_result" to false),
             ),
             events("speedrun_mode_changed"),
         )
