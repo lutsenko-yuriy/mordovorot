@@ -13,6 +13,12 @@ A record of all versioned releases. For planned work and known issues, see @docs
 - ...
 -->
 
+## [0.63.1] — 2026-12-06 (PR #400 merged)
+
+### Changed
+
+- GH-382 WU1/3: [wip] [app] the result of a solved speedrun in the share link (&r=) and the viewmodel's solvedRun() and startSharedSpeedrun(); nothing the player sees yet
+
 ## [0.63.0] — 2026-12-06 (PR #395 merged)
 
 ### Added
