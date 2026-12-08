@@ -28,3 +28,12 @@ class FakeMordieSearchFactory : MordieSearchFactory {
     override fun start(original: IntArray, ruledOut: Int, best: List<SolutionMove>?): MordieSearch =
         FakeMordieSearch(original.copyOf(), ruledOut, best).also { started += it }
 }
+
+/** Never searches: progress stays at the given `ruledOut`, never found. */
+object InertMordieSearchFactory : MordieSearchFactory {
+    override fun start(original: IntArray, ruledOut: Int, best: List<SolutionMove>?): MordieSearch = object : MordieSearch {
+        private val progress = SearchProgress(moves = ruledOut, found = false, elapsedMs = 0)
+        override fun progress() = progress
+        override fun cancel() = Unit
+    }
+}
