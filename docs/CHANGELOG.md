@@ -13,6 +13,12 @@ A record of all versioned releases. For planned work and known issues, see @docs
 - ...
 -->
 
+## [0.65.3] — 2026-12-08 (PR #413 merged)
+
+### Changed
+
+- [app] (PR #413) GH-409: removed the web glide code that has been switched off since GH-381 (the glide module, its styles and tests, and the glide hooks in the board and toolbar); behaviour-preserving, the board looks and plays the same.
+
 ## [0.65.2] — 2026-12-08 (PR #411 merged)
 
 ### Added
