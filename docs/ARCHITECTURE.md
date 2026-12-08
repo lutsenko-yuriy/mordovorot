@@ -120,7 +120,7 @@ shared/                  # GH-41: the platform-independent game as Kotlin Multip
 │   │   │                              # best solution so far, its source and whether it is proven shortest;
 │   │   │                              # a kept best (GH-224) is the answer from the start and skips the fast solver;
 │   │   │                              # builds the PatternDatabase in slices alongside the exact search (GH-282)
-│   │   ├── MordieSearch.kt          # MordieSearch / SearchProgress / MordieSearchFactory (+ NONE) -
+│   │   ├── MordieSearch.kt          # MordieSearch / SearchProgress / MordieSearchFactory -
 │   │   │                              # the seam tests replace with FakeMordieSearchFactory;
 │   │   │                              # start(original, ruledOut, best) - best is the kept solution (GH-224)
 │   │   ├── Mordie.kt                # Opponent state: shift count, 5-shift checks, opening/resume
@@ -263,7 +263,7 @@ shared/                  # GH-41: the platform-independent game as Kotlin Multip
 │                          # adds `DomLanguagePicker` and `WebLanguageFlows`. `english.txt` snapshots every key's output
 └── testing/             # :shared:testing - plain JVM module of test doubles shared by every
                            # module's tests: FakeBoardModel / FakeSaveRepository / FakePreferenceRepository /
-                           # RecordingAnalyticsService / FakeMordieSearch + FakeMordieSearchFactory /
+                           # RecordingAnalyticsService / FakeMordieSearch + FakeMordieSearchFactory + InertMordieSearchFactory /
                            # FakeViewModelUi (scripted UiRequest responder, GH-42 WU2)
 
 web/                     # :web - the browser client (GH-110): `jvm()` + `js { browser(); nodejs() }`.
@@ -607,7 +607,7 @@ between the two. The page builds one `Mordie` per session. `GameViewModelImpl` r
 `buildGameViewModel` builds so it tracks through the decorated analytics.
 Mordie plays every board size, 3x3 to 9x9 (GH-225); only a loaded board already played on, with no
 Mordie data, is sat out through `Mordie.clear()` (GH-83).
-Test builders default to an inert `Mordie(MordieSearchFactory.NONE)`, so unit tests never
+Test builders default to an inert `Mordie(InertMordieSearchFactory)`, so unit tests never
 leave real searches running.
 
 ### viewmodel (GH-42: ViewModel-style, no View reference; application layer `application.viewmodel`)

@@ -24,7 +24,6 @@ Findings needing human decision or larger effort, each carrying an explicit dead
 
 | ID | Opened | Tier | Dimension | Debt quadrant | Summary | Deadline | Write-up |
 |---|---|---|---|---|---|---|---|
-| CHK-2026-11-06-light-2 | 2026-11-06 | light | Unused functionality | prudent-inadvertent | `MordieSearchFactory.NONE` is a test-only seam in `:shared:mordie` production code — move it to `:shared:testing` | 2027-02-01 | [CHK-2026-11-06-light](CHK-2026-11-06-light.md) |
 
 ## Resolved findings
 
@@ -44,3 +43,4 @@ Archive of findings once fixed or otherwise closed out.
 | CHK-2026-11-06-light-1 | 2026-11-06 | 2026-11-06 | light | Unused functionality | `docs/ANALYTICS_EVENTS.md` keeps retired events/properties/values as history (GH-228's choice), against the GH-170 debrief's ask to remove them — closed by the user's decision: keep them inline as history, no change | [CHK-2026-11-06-light](CHK-2026-11-06-light.md) |
 | CHK-2026-11-08-light-1 | 2026-11-08 | 2026-12-08 | light | Test coverage | GH-251's delete flow has no `keys_check.sh` cases and no `measure.sh` run of a long save name at phone sizes — fixed in GH-408; the long-name overflow its audit found is GH-412 | [CHK-2026-11-08-light](CHK-2026-11-08-light.md) |
 | CHK-2026-12-08-light-1 | 2026-12-08 | 2026-12-08 | light | Feature-flag lifecycle | Glides switched off in code since GH-381 WU5 — removed in GH-409, by the owner's decision not to bring them back (GH-394) | [CHK-2026-12-08-light](CHK-2026-12-08-light.md) |
+| CHK-2026-11-06-light-2 | 2026-11-06 | 2026-12-08 | light | Unused functionality | `MordieSearchFactory.NONE`, a test-only seam in `:shared:mordie` production code — moved to `:shared:testing` as `InertMordieSearchFactory` in GH-410 | [CHK-2026-11-06-light](CHK-2026-11-06-light.md) |
