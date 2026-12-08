@@ -36,17 +36,6 @@ fun interface MordieSearchFactory {
     /** [ruledOut] is a saved N to resume above, or -1 for a fresh search; [best] is the saved
      *  solution to start from, if any (GH-224). */
     fun start(original: IntArray, ruledOut: Int, best: List<SolutionMove>?): MordieSearch
-
-    companion object {
-        /** Never searches: progress stays at the given [ruledOut], never found. */
-        val NONE = MordieSearchFactory { _, ruledOut, _ ->
-            object : MordieSearch {
-                private val progress = SearchProgress(moves = ruledOut, found = false, elapsedMs = 0)
-                override fun progress() = progress
-                override fun cancel() = Unit
-            }
-        }
-    }
 }
 
 /** Starts a search with no kept solution. */

@@ -3,7 +3,6 @@ package testing
 import infrastructure.analytics.contracts.AnalyticsService
 import domain.board_model.BoardModel
 import domain.mordie.Mordie
-import domain.mordie.MordieSearchFactory
 import domain.storage.SaveRepository
 import application.viewmodel.CurrentSaveName
 import application.viewmodel.GameShiftSources
@@ -23,7 +22,7 @@ internal fun testViewModel(
     board: BoardModel = FakeBoardModel(),
     saves: SaveRepository = FakeSaveRepository(),
     analytics: AnalyticsService = RecordingAnalyticsService(),
-    mordie: Mordie = Mordie(MordieSearchFactory.NONE),
+    mordie: Mordie = Mordie(InertMordieSearchFactory),
     currentSaveName: CurrentSaveName = CurrentSaveName(),
     gameShiftSources: GameShiftSources = GameShiftSources(),
     unsavedProgress: UnsavedProgress = UnsavedProgress(),

@@ -1,6 +1,5 @@
 package infrastructure.mordie
 
-import domain.mordie.MordieSearchFactory
 import domain.mordie.SearchProgress
 import domain.mordie.SolutionMove
 import domain.mordie.SolutionSource
@@ -11,6 +10,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
+import testing.InertMordieSearchFactory
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -142,8 +142,8 @@ class BackgroundMordieSearchTest {
     }
 
     @Test
-    fun `the NONE factory never searches`() {
-        val search = MordieSearchFactory.NONE.start(twoMoves, ruledOut = 4)
+    fun `the inert factory never searches`() {
+        val search = InertMordieSearchFactory.start(twoMoves, ruledOut = 4)
 
         assertEquals(SearchProgress(moves = 4, found = false, elapsedMs = 0, solution = null), search.progress())
         search.cancel()
