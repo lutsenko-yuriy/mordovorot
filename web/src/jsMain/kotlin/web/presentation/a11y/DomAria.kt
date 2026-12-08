@@ -85,13 +85,6 @@ internal fun asPickerGroup(group: Element, name: String) {
 
 internal fun asToggle(button: Element, pressed: Boolean) = button.setAttribute("aria-pressed", pressed.toString())
 
-/** [button] as a switch named [name], [on] or off (GH-380): its name holds where its word is hidden. */
-internal fun asSwitch(button: Element, on: Boolean, name: String) {
-    button.setAttribute("role", "switch")
-    button.setAttribute("aria-checked", on.toString())
-    named(button, name)
-}
-
 /** [cover] as a button named [name]: a hidden run's cover (GH-381), which is not a `<button>`, so that Enter and Space reach the page's keys. */
 internal fun asCover(cover: Element, name: String) {
     cover.setAttribute("role", "button")

@@ -8,7 +8,7 @@ Each tier is tracked as "not yet done this period" — a period label, not an ex
 
 | Tier | Cadence | Last run | Period covered | Next due |
 |---|---|---|---|---|
-| Light | 1st of every calendar month | 2026-11-08 | 2026-11 | 2026-12-01 |
+| Light | 1st of every calendar month | 2026-12-08 | 2026-12 | 2027-01-01 |
 | Heavy | 14th of Jan/Apr/Jul/Oct | 2026-10-14 | 2026-Q4 | 2027-01-14 |
 
 ## Carried in
@@ -17,7 +17,6 @@ Items raised outside a checkup (e.g. a debrief) for the next run to walk, each u
 
 | Raised | From | For | Dimension | Item |
 |---|---|---|---|---|
-| 2026-11-16 | debrief GH-289 | next checkup | Scenario quality | The keys harness (`scripts/web/harness`) is flaky in a full `keys_check.sh` run (state leaks between queries that share one Chrome profile, so the same case shows different results); give each query its own profile, and fix `lib.sh`'s macOS-only `sed -i ''` so the touch variant works on Linux (researched in GH-331). |
 
 ## Open findings
 
@@ -27,6 +26,7 @@ Findings needing human decision or larger effort, each carrying an explicit dead
 |---|---|---|---|---|---|---|---|
 | CHK-2026-11-06-light-2 | 2026-11-06 | light | Unused functionality | prudent-inadvertent | `MordieSearchFactory.NONE` is a test-only seam in `:shared:mordie` production code — move it to `:shared:testing` | 2027-02-01 | [CHK-2026-11-06-light](CHK-2026-11-06-light.md) |
 | CHK-2026-11-08-light-1 | 2026-11-08 | light | Test coverage | prudent-inadvertent | GH-251's delete flow has no `keys_check.sh` cases and no `measure.sh` run of a long save name at phone sizes; needs a bundle to open (GH-255) | 2026-12-15 | [CHK-2026-11-08-light](CHK-2026-11-08-light.md) |
+| CHK-2026-12-08-light-1 | 2026-12-08 | light | Feature-flag lifecycle | prudent-deliberate | Glides switched off in code since GH-381 WU5 (`DomGlide` gets an always-true `still`; `DomGlide.kt`, `glide.css` ship unused) — ship GH-394 or remove the dormant glide code | 2027-03-01 | [CHK-2026-12-08-light](CHK-2026-12-08-light.md) |
 
 ## Resolved findings
 

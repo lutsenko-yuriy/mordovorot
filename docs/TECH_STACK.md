@@ -37,4 +37,4 @@
   `.claude/alert.env` (`YAB_ALERT_NOTIFY`, `YAB_ALERT_SPEAK`, `YAB_ALERT_SUPPRESS_FOCUSED`, all `on` by
   default; set both channels `off` to opt out). The file is per checkout, so an opt-out does not
   carry over to worktrees or fresh clones. Needs `jq`; does nothing off macOS
-- **CI:** GitHub Actions: `build.yml` (`./gradlew build :web:jsBrowserDistribution`; on a green `master` push its `deploy` job publishes the web bundle to GitHub Pages, GH-111), `tests.yml` (onboard, alert and curfew Python tests)
+- **CI:** GitHub Actions: `build.yml` (`./gradlew build :web:jsBrowserDistribution`; on a green `master` push its `deploy` job publishes the web bundle to GitHub Pages, GH-111; it also checks the notes `INDEX.md`, and its `dev-server` job runs `scripts/web/serve_check.sh`, GH-376), `tests.yml` (the Python tests of `scripts/`: onboard, alert, curfew, skill router, checkup, notes and the web harness); Dependabot (`.github/dependabot.yml`) updates GitHub Actions weekly (GH-404)
