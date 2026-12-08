@@ -25,7 +25,6 @@ Findings needing human decision or larger effort, each carrying an explicit dead
 | ID | Opened | Tier | Dimension | Debt quadrant | Summary | Deadline | Write-up |
 |---|---|---|---|---|---|---|---|
 | CHK-2026-11-06-light-2 | 2026-11-06 | light | Unused functionality | prudent-inadvertent | `MordieSearchFactory.NONE` is a test-only seam in `:shared:mordie` production code — move it to `:shared:testing` | 2027-02-01 | [CHK-2026-11-06-light](CHK-2026-11-06-light.md) |
-| CHK-2026-11-08-light-1 | 2026-11-08 | light | Test coverage | prudent-inadvertent | GH-251's delete flow has no `keys_check.sh` cases and no `measure.sh` run of a long save name at phone sizes; needs a bundle to open (GH-255) | 2026-12-15 | [CHK-2026-11-08-light](CHK-2026-11-08-light.md) |
 | CHK-2026-12-08-light-1 | 2026-12-08 | light | Feature-flag lifecycle | prudent-deliberate | Glides switched off in code since GH-381 WU5 (`DomGlide` gets an always-true `still`; `DomGlide.kt`, `glide.css` ship unused) — ship GH-394 or remove the dormant glide code | 2027-03-01 | [CHK-2026-12-08-light](CHK-2026-12-08-light.md) |
 
 ## Resolved findings
@@ -44,3 +43,4 @@ Archive of findings once fixed or otherwise closed out.
 | CHK-2026-10-14-heavy-3 | 2026-10-14 | 2026-10-15 | heavy | Cross-surface UX consistency | Console mode exits silently on solve (final board never shown) vs TUI's Congratulations screen → GH-66 — fixed in GH-66 | [CHK-2026-10-14-heavy](CHK-2026-10-14-heavy.md) |
 | CHK-2026-10-14-heavy-4 | 2026-10-14 | 2026-10-15 | heavy | Cross-surface UX consistency | Console has no `help`/command list; all errors are a bare `Incorrect input` → GH-67 — fixed in GH-67 (PR #73, 0.11.0); the console itself was removed in GH-79 | [CHK-2026-10-14-heavy](CHK-2026-10-14-heavy.md) |
 | CHK-2026-11-06-light-1 | 2026-11-06 | 2026-11-06 | light | Unused functionality | `docs/ANALYTICS_EVENTS.md` keeps retired events/properties/values as history (GH-228's choice), against the GH-170 debrief's ask to remove them — closed by the user's decision: keep them inline as history, no change | [CHK-2026-11-06-light](CHK-2026-11-06-light.md) |
+| CHK-2026-11-08-light-1 | 2026-11-08 | 2026-12-08 | light | Test coverage | GH-251's delete flow has no `keys_check.sh` cases and no `measure.sh` run of a long save name at phone sizes — fixed in GH-408 | [CHK-2026-11-08-light](CHK-2026-11-08-light.md) |
