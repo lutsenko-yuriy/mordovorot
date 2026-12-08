@@ -16,7 +16,8 @@ only), how far the steps scroll sideways (solution screen), the dialog's height 
 (a taller dialog scrolls inside itself) and the furthest any control goes past any of the window's
 four edges. `OK` means the page is exactly the window's size, nothing is past an edge, the toolbar
 has at most `rows` rows, the footer one line and the steps don't scroll sideways. A dialog's own
-buttons don't count, since they scroll inside it; the dialog box itself does.
+buttons don't count, since they scroll inside it; the dialog box itself does. A dialog that scrolls
+sideways is `BAD` (`w<client>/<scroll>`, GH-408), so a control pushed past its side still shows.
 
 With `fit=scroll` (GH-168), for larger text, the page may be taller than the window and the toolbar
 and footer may wrap: `OK` then means nothing is past a side or the page's top (a page scrolled down isn't), the page doesn't scroll
@@ -220,7 +221,8 @@ GH-167's board table and Read board (pressed, after a shift, under the Labels di
 Letters said phonetically, and absent from the solution screen), GH-171's Controls dialog, digits and
 board keys (both layouts, the grid's active descendant against the outlines, Tab order, focus after
 a dialog from the board, and on a footer link), 0 and the solution screen's
-keys, with whether each frame kept the board (`kept` or `new` on `grid` lines), and
+keys, with whether each frame kept the board (`kept` or `new` on `grid` lines), GH-251's save deletion
+(the confirmation, where focus lands after it, the last save, a corrupt entry), and
 diffs the lines against
 `tests/keys_expected.txt`. Exit 0 means as expected, 1 differences (the diff is printed), 2 a
 failed build or a `TIMEOUT`. The solution screen's board is random, so on its lines `said` keeps

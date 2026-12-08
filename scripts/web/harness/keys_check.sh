@@ -164,6 +164,16 @@ queries=(
   # GH-380: a New of another size glides, and the board still has focus after it, for a select key, in the game and in a speedrun.
   "report=keys&keys=focus:new,Enter,focus:size-5,Enter,d,S-Tab"
   "report=keys&boards=3&mode=speedrun&keys=focus:new,Enter,focus:size-4,Enter,d"
+  # GH-251: the restore dialog's rows are each a save then its trash, a corrupt one too; the confirmation opens on Cancel, Tab stays inside, and Escape returns to that row's trash with the list unchanged.
+  "report=keys&saves=alpha,beta&corrupt=broken&restore=1&keys=Tab,Tab,Tab,Tab,Tab,focus:delete-save-0,Enter,Tab,Escape"
+  # GH-251: deleting says which save went, and focus moves to the trash of the row that took its place, or of the row above for the last one (Space presses both too).
+  "report=keys&saves=alpha,beta,gamma&restore=1&keys=focus:delete-save-1,Enter,S-Tab,Enter"
+  "report=keys&saves=alpha,beta&restore=1&keys=focus:delete-save-1,Space,S-Tab,Space"
+  # GH-251: deleting the last save opens the size picker at startup, and from Load closes the dialog with focus on a control.
+  "report=keys&saves=alpha&restore=1&keys=focus:delete-save-0,Enter,S-Tab,Enter"
+  "report=keys&saves=alpha&keys=focus:load,Enter,focus:delete-save-0,Enter,S-Tab,Enter,Tab"
+  # GH-251: an entry no save decodes is deleted the same way.
+  "report=keys&saves=alpha&corrupt=broken&keys=focus:load,Enter,focus:delete-save-1,Enter,S-Tab,Enter"
 )
 
 log="$(cd "$project" && ./gradlew -q :web:jsBrowserDistribution 2>&1)" || {
