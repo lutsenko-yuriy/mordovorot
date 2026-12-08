@@ -757,7 +757,7 @@ GH-171; `mouse` went with the terminal, GH-228) to every forwarded event — the
 by input method without `GameViewModelImpl` itself knowing which UI mode is
 running. `PlatformAnalyticsService` (GH-110) adds `platform` the same way; it is the
 innermost decorator, wrapping the outermost service in `startWebGame`, so
-`app_launched` and `input_mode_switched` carry it too. Its value is always `web` now; the property
+`app_launched` carries it too. Its value is always `web` now; the property
 stays for the mobile clients.
 
 `board_solved` (GH-62) is tracked in `GameViewModelImpl`, not a View: every shift goes

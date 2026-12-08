@@ -84,7 +84,7 @@ Fired once at startup, when the page loads. *(GH-3, GH-18)*
 
 | Property | Type | Description |
 |---|---|---|
-| `mode` | `string` | `mouse` or `keyboard`. *(`console` retired — GH-79)* |
+| `mode` | `string` | **Retired — GH-287** (no mode to choose). It was `mouse` or `keyboard`. *(`console` retired — GH-79)* |
 | `board_size` | `number` | **Retired — GH-228** (the `--size=N` flag). It was the resolved board side for this launch. *(GH-44)* |
 
 *GH-79:* property `console_flag_ignored` (`boolean`). **Retired — GH-228** with the terminal launch flags.
@@ -107,6 +107,8 @@ Fired when the user cancels the Save, Load, Size or another dialog (a click, or 
 | `via` | `string` | `button` (Cancel / No) or `escape`; always sent since the terminal is gone. *(GH-163)* |
 
 ### `input_mode_switched`
+
+**Retired — GH-287:** there is no Mouse/Keyboard mode to switch, so this event is no longer fired.
 
 Fired when the user requests a switch to a *different* input mode mid-session — OK in the Controls dialog with the other mode marked (`controls_dialog`, GH-170); before GH-170 a toolbar button click (`toolbar`) or a key (`shortcut`). Requesting the mode that's already active is a no-op instead: no event, no message, no exception (audit finding on PR #36). *(GH-30)*
 
