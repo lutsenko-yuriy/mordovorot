@@ -13,6 +13,12 @@ A record of all versioned releases. For planned work and known issues, see @docs
 - ...
 -->
 
+## [0.65.1] — 2026-12-08 (PR #405 merged)
+
+### Fixed
+
+- GH-404: [app] the Kotlin/JS build tools' lockfile now locks patched cross-spawn 7.1.2, ws 8.23.1, http-proxy-middleware 4.2.2 and terser 5.51.4, and yarn resolutions in the root build.gradle.kts give the mocha test runner glob 14 and minimatch 11 (clears 11 Dependabot alerts); a weekly Dependabot config updates GitHub Actions. Build tooling only; the game and web.js are unchanged.
+
 ## [0.65.0] — 2026-12-07
 
 ### Changed
