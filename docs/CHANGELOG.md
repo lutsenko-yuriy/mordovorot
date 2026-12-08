@@ -13,6 +13,12 @@ A record of all versioned releases. For planned work and known issues, see @docs
 - ...
 -->
 
+## [0.65.2] — 2026-12-08 (PR #411 merged)
+
+### Added
+
+- [test] (PR #411) GH-408: harness checks for deleting a save: `keys_check.sh` covers the keyboard flows of deleting a save from the Load and restore dialogs (focus, Escape, the confirmation), with 40 new lines in `keys_expected.txt`; the harness reports a dialog that scrolls sideways as BAD; no product change.
+
 ## [0.65.1] — 2026-12-08 (PR #405 merged)
 
 ### Fixed
