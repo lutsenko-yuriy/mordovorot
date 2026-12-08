@@ -62,16 +62,8 @@ class DomRenderer(
 
     override fun waveRemainingMs(): Double? = motion.boardRemainingMs()
 
-    // Glides are off for now, GH-380's included: every change is drawn at once. Their return, with the cover's, is GH-394.
-    private val glides = DomGlide({ true }, ::draw)
-
     override fun render(state: WebState) {
-        // At once, not with the drawing, which a glide puts off.
         state.announcement?.let { announcer?.say(it) }
-        glides.show(state, shown)
-    }
-
-    private fun draw(state: WebState) {
         val before = shown
         if (state.footer != before?.footer) drawFooter(state.footer, state, { game.updates.onUpdate() }) { byPointer -> game.install.onInstall(byPointer) }
         shown = state
@@ -147,12 +139,9 @@ class DomRenderer(
     private fun panel(state: WebState) = element("div", "panel").apply {
         val dialogOpen = state.dialog != null
         append(
-            // The counter and the time in a box of their own width, which a glide moves (GH-380).
             element("div", "moves").apply {
-                append(element("span", "count").apply {
-                    textContent = if (state.movesShown) texts().page.movesCounter(state.moves) else ""
-                    timer.draw(state.speedrun)?.let { append(" ", it) }
-                })
+                textContent = if (state.movesShown) texts().page.movesCounter(state.moves) else ""
+                timer.draw(state.speedrun)?.let { append(" ", it) }
             }.also { mordie.moves = it },
             element("div", "mordie").apply { append(element("div", "line")) }.also { mordie.spot = it },
             *listOfNotNull(state.solution?.let { replayButtons(it, { game }, dialogOpen) }, giveUpRow(state, { game }, dialogOpen)).toTypedArray(),
@@ -213,7 +202,7 @@ class DomRenderer(
         window.setTimeout({
             settling = false
             // Only while Labels is open (a closed dialog has no slide left to settle), and without the frame's one-time announcement, focus and shift slide.
-            shown?.takeIf { it.dialog is WebDialog.Labels }?.let { render(it.copy(announcement = null, focus = null, slide = null, glide = null)) }
+            shown?.takeIf { it.dialog is WebDialog.Labels }?.let { render(it.copy(announcement = null, focus = null, slide = null)) }
         }, ms.toInt() + SETTLE_MARGIN_MS)
     }
 

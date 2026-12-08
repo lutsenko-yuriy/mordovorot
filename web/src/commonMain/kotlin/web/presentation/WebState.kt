@@ -63,8 +63,6 @@ data class WebState(
     val speedrun: SpeedrunState? = null,
     /** The mode the mode picker shows (GH-381); `null` hides it. */
     val modePicker: GameMode? = null,
-    /** The change this frame glides into (GH-380), one-time like [focus]. */
-    val glide: Glide? = null,
 ) {
     /** Whether the board is a hidden run's, not yet revealed (GH-381): the page draws a cover in its place. */
     val covered: Boolean get() = speedrun?.covered == true
