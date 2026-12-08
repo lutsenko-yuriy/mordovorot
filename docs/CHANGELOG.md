@@ -13,6 +13,12 @@ A record of all versioned releases. For planned work and known issues, see @docs
 - ...
 -->
 
+## [0.65.4] — 2026-12-08 (PR #414 merged)
+
+### Changed
+
+- [app] (PR #414) GH-410: moved the test-only Mordie search factory (`MordieSearchFactory.NONE`) out of production code into the shared testing module; behaviour-preserving, the game plays the same.
+
 ## [0.65.3] — 2026-12-08 (PR #413 merged)
 
 ### Changed
