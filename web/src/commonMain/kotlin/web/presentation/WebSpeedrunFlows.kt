@@ -99,7 +99,6 @@ internal class WebSpeedrunFlows(
         preference.rememberVariant(variant)
         viewModel.switchSpeedrun(variant, "mode_picker")
         newGame(size, "mode_picker")
-        if (fromNormal) game.gliding = Glide.SPEEDRUN_ON else game.glideFrom(side)
         game.closing = game.onBoard ?: Focus.PageStart
     }
 
@@ -118,12 +117,10 @@ internal class WebSpeedrunFlows(
         }
         val kept = if (fromNormal) (keepNormalGame() ?: return false) else null
         if (kept != null) keep(kept.name, viewModel.currentSaveName())
-        val from = viewModel.squareSide()
         preference.rememberVariant(variant)
         viewModel.startSharedSpeedrun(link.tiles, variant)
         analytics.track("shared_board_opened", mapOf("result" to "started", "board_size" to side, "labels" to "none", "progress" to "none", "result_shared" to variant.wire))
         game.showStatus(texts().status.startedShared(side))
-        if (fromNormal) game.gliding = Glide.SPEEDRUN_ON else game.glideFrom(from)
         // The control that opened a dialog the link waited for may not be drawn in the mode.
         game.closing = game.onBoard ?: Focus.PageStart
         return true
@@ -160,9 +157,7 @@ internal class WebSpeedrunFlows(
         }
         // Cancel in the picker leaves the solved board, as Close does.
         val size = game.dialogs.chooseSize("speedrun_stats") ?: return
-        val from = viewModel.squareSide()
         newGame(size, "toolbar")
-        game.glideFrom(from)
         game.closing = game.onBoard ?: Focus.PageStart
     }
 
@@ -178,8 +173,6 @@ internal class WebSpeedrunFlows(
     }
 
     private suspend fun switchOff(used: Focus, byPointer: Boolean) {
-        // Before leaving: the return's message draws the first frame out of the mode.
-        game.gliding = Glide.SPEEDRUN_OFF
         leave("mode_picker")
         val kept = returnName
         val saveName = returnSaveName

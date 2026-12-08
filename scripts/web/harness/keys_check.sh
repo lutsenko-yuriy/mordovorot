@@ -161,7 +161,7 @@ queries=(
   "report=keys&mode=shared-result&keys=Escape,Escape"
   "report=keys&mode=shared-result-hidden&keys=Enter,Enter"
   "report=keys&mode=shared-result&keys=Tab,Tab,Enter"
-  # GH-380: a New of another size glides, and the board still has focus after it, for a select key, in the game and in a speedrun.
+  # GH-380: after a New of another size the board still has focus, for a select key, in the game and in a speedrun.
   "report=keys&keys=focus:new,Enter,focus:size-5,Enter,d,S-Tab"
   "report=keys&boards=3&mode=speedrun&keys=focus:new,Enter,focus:size-4,Enter,d"
   # GH-251: the restore dialog's rows are each a save then its trash, a corrupt one too; the confirmation opens on Cancel, Tab stays inside, and Escape returns to that row's trash with the list unchanged.
