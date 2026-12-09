@@ -56,6 +56,7 @@ async function setUpMode(win, mode, step, board) {
         // A dimmed Hint opens nothing, so this waits for the page to be idle, not for a dialog.
         await settled(win);
     }
+    if (["delete-save", "deleted-save", "save-over"].includes(mode)) await showSaveName(win, mode);
     if (mode === "share") {
         // One move first (GH-272): at 0 moves the progress toggle is dimmed.
         win.document.querySelector(".arrow")?.click();
@@ -63,6 +64,22 @@ async function setUpMode(win, mode, step, board) {
         clickText(win.document, "Share");
         await waitFor(() => win.document.querySelector(".dialog"), 2000);
         await settled(win);
+    }
+}
+
+/** GH-412: from the restore dialog (`saves=` and `restore=1`) to a screen that shows the first save's name: `delete-save` opens its delete confirmation,
+ *  `deleted-save` confirms it (the list again, with its message, and the status line), `save-over` loads it and opens Save, warning before it overwrites. */
+async function showSaveName(win, mode) {
+    const press = async key => {
+        (await waitFor(() => win.document.querySelector(`[data-focus="${key}"]`), 2000))?.click();
+        await settled(win);
+    };
+    if (mode === "save-over") {
+        await press("save-0");
+        await press("save");
+    } else {
+        await press("delete-save-0");
+        if (mode === "deleted-save") await press("dialog-ok");
     }
 }
 
