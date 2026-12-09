@@ -13,6 +13,12 @@ A record of all versioned releases. For planned work and known issues, see @docs
 - ...
 -->
 
+## [0.65.5] — 2026-12-09 (PR #415 merged)
+
+### Fixed
+
+- [user] (PR #415) GH-412: A long save name now wraps in the delete confirmation and the other messages that show it, instead of making them scroll sideways.
+
 ## [0.65.4] — 2026-12-08 (PR #414 merged)
 
 ### Changed
