@@ -333,6 +333,7 @@ Retired — GH-228. The terminal client was dropped; the browser (Feature 9) is 
     shows on the status line.
   - **Load** lists each save as `foo (5x5)`, marking unsolvable ones; `No saves yet.` when
     there are none.
+  - **Long save names (GH-412):** a name has no spaces and no length limit, so wherever it is shown (a dialog's title, message and warning, and the status line) it wraps at any letter rather than widening the dialog or the page.
   - **Delete a save (GH-251):** each row of Load and of `Restore a saved game?` ends in a trash icon
     (named `Delete 'foo'`). It opens `Delete 'foo'?` / `This can't be undone.` with `[ Delete ]
     [ Cancel ]`, focus on Cancel; Escape is Cancel. Cancel shows the list again with focus on that

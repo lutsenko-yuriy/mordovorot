@@ -243,6 +243,7 @@ body {
     min-height: 1.4em;
     color: var(--muted);
     font-size: 0.9rem;
+    overflow-wrap: anywhere;
 }
 
 /* GH-166: the screen reader's live region, out of sight but not out of hearing. */

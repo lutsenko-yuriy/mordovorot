@@ -32,6 +32,7 @@
 .dialog .title {
     font-size: 1.25rem;
     font-weight: 700;
+    overflow-wrap: anywhere;
 }
 
 /* The size picker's Very large section (GH-207). */
@@ -52,6 +53,7 @@
 
 .dialog .message {
     color: var(--muted);
+    overflow-wrap: anywhere;
 }
 
 /* A friend's result above the explanation (GH-382): the text colour, not the muted one. */
@@ -63,6 +65,7 @@
     min-height: 1.4em;
     color: var(--warning);
     font-size: 0.9rem;
+    overflow-wrap: anywhere;
 }
 
 .dialog input {
