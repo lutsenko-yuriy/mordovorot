@@ -68,7 +68,7 @@ async function setUpMode(win, mode, step, board) {
 }
 
 /** GH-412: from the restore dialog (`saves=` and `restore=1`) to a screen that shows the first save's name: `delete-save` opens its delete confirmation,
- *  `deleted-save` confirms it (the list again, with its message, and the status line), `save-over` loads it and opens Save, warning before it overwrites. */
+ *  `deleted-save` confirms it (with two or more saves, the list again with its message; with one, the status line behind the size picker), `save-over` loads it and opens Save, warning before it overwrites. */
 async function showSaveName(win, mode) {
     const press = async key => {
         (await waitFor(() => win.document.querySelector(`[data-focus="${key}"]`), 2000))?.click();
