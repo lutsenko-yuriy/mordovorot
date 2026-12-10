@@ -403,6 +403,11 @@ Retired — GH-228. The terminal client was dropped; the browser (Feature 9) is 
   contrast (4.5:1 for text, 3:1 for edges) in light and dark. The tiles are the same pale colours
   in both, with near-black labels. The colours only hint at a tile's home: to colour-blind
   players some rows look alike, so the tile labels carry it.
+- **Forced colours (GH-398):** in a high-contrast theme that replaces the page's colours, every
+  chosen or current state takes the system's highlight: the mode and language toggles, the dialogs'
+  radios, the chosen tile labels, the used letters in the Hint and the solution's current step. The
+  Share switches stay drawn, on and off told apart, a hidden run's cover keeps a border, and the
+  focused Save name field has an outline.
 - **Reduced motion (GH-162):** when the system asks for reduced motion, nothing animates: shifts
   and Mordie's lines appear at once, and dialogs, buttons and the win show without fading or
   glowing; the Tile labels' label wave and group slide (GH-342) change at once too. A change of the setting applies with the tab open.
