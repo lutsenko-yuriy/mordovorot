@@ -216,3 +216,21 @@
         }
     }
 }
+
+/* GH-398: forced colours replace backgrounds, so the chosen toggle and the cover's box would not show. */
+@media (forced-colors: active) {
+    .mode-toggle[aria-pressed="true"],
+    .mode-toggle[aria-pressed="true"]:hover:not(:disabled) {
+        forced-color-adjust: none;
+        background: Highlight;
+        color: HighlightText;
+    }
+
+    .mode-toggle[aria-pressed="true"]:focus-visible {
+        outline-color: CanvasText;
+    }
+
+    .cover {
+        border: 2px solid CanvasText;
+    }
+}

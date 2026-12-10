@@ -208,3 +208,22 @@
 .dialog .qr-dark {
     fill: var(--qr-dark);
 }
+
+/* GH-398: forced colours drop the shadow that rings the chosen radio, and the name field has no outline of its own. */
+@media (forced-colors: active) {
+    .dialog .radios button.checked,
+    .dialog .radios button.checked:hover {
+        forced-color-adjust: none;
+        background: Highlight;
+        color: HighlightText;
+        box-shadow: none;
+    }
+
+    .dialog .radios button.checked:focus-visible {
+        outline-color: CanvasText;
+    }
+
+    .dialog input:focus {
+        outline: 2px solid Highlight;
+    }
+}
