@@ -45,10 +45,15 @@ class ForcedColoursStylesTest {
     }
 
     @Test
+    fun `the limit over a chosen scheme goes back to the system's colours`() {
+        assertTrue("forced-color-adjust: auto;" in declarations(forced("labels.css"), ".dialog .choices.labels button.checked .limit"))
+    }
+
+    @Test
     fun `no state painted only by background or shadow is left without a forced-colours rule`() {
         val state = Regex("""\[aria-pressed="true"]|\.(checked|current|on|used)(?![\w-])""")
         val missing = sheets.flatMap { (name, css) ->
-            Regex("""([^{}]+)\{([^{}]*)}""").findAll(css.substringBefore(FORCED))
+            Regex("""([^{}]+)\{([^{}]*)}""").findAll(css.replace(FORCED + forced(name), ""))
                 .filter { Regex("""(?m)^\s*(background|box-shadow):""").containsMatchIn(it.groupValues[2]) }
                 .flatMap { it.groupValues[1].split(",") }.map { it.trim() }
                 .filter { state.containsMatchIn(it) && declarations(forced(name), it).isEmpty() }
@@ -61,7 +66,9 @@ class ForcedColoursStylesTest {
         const val FORCED = "@media (forced-colors: active) {"
         val HIGHLIGHTED = listOf(
             "speedrun.css" to """.mode-toggle[aria-pressed="true"]""",
+            "speedrun.css" to """.mode-toggle[aria-pressed="true"]:hover:not(:disabled)""",
             "language.css" to """.language-toggle[aria-pressed="true"]""",
+            "language.css" to """.language-toggle[aria-pressed="true"]:hover:not(:disabled)""",
             "dialogs.css" to ".dialog .radios button.checked",
             "labels.css" to ".dialog .choices.labels button.checked",
             "labels.css" to ".dialog .alphabet .letter.used",

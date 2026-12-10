@@ -246,4 +246,9 @@
     .dialog .choices.labels button.checked:focus-visible {
         outline-color: CanvasText;
     }
+
+    /* The row's opt-out is inherited, and the limit over it has colours of the page's own. */
+    .dialog .choices.labels button.checked .limit {
+        forced-color-adjust: auto;
+    }
 }
