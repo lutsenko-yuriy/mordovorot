@@ -78,3 +78,17 @@ body {
         display: block;
     }
 }
+
+/* GH-398: forced colours replace backgrounds, so the chosen toggle would not show. */
+@media (forced-colors: active) {
+    .language-toggle[aria-pressed="true"],
+    .language-toggle[aria-pressed="true"]:hover:not(:disabled) {
+        forced-color-adjust: none;
+        background: Highlight;
+        color: HighlightText;
+    }
+
+    .language-toggle[aria-pressed="true"]:focus-visible {
+        outline-color: CanvasText;
+    }
+}

@@ -231,3 +231,24 @@
 .dialog .label-preview .swatch {
     position: relative;
 }
+
+/* GH-398: forced colours drop the chosen scheme's ring and the used letters' fill. */
+@media (forced-colors: active) {
+    .dialog .choices.labels button.checked,
+    .dialog .choices.labels button.checked:hover,
+    .dialog .alphabet .letter.used {
+        forced-color-adjust: none;
+        background: Highlight;
+        color: HighlightText;
+        box-shadow: none;
+    }
+
+    .dialog .choices.labels button.checked:focus-visible {
+        outline-color: CanvasText;
+    }
+
+    /* The row's opt-out is inherited, and the limit over it has colours of the page's own. */
+    .dialog .choices.labels button.checked .limit {
+        forced-color-adjust: auto;
+    }
+}

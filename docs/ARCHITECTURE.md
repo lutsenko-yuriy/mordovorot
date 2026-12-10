@@ -544,6 +544,8 @@ web/                     # :web - the browser client (GH-110): `jvm()` + `js { b
 ├── src/jvmTest/kotlin/web/ColourContrastStylesTest.kt # GH-165: palette.css's text pairs, non-text
 │                                       # edges and every tile label of every board meet WCAG AA
 │                                       # in both themes; pins board.css's tile formula (Wcag.kt)
+├── src/jvmTest/kotlin/web/ForcedColoursStylesTest.kt # GH-398: every chosen or current state has a
+│                                       # forced-colours rule, so a new one can't be left without
 └── build/generated/buildInfo/          # BuildInfo.VERSION, written by :web:generateBuildInfo from
                                         # the root build.gradle.kts's version (GH-111)
 ```

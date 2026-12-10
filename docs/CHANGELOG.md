@@ -13,6 +13,12 @@ A record of all versioned releases. For planned work and known issues, see @docs
 - ...
 -->
 
+## [0.65.6] — 2026-12-10 (PR #417 merged)
+
+### Fixed
+
+- [user] (PR #417) GH-398: In high-contrast mode, the chosen options, the Share switches, the current solution step and the cover over a hidden run now show.
+
 ## [0.65.5] — 2026-12-09 (PR #415 merged)
 
 ### Fixed

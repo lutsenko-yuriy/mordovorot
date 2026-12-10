@@ -100,3 +100,12 @@
         }
     }
 }
+
+/* GH-398: forced colours replace the current step's fill. */
+@media (forced-colors: active) {
+    .step.current {
+        forced-color-adjust: none;
+        background: Highlight;
+        color: HighlightText;
+    }
+}

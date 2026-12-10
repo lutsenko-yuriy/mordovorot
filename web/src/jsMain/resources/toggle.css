@@ -55,3 +55,25 @@
         transition: none;
     }
 }
+
+/* GH-398: forced colours would leave neither the switch nor its knob, so both are drawn in the system's own. */
+@media (forced-colors: active) {
+    .dialog button.toggle .switch {
+        forced-color-adjust: none;
+        background: Canvas;
+        box-shadow: inset 0 0 0 2px CanvasText;
+    }
+
+    .dialog button.toggle .knob {
+        background: CanvasText;
+    }
+
+    .dialog button.toggle .switch.on {
+        background: Highlight;
+        box-shadow: none;
+    }
+
+    .dialog button.toggle .switch.on .knob {
+        background: HighlightText;
+    }
+}
