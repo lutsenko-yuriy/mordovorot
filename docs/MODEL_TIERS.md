@@ -85,7 +85,7 @@ _Last updated: 2026-12-20._
 ### Notes
 
 - Only three models cover six tier combinations, so the Effort axis is the primary discriminator: Opus → both THOROUGH rows, Sonnet → both FOCUSED rows, Haiku → both RAPID rows.
-- The session's own model is `claude-opus-5-5` (`opus`), so THOROUGH-tier skills run in the current session (passthrough); the command stubs are not re-routed yet (onboard skips calibrate step 5a), so every skill currently runs inline on `opus`; run `/calibrate` to route FOCUSED to `sonnet` and RAPID to `haiku`.
+- The session's own model is `claude-opus-5-5` (`opus`), so THOROUGH-tier skills run in the current session (passthrough). The command stubs route `audit` and `review` to a `sonnet` subagent and the RAPID skills (`merge-pr`, `migrate-provider`, `note`, `style`, `summarize`) to a `haiku` one. The other FOCUSED skills run inline on `opus`, because they are dialogs and a subagent cannot ask the user questions. `sync-yab` and `propose-yab` use the script stub, which exits with code 2 (`needs_session_tools`) and falls back to the session.
 
 ---
 
