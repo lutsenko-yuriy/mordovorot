@@ -36,6 +36,8 @@ This project describes what each skill needs from a model using two axes: **Effo
 | `note` | RAPID | MECHANICAL | Capture a quick observation into the knowledge base |
 | `checkup` | THOROUGH | ARCHITECTURAL | Codebase-wide, non-mechanical quality dimensions |
 | `debrief` | FOCUSED | ARCHITECTURAL | Post-ticket retrospective synthesis |
+| `sync-yab` | FOCUSED | ARCHITECTURAL | Merges the YAB workflow into the project and resolves conflicts with the user; runs inline in the session |
+| `propose-yab` | FOCUSED | ARCHITECTURAL | Generalises a local workflow change into a proposal for YAB; runs inline in the session |
 
 ### Product skills — operate on the codebase and product
 
@@ -61,7 +63,7 @@ Models available to this project (set during `/onboard`):
 
 | Model | Access |
 |---|---|
-| claude-opus-5-5, claude-sonnet-5-5, claude-haiku-4-5-20251001 | |
+| claude-opus-5-5, claude-sonnet-5-5, claude-haiku-5-5 | |
 
 The `calibrate` skill reads this list and proposes the mapping below. Re-run `calibrate` whenever the available models change.
 
@@ -69,7 +71,7 @@ The `calibrate` skill reads this list and proposes the mapping below. Re-run `ca
 
 ## Active mapping
 
-_Last updated: 2026-10-10._
+_Last updated: 2026-12-20._
 
 | Effort | Reasoning | Model | Claude Code alias |
 |---|---|---|---|
@@ -77,13 +79,41 @@ _Last updated: 2026-10-10._
 | THOROUGH | TACTICAL | claude-opus-5-5 | `opus` |
 | FOCUSED | ARCHITECTURAL | claude-sonnet-5-5 | `sonnet` |
 | FOCUSED | TACTICAL | claude-sonnet-5-5 | `sonnet` |
-| RAPID | TACTICAL | claude-haiku-4-5-20251001 | `haiku` |
-| RAPID | MECHANICAL | claude-haiku-4-5-20251001 | `haiku` |
+| RAPID | TACTICAL | claude-haiku-5-5 | `haiku` |
+| RAPID | MECHANICAL | claude-haiku-5-5 | `haiku` |
 
 ### Notes
 
 - Only three models cover six tier combinations, so the Effort axis is the primary discriminator: Opus → both THOROUGH rows, Sonnet → both FOCUSED rows, Haiku → both RAPID rows.
 - The session's own model is `claude-opus-5-5` (`opus`), so THOROUGH-tier skills run in the current session (passthrough); the command stubs are not re-routed yet (onboard skips calibrate step 5a), so every skill currently runs inline on `opus`; run `/calibrate` to route FOCUSED to `sonnet` and RAPID to `haiku`.
+
+---
+
+## Reference mapping: OpenAI
+
+_Last updated: 2026-12-20. A cross-check for other harnesses; Claude Code cannot route a skill to these models, so no command stub reads this table._
+
+Read from OpenAI's [Models](https://developers.openai.com/api/docs/models) and [Reasoning](https://developers.openai.com/api/docs/guides/reasoning) pages. Neither page shows a date, and part of the reasoning guide was read through a summary, so check the effort values against the pages before relying on them.
+
+| Model | ID | Context | Price in / out per MTok | `reasoning.effort` it accepts |
+|---|---|---|---|---|
+| GPT-6.3 Astra (flagship) | `gpt-6.3-astra` | 1.05M | $8 / $40 | low, medium, high, xhigh, max |
+| GPT-6.2 Sol (mid-size) | `gpt-6.2-sol` | 1.05M | $2 / $10 | low, medium, high, xhigh, max |
+| GPT-6.1 Terra (fast) | `gpt-6.1-terra` | 1.05M | $1 / $5 | none, low, medium, high, xhigh, max |
+| GPT-6 Luna (cheapest) | `gpt-6-luna` | 1.05M | $0.1 / $0.5 | none, low, medium, high, xhigh, max |
+
+| Effort | Reasoning | Model | `reasoning.effort` |
+|---|---|---|---|
+| THOROUGH | ARCHITECTURAL | `gpt-6.3-astra` | `xhigh` |
+| THOROUGH | TACTICAL | `gpt-6.3-astra` | `high` |
+| FOCUSED | ARCHITECTURAL | `gpt-6.2-sol` | `high` |
+| FOCUSED | TACTICAL | `gpt-6.2-sol` | `medium` |
+| RAPID | TACTICAL | `gpt-6.1-terra` | `low` |
+| RAPID | MECHANICAL | `gpt-6-luna` | `none` |
+
+- The model carries the Effort axis, as in the Claude mapping: Astra for THOROUGH, Sol for FOCUSED, Terra and Luna for RAPID. The `reasoning.effort` setting carries the Reasoning axis: the more design thinking a task needs, the higher it goes.
+- `minimal` is not accepted by any of these models. `none` is rejected by Astra and Sol, which is why the lowest setting for them is `low`.
+- Omitting `effort` means `medium`, so set it explicitly. `max` works on the Responses API; Chat Completions may reject it, and `xhigh` is the fallback.
 
 ---
 
